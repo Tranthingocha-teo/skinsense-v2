@@ -13,7 +13,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Sparkles, Sun, Moon, Info, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Sparkles, Sun, Moon, ShieldCheck } from "lucide-react";
 import { SafeProductImage } from "@/components/safe-product-image";
 import type * as routineLib from "@/lib/routine";
 import type { RoutineEntry, RoutineItem } from "@/lib/routine";
