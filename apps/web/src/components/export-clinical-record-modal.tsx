@@ -2,18 +2,12 @@
 
 import { useState, useEffect } from "react";
 import {
-  FileText,
   Stethoscope,
   X,
-  Sparkles,
   Send,
-  AlertCircle,
   CheckCircle2,
-  User,
-  Phone,
   ShieldCheck,
   Activity,
-  Image as ImageIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { PatientPhoto } from "@/components/patient-photo";
