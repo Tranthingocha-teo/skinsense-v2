@@ -33,6 +33,7 @@ import { toast } from "sonner";
 import { SafeProductImage } from "@/components/safe-product-image";
 import { LogoMark } from "@/components/site-header";
 import { INITIAL_SHOPEE_PRODUCTS, ShopeeProduct } from "@/app/shop/page";
+import { loadShippingAddress, saveShippingAddress } from "@/lib/shipping-address";
 
 // ============================================================================
 // 1. CẤU HÌNH SHOP & MÃ QR MOMO CỐ ĐỊNH CHO TỪNG GIAN HÀNG ("MỖI SHOP 1 MÃ CỐ ĐỊNH")
@@ -412,8 +413,8 @@ function CheckoutInner() {
   }, [productIdParam, productIdsParam, variantParam, qtyParam]);
 
   // Thông tin địa chỉ giao hàng
-  // Prefilled from localStorage first, then from the signed-in buyer's own profile.
-  const LOCAL_STORAGE_ADDRESS_KEY = "skinsense_shipping_address";
+  // Prefilled from this account's address saved on this device, then from the buyer's own profile.
+  const [addressOwner, setAddressOwner] = useState<string | null>(null);
   const [recipientName, setRecipientName] = useState("");
   const [recipientPhone, setRecipientPhone] = useState("");
   const [recipientAddress, setRecipientAddress] = useState("");
@@ -423,21 +424,6 @@ function CheckoutInner() {
   const [editName, setEditName] = useState("");
   const [editPhone, setEditPhone] = useState("");
   const [editAddress, setEditAddress] = useState("");
-
-  // Khôi phục địa chỉ đã lưu từ localStorage khi khởi chạy trang
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(LOCAL_STORAGE_ADDRESS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.name) setRecipientName(parsed.name);
-        if (parsed.phone) setRecipientPhone(parsed.phone);
-        if (parsed.address) setRecipientAddress(parsed.address);
-      }
-    } catch {
-      // Bỏ qua lỗi parse nếu có
-    }
-  }, []);
 
   const handleOpenAddressModal = () => {
     setEditName(recipientName);
@@ -455,18 +441,7 @@ function CheckoutInner() {
     setRecipientPhone(finalPhone);
     setRecipientAddress(finalAddress);
 
-    try {
-      localStorage.setItem(
-        LOCAL_STORAGE_ADDRESS_KEY,
-        JSON.stringify({
-          name: finalName,
-          phone: finalPhone,
-          address: finalAddress,
-        })
-      );
-    } catch {
-      // Bỏ qua nếu localStorage bị chặn
-    }
+    saveShippingAddress(addressOwner, { name: finalName, phone: finalPhone, address: finalAddress });
 
     setIsAddressModalOpen(false);
     toast.success("Đã cập nhật và lưu địa chỉ nhận hàng!");
@@ -476,8 +451,16 @@ function CheckoutInner() {
     let cancelled = false;
     fetch("/api/auth/me", { cache: "no-store" })
       .then((res) => res.json())
-      .then(async (me: { authenticated?: boolean }) => {
-        if (!me?.authenticated) return;
+      .then(async (me: { authenticated?: boolean; user?: { email?: string } }) => {
+        const owner = me?.authenticated ? (me.user?.email ?? null) : null;
+        const saved = loadShippingAddress(owner);
+        if (!me?.authenticated || cancelled) return;
+        setAddressOwner(owner);
+        if (saved) {
+          setRecipientName((prev) => prev || saved.name);
+          setRecipientPhone((prev) => prev || saved.phone);
+          setRecipientAddress((prev) => prev || saved.address);
+        }
         const res = await fetch("/api/profile?role=customer", { cache: "no-store" });
         const data = (await res.json()) as {
           ok?: boolean;
@@ -657,18 +640,11 @@ function CheckoutInner() {
       return;
     }
 
-    try {
-      localStorage.setItem(
-        LOCAL_STORAGE_ADDRESS_KEY,
-        JSON.stringify({
-          name: recipientName.trim(),
-          phone: recipientPhone.trim(),
-          address: recipientAddress.trim(),
-        })
-      );
-    } catch {
-      // Bỏ qua nếu lỗi
-    }
+    saveShippingAddress(addressOwner, {
+      name: recipientName.trim(),
+      phone: recipientPhone.trim(),
+      address: recipientAddress.trim(),
+    });
 
     // A fresh code per order: reusing the previous one would collide with the order just placed.
     const activeOrderCode = `SS-${Math.floor(100000 + Math.random() * 900000)}`;
