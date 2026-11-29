@@ -29,7 +29,6 @@ import {
   Server,
   Activity,
   Sparkles,
-  CalendarCheck,
   Sun,
   Moon,
   Send,
