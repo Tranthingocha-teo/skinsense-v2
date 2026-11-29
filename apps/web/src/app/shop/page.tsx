@@ -30,7 +30,6 @@ import {
   CheckCircle2,
   XCircle,
   RefreshCw,
-  Lock,
   User,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -42,8 +41,6 @@ import {
   type ShopUserSession,
   canShopSignIn,
   isProductVisibleToBuyer,
-  getProductApprovalBadge,
-  matchesShop,
   filterProductsByShop,
 } from "@/lib/shop-product-approval";
 
