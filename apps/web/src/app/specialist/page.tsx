@@ -16,7 +16,6 @@ import {
   CheckCircle2,
   Home,
   Activity,
-  Check,
   AlertTriangle,
   User,
   ZoomIn,
