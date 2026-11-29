@@ -3,7 +3,6 @@
 import { Suspense, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import {
-  Smartphone,
   CheckCircle2,
   ShieldCheck,
   Store,
