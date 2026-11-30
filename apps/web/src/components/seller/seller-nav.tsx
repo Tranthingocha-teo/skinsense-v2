@@ -11,7 +11,6 @@ import {
   Store,
   Wallet,
   ArrowLeft,
-  Settings,
   Sparkles,
 } from "lucide-react";
 import {
