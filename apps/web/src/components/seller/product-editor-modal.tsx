@@ -239,8 +239,18 @@ function ProductEditorDialog({ open, onOpenChange, initialProduct, onSave }: Pro
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Hướng Dẫn Sử Dụng & Lưu Ý</Label>
-            <Textarea rows={2} value={howToUse} onChange={(e) => setHowToUse(e.target.value)} placeholder="Thoa 1-2 lần/ngày sau bước cleanser..." />
+            <Label htmlFor="product-description" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Mô Tả Chi Tiết</Label>
+            <Textarea id="product-description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Thành phần nổi bật, đối tượng phù hợp, kết cấu..." />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="product-how-to-use" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Hướng Dẫn Sử Dụng</Label>
+            <Textarea id="product-how-to-use" rows={2} value={howToUse} onChange={(e) => setHowToUse(e.target.value)} placeholder="Thoa 1-2 lần/ngày sau bước cleanser..." />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="product-caution" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Lưu Ý Khi Sử Dụng</Label>
+            <Textarea id="product-caution" rows={2} value={caution} onChange={(e) => setCaution(e.target.value)} placeholder="Tránh vùng mắt, ngưng dùng nếu kích ứng..." />
           </div>
 
           <div className="pt-3 flex items-center justify-end gap-3 border-t">
