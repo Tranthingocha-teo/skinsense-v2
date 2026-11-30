@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Plus, Edit2, Trash2, Eye, ToggleLeft, ToggleRight, Archive, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Search, Plus, Edit2, Trash2, ToggleLeft, ToggleRight, AlertCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatVnd, PRODUCTS, type Product } from "@skinsense/domain";
 import { SafeProductImage } from "@/components/safe-product-image";
 
