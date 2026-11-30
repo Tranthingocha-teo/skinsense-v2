@@ -1,6 +1,6 @@
 "use client";
 
-import { Star, MapPin, Phone, CheckCircle2, ShieldCheck, Store } from "lucide-react";
+import { Star, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Shop } from "@skinsense/domain";
