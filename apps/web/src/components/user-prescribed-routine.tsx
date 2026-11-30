@@ -5,19 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Calendar,
-  Clock,
-  Sparkles,
   ShoppingBag,
   BadgeCheck,
   Sun,
   Moon,
   ArrowRight,
   Droplets,
-  Check,
   ShieldCheck,
   FlaskConical,
   Stethoscope,
-  Info,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SafeProductImage } from "@/components/safe-product-image";
