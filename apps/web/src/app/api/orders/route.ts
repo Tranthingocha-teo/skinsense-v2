@@ -59,6 +59,10 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    const total = Number(totalAmount);
+    if (!Number.isFinite(total) || total <= 0) {
+      return NextResponse.json({ ok: false, error: "totalAmount phải là số lớn hơn 0." }, { status: 400 });
+    }
     if (!PAYMENT_METHODS.includes(paymentMethod)) {
       return NextResponse.json({ ok: false, error: "Phương thức thanh toán không hợp lệ." }, { status: 400 });
     }
@@ -70,7 +74,7 @@ export async function POST(request: Request) {
       customerName: String(customerName || actor.fullName),
       customerPhone: String(customerPhone || actor.phone || ""),
       shippingAddress: String(shippingAddress || ""),
-      totalAmount: Number(totalAmount),
+      totalAmount: total,
       status: "pending",
       paymentMethod,
       paymentStatus: "unpaid",
