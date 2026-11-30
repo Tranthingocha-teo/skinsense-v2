@@ -25,7 +25,6 @@ const LABEL = "text-[11px] font-medium tracking-[0.12em] uppercase text-muted-fo
 const LINK = "flex min-h-11 items-center text-[13px] underline underline-offset-4";
 
 function Band({ photo }: { photo: boolean }) {
-  const t = useTranslations("Today");
   if (!photo) return <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[320px] bg-night md:h-[380px]" />;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[420px] md:h-[480px]">
