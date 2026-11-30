@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, X, Upload, Check, AlertCircle, Loader2, Package, Sparkles } from "lucide-react";
+import { AlertCircle, Loader2, Package } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 import { validateProductInput, type ProductInput, type Product } from "@skinsense/domain";
 import { ImageUploader } from "@/components/cloudinary-product-uploader";
 
