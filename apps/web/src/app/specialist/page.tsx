@@ -473,10 +473,8 @@ function SpecialistContent() {
   const [selectedPresetIndex, setSelectedPresetIndex] = useState<number>(0);
   const [customProdName, setCustomProdName] = useState("");
   const [customProdBrand, setCustomProdBrand] = useState("");
-  const [customProdCategory, setCustomProdCategory] = useState("Serum điều trị");
   const [customProdImage, setCustomProdImage] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
-  const [customProdActives, setCustomProdActives] = useState("");
   const [customProdTime, setCustomProdTime] = useState<"morning" | "evening" | "both">("both");
   const [customProdDosage, setCustomProdDosage] = useState("1 hạt đậu");
   const [customProdUsage, setCustomProdUsage] = useState("Thoa sau bước làm sạch, vỗ nhẹ cho thẩm thấu.");
@@ -538,9 +536,9 @@ function SpecialistContent() {
         id: `prod_${Date.now()}`,
         name: customProdName.trim(),
         brand: customProdBrand.trim() || "Dược mỹ phẩm",
-        category: customProdCategory,
+        category: CUSTOM_PRODUCT_CATEGORY,
         imageUrl: customProdImage.trim() || undefined,
-        activeIngredients: customProdActives.trim() || "Hoạt chất da liễu",
+        activeIngredients: "Hoạt chất da liễu",
         stepTime: customProdTime,
         stepNumber: modalProducts.length + 1,
         dosage: customProdDosage.trim() || "Theo chỉ định",
@@ -1903,7 +1901,7 @@ function SpecialistContent() {
                       alt="Xem trước"
                       name={customProdName || "Sản phẩm"}
                       brand={customProdBrand}
-                      category={customProdCategory}
+                      category={CUSTOM_PRODUCT_CATEGORY}
                       className="size-10 shrink-0 rounded-xl object-cover border border-[#D8D4CA]"
                     />
                   </div>
@@ -1954,6 +1952,9 @@ function SpecialistContent() {
     </div>
   );
 }
+
+// The custom-product form has no category field; every custom product is filed here.
+const CUSTOM_PRODUCT_CATEGORY = "Serum điều trị";
 
 export default function SpecialistPage() {
   return (
