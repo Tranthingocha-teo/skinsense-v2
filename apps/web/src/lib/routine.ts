@@ -9,7 +9,7 @@ export function fail(error: { message: string } | null) {
   if (error) throw new Error(error.message);
 }
 
-export async function loadRoutine(night: string, _defaults?: string[]) {
+export async function loadRoutine(night: string) {
   const supabase = createClient();
   const [items, entry] = await Promise.all([
     supabase.from("routine_items").select(ITEM_COLUMNS).order("position"),

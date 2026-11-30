@@ -81,8 +81,6 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
     return hour >= 5 && hour < 17 ? "morning" : "evening";
   });
   const [supabaseProtocol, setSupabaseProtocol] = useState<SupabaseRoutineProtocol | null>(null);
-  const [showUsageTips, setShowUsageTips] = useState<boolean>(true);
-  const defaults = t.raw("defaults") as string[];
 
   const remote = api.remote !== false;
 
@@ -128,12 +126,12 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
   }, [timeOfDay, night, remote]);
 
   const reload = useCallback(async (n: string) => {
-    const loaded = await api.loadRoutine(n, defaults);
+    const loaded = await api.loadRoutine(n);
     if (loaded && Array.isArray(loaded.items)) {
       setItems(loaded.items);
       setEntry(loaded.entry);
     }
-  }, [api, defaults]);
+  }, [api]);
 
   useEffect(() => {
     const n = localDay(new Date());
@@ -388,7 +386,7 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
         </div>
 
         {/* Product Details & Usage Guide Box - CHỈ hiển thị khi có sản phẩm kê đơn thật sự */}
-        {showUsageTips && editing !== item.id && product && product.productName && (
+        {editing !== item.id && product && product.productName && (
           <div className="ml-9.5 p-3 rounded-xl border border-border/80 bg-surface-2/40 flex flex-col sm:flex-row gap-3">
             <SafeProductImage
               src={product.imageUrl}
