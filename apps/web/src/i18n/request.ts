@@ -1,5 +1,5 @@
 import { getRequestConfig } from "next-intl/server";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 
 export const locales = ["vi", "en"] as const;
 export type Locale = (typeof locales)[number];
