@@ -16,7 +16,6 @@ type Item = { title: string; body: string };
 // Canvas classes (design-2/build.mjs) as token utilities.
 const lbl = "text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground";
 const h2 = "font-display text-4xl leading-[1.18] font-light md:text-[48px] md:leading-[1.15]";
-const btn = "flex h-[52px] items-center justify-center gap-2.5 rounded-lg bg-primary px-6 text-[15px] font-medium text-primary-foreground";
 const btnO = "flex h-[52px] items-center justify-center gap-2.5 rounded-lg border border-foreground/55 px-6 text-[15px]";
 const card = "rounded-xl border border-foreground/10 bg-card";
 const section = "border-t border-border px-6 py-16 md:px-24 md:py-0";
