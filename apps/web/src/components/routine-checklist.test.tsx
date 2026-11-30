@@ -53,7 +53,7 @@ describe("RoutineChecklist", () => {
     await renderChecklist();
     expect(screen.getAllByRole("checkbox")).toHaveLength(4);
     expect(routine.loadRoutine).toHaveBeenCalledTimes(1);
-    expect(routine.loadRoutine).toHaveBeenCalledWith(expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), en.Routine.defaults);
+    expect(routine.loadRoutine).toHaveBeenCalledWith(expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/));
   });
 
   it("ticking snapshots the ticked labels for tonight", async () => {
