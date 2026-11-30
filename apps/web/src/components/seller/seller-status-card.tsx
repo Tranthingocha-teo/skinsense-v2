@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, CheckCircle2, XCircle, Store, ShieldCheck, AlertTriangle } from "lucide-react";
+import { Clock, CheckCircle2, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
