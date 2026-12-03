@@ -119,6 +119,24 @@ graph TD
 
 ---
 
+### 🧹 Milestone 7: Post-Sprint 2 — Hardening, Cleanup & Test Coverage `[Từ 2026-11-15]`
+*Công việc của `@Tranthingocha-teo` sau Sprint 2. Các issue theo dõi được tạo bổ sung ngày 2026-12-03 từ lịch sử pull request.*
+
+| Issue | Nhiệm vụ | Pull request | Trạng thái |
+|---|---|---|---|
+| `#157` | **Siết RLS, vai trò từ `app_metadata`, backfill gian hàng cũ** | `#92, #93, #99, #103` | `Done` |
+| `#159` | **Sửa giao diện sau Sprint 2, thương hiệu, địa chỉ giao hàng** | `#94, #97, #98, #104, #106, #108, #114, #115` | `Done` |
+| `#160` | **Bộ e2e web và nhiều vai trò, build EAS theo yêu cầu** | `#96, #100, #102` | `Done` |
+| `#158` | **Đăng nhập Google và luồng phê duyệt của admin** | `#105, #107` | `Done` |
+| `#164` | **Khách hàng vào được cửa hàng, đơn mua, chat, đánh giá** | `#109` | `In Review` |
+| `#111` | **Ảnh mặt, avatar, ảnh sản phẩm lên Cloudinary (mobile)** | `#112` | `Done` |
+| `#165` | **Chuyển JSON store sang Postgres (chờ bước chuyển dữ liệu)** | `#116` | `In Progress` |
+| `#161` | **Gỡ import và code không dùng theo ESLint** | `#117-#142` | `Done` |
+| `#162` | **Mô tả/lưu ý sản phẩm và kiểm tra tổng tiền đơn hàng** | `#143, #144` | `Done` |
+| `#163` | **Bổ sung test cho thư viện và API route** | `#145-#156` | `Done` |
+
+---
+
 ### 🌟 Milestone 5: Team Expansion & Next Horizons (v1.1.0) `[Backlog tương lai]`
 *Các tính năng nâng cao phục vụ mở rộng người dùng và nghiên cứu phát triển (`31 SP`).*
 
