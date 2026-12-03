@@ -135,6 +135,8 @@ graph TD
 | `#162` | **Mô tả/lưu ý sản phẩm và kiểm tra tổng tiền đơn hàng** | `#143, #144` | `Done` |
 | `#163` | **Bổ sung test cho thư viện và API route** | `#145-#156` | `Done` |
 
+File này được cập nhật qua PR #216.
+
 ---
 
 ### 🌟 Milestone 5: Team Expansion & Next Horizons (v1.1.0) `[Backlog tương lai]`
