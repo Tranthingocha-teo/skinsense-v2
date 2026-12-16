@@ -404,8 +404,8 @@ export function ImageUploader({
 
       {/* Upload error message */}
       {uploadError && !isUploading && (
-        <div className="flex items-start gap-2 rounded-xl border border-rose-600/30 bg-rose-500/10 px-3 py-2.5 text-xs text-rose-900 dark:text-rose-200">
-          <AlertTriangle className="size-4 shrink-0 mt-0.5 text-rose-600" />
+        <div className="flex items-start gap-2 rounded-xl border border-amber-600/30 bg-amber-500/10 px-3 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+          <AlertTriangle className="size-4 shrink-0 mt-0.5 text-amber-600" />
           <div className="flex-1">{uploadError}</div>
         </div>
       )}
@@ -445,7 +445,7 @@ export function ImageUploader({
             </div>
           ) : (
             <div className="space-y-2.5">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-black">
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-[#26332F]">
                 <video
                   ref={videoRef}
                   autoPlay
@@ -547,7 +547,7 @@ export function ImageUploader({
                   type="button"
                   onClick={() => handleRemoveImage(idx)}
                   aria-label={`Xóa ảnh ${idx + 1}`}
-                  className="absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-full bg-black/65 text-white hover:bg-rose-600 transition cursor-pointer"
+                  className="absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-full bg-[#26332F]/65 text-white hover:bg-amber-600 transition cursor-pointer"
                 >
                   <Trash2 className="size-3" />
                 </button>

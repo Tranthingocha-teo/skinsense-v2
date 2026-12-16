@@ -1,6 +1,5 @@
 import { PortalHost } from '@rn-primitives/portal';
 import {
-  DarkTheme,
   DefaultTheme,
   router,
   Stack,
@@ -10,7 +9,7 @@ import {
 } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { Appearance } from 'react-native';
 
 import '@/global.css';
 import '@/i18n';
@@ -21,12 +20,15 @@ import { useDemoActive } from '@/lib/demo';
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const session = useSession();
   const isDemo = useDemoActive();
   const isAllowed = !!session || isDemo;
   const segments = useSegments();
   const firstSegment = segments[0];
+
+  useEffect(() => {
+    Appearance.setColorScheme('light');
+  }, []);
 
   useEffect(() => {
     if (session === undefined) return;
@@ -37,7 +39,7 @@ export default function RootLayout() {
   }, [session, isAllowed, firstSegment]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={DefaultTheme}>
       <AnimatedSplashOverlay />
       {session !== undefined && (
         <Stack screenOptions={{ headerShown: false }}>

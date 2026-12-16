@@ -927,9 +927,9 @@ export default function ShopProductPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <div className="shop-page-surface min-h-screen bg-background text-foreground antialiased">
       {/* Top Header - Shopee Style with SkinSense Palette */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+      <header className="shop-header-glass sticky top-0 z-40 border-b border-border">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center justify-between gap-3 lg:justify-start">
             <Link href="/" className="flex items-center gap-2.5 group">
@@ -1008,24 +1008,20 @@ export default function ShopProductPage() {
             <AuthModal
               defaultTab="shop-approval"
               triggerLabel="Đăng ký mở gian hàng"
-              triggerClassName="flex min-h-11 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl border border-amber-600/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-800 dark:text-amber-300 transition hover:border-amber-600 hover:bg-amber-500/20 cursor-pointer shadow-2xs whitespace-nowrap"
-            />
-
+              triggerClassName="shop-cta-gold flex min-h-11 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs transition cursor-pointer whitespace-nowrap"           />
             <Link
               href="/shop/checkout"
-              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-[#C2410C]/40 bg-[#C2410C]/10 px-3 py-1.5 text-xs font-bold text-[#C2410C] dark:text-orange-300 hover:bg-[#C2410C] hover:text-white transition shadow-2xs"
-            >
+              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary transition"            >
               <ShoppingBag className="size-3.5" />
               <span>Thanh Toán</span>
             </Link>
 
             <Link
               href={viewMode === "seller" ? "/shop/profile" : "/user/profile"}
-              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground hover:border-foreground transition shadow-2xs"
-              title={viewMode === "seller" ? "Xem hồ sơ Cửa hàng (Shop)" : "Xem hồ sơ Người mua (Khách hàng)"}
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary transition"              title={viewMode === "seller" ? "Xem hồ sơ Cửa hàng (Shop)" : "Xem hồ sơ Người mua (Khách hàng)"}
               aria-label={viewMode === "seller" ? "Hồ sơ shop" : "Hồ sơ"}
             >
-              <User className="size-3.5 text-[#C2410C] dark:text-orange-300" />
+              <User className="size-3.5 text-primary" />
               <span className="hidden sm:inline">
                 {viewMode === "seller" ? "Hồ Sơ Shop" : "Hồ Sơ"}
               </span>
@@ -1033,8 +1029,7 @@ export default function ShopProductPage() {
 
             <Link
               href="/app"
-              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-muted-foreground transition hover:bg-surface-2 hover:text-foreground"
-              title="Về trang soi da (Hôm nay)"
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-primary transition"              title="Về trang soi da (Hôm nay)"
               aria-label="Về trang soi da"
             >
               <Home className="size-3.5" />
@@ -1354,7 +1349,7 @@ export default function ShopProductPage() {
                 return (
                   <div
                     key={prod.id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all hover:border-primary/50 hover:shadow-md"
+                    className="shop-product-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/50"
                   >
                     {/* KHỐI 1: HÌNH ẢNH SẢN PHẨM (Bấm vào xem ngay trang chi tiết sản phẩm chuẩn sàn) */}
                     <div>
@@ -1378,7 +1373,7 @@ export default function ShopProductPage() {
                             </span>
                           )}
                           {prod.status === "rejected" && (
-                            <span className="flex items-center gap-1 rounded bg-rose-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-xs">
+                            <span className="flex items-center gap-1 rounded bg-amber-600 px-2 py-0.5 text-[9px] font-bold text-white shadow-xs">
                               <XCircle className="size-2.5" />
                               <span>Bị từ chối</span>
                             </span>
@@ -1390,7 +1385,7 @@ export default function ShopProductPage() {
                             </span>
                           )}
                           {prod.isMall && (
-                            <span className="rounded bg-rose-600 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-xs flex items-center gap-1">
+                            <span className="shop-mall-badge rounded px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-1">
                               <BadgeCheck className="size-2.5" />
                               <span>Mall</span>
                             </span>
@@ -1401,7 +1396,7 @@ export default function ShopProductPage() {
                           </span>
                         </div>
 
-                        <span className="absolute top-2.5 right-2.5 rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                        <span className="shop-discount-badge absolute top-2.5 right-2.5 rounded px-1.5 py-0.5 text-[10px] font-bold">
                           -{prod.discountPercent}%
                         </span>
                       </div>
@@ -1674,10 +1669,10 @@ export default function ShopProductPage() {
               </div>
             )}
             {selectedProduct.status === "rejected" && (
-              <div className="flex items-start gap-3 rounded-2xl border border-rose-600/40 bg-rose-500/10 p-4 text-xs text-rose-950 dark:text-rose-200">
-                <XCircle className="size-5 shrink-0 text-rose-800 dark:text-rose-300 mt-0.5" />
+              <div className="flex items-start gap-3 rounded-2xl border border-amber-600/40 bg-amber-500/10 p-4 text-xs text-amber-950 dark:text-amber-200">
+                <XCircle className="size-5 shrink-0 text-amber-800 dark:text-amber-300 mt-0.5" />
                 <div className="space-y-0.5">
-                  <strong className="text-sm font-bold text-rose-900 dark:text-rose-200">
+                  <strong className="text-sm font-bold text-amber-900 dark:text-amber-200">
                     Sản phẩm bị từ chối phê duyệt
                   </strong>
                   <p className="text-muted-foreground">
@@ -1688,20 +1683,21 @@ export default function ShopProductPage() {
             )}
 
             {/* SHOPEE MAIN PRODUCT CARD - TÁCH CÁC PHẦN RÕ RÀNG */}
-            <div className="space-y-6 rounded-3xl border border-border bg-card p-4 shadow-xs sm:p-6 lg:p-8">
+            <div className="shop-product-shell space-y-6 rounded-3xl border border-border bg-card/95 p-4 sm:p-6 lg:p-8">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
                 {/* Left: Product Gallery Images (5 cols) - Cùng 1 mặt hàng */}
                 <div className="space-y-3.5 lg:col-span-5">
                   {/* Big Cover Image */}
-                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-xs">
+                  <div className="shop-gallery-stage relative aspect-square w-full overflow-hidden rounded-2xl border shadow-sm">
                     <SafeProductImage src={selectedProduct.images[activeImageIndex] || selectedProduct.coverImage} alt={selectedProduct.name} brand={selectedProduct.brand} category={selectedProduct.category} seed={selectedProduct.id} className="size-full object-cover" />
+                    <div aria-hidden="true" className="shop-gallery-glow pointer-events-none absolute inset-0 z-10" />
                     {selectedProduct.isMall && (
-                      <div className="absolute top-3 left-3 rounded-md bg-rose-600 px-2 py-0.5 text-xs font-bold text-white shadow-xs flex items-center gap-1">
+                      <div className="shop-mall-badge absolute top-3 left-3 z-20 rounded-md px-2 py-0.5 text-xs font-bold flex items-center gap-1">
                         <BadgeCheck className="size-3.5" />
                         <span>SkinSense Mall</span>
                       </div>
                     )}
-                    <span className="absolute top-3 right-3 rounded-md bg-amber-500 px-2 py-0.5 text-xs font-bold text-white shadow-xs">
+                    <span className="shop-discount-badge absolute top-3 right-3 z-20 rounded-md px-2 py-0.5 text-xs font-bold">
                       GIẢM {selectedProduct.discountPercent}%
                     </span>
                   </div>
@@ -1723,7 +1719,7 @@ export default function ShopProductPage() {
                   </div>
 
                   {/* Shopee Guarantee banner */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface-2/50 p-3 text-xs text-muted-foreground">
+                  <div className="shop-trust-panel flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1.5 font-semibold text-foreground">
                       <ShieldCheck className="size-4 text-success" />
                       <span>SkinSense Đảm Bảo</span>
@@ -1737,7 +1733,7 @@ export default function ShopProductPage() {
                   {/* Title & Brand */}
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-rose-600 px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="shop-mall-badge rounded px-2 py-0.5 text-xs font-bold">
                         Mall
                       </span>
                       <span className="rounded bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
@@ -1782,7 +1778,7 @@ export default function ShopProductPage() {
                   </div>
 
                   {/* SHOPEE FLASH SALE PRICE BOX (Nền kem cam đặc trưng Shopee) */}
-                  <div className="space-y-1.5 rounded-2xl border border-primary/25 bg-surface-2/50 p-4 sm:p-5">
+                  <div className="shop-price-panel space-y-1.5 rounded-2xl border p-4 sm:p-5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                       <Sparkles className="size-3.5" />
                       <span>Giá khuyến mãi</span>
@@ -1798,7 +1794,7 @@ export default function ShopProductPage() {
                           selectedProduct.variants[selectedVariantIndex]?.originalPriceVnd || selectedProduct.originalPriceVnd,
                         )}
                       </span>
-                      <span className="rounded bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground shadow-xs">
+                      <span className="shop-discount-badge rounded px-2 py-0.5 text-xs font-semibold">
                         -{selectedProduct.discountPercent}% GIẢM
                       </span>
                     </div>
@@ -1981,8 +1977,7 @@ export default function ShopProductPage() {
                 </div>
               </div>
             </div>
-
-            {/* CÁC SẢN PHẨM KHÁC ĐÃ ĐƯỢC DUYỆT TRÊN GIAN HÀNG */}
+                        {/* CÁC SẢN PHẨM KHÁC ĐÃ ĐƯỢC DUYỆT TRÊN GIAN HÀNG */}
             {buyerProducts.filter((p) => p.id !== selectedProduct.id).length > 0 && (
               <div className="space-y-4 pt-4">
                 <div className="flex items-center justify-between border-b border-border pb-2.5">
@@ -1992,10 +1987,12 @@ export default function ShopProductPage() {
                       Sản Phẩm Đã Được Kiểm Định Khác ({buyerProducts.filter((p) => p.id !== selectedProduct.id).length} mặt hàng)
                     </h3>
                   </div>
-                  <span className="text-[11px] text-muted-foreground">Chỉ hiển thị các sản phẩm đã được Super Admin phê duyệt</span>
+                  <span className="text-[11px] text-muted-foreground">
+                    Chỉ hiển thị các sản phẩm đã được Super Admin phê duyệt
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div className="shop-buyer-grid grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                   {buyerProducts
                     .filter((p) => p.id !== selectedProduct.id)
                     .map((bp) => (
@@ -2008,27 +2005,43 @@ export default function ShopProductPage() {
                           setActiveImageIndex(0);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card text-left transition hover:border-primary/50 hover:shadow-md cursor-pointer"
+                        className="shop-buyer-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card text-left cursor-pointer"
                       >
                         <div className="relative aspect-square w-full overflow-hidden border-b border-border bg-surface-2">
-                          <SafeProductImage src={bp.coverImage} alt={bp.name} brand={bp.brand} category={bp.category} seed={bp.id} className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                          <span className="absolute top-2 right-2 rounded bg-amber-500 px-1.5 py-0.5 text-[9px] font-bold text-white shadow-xs">
+                          <SafeProductImage
+                            src={bp.coverImage}
+                            alt={bp.name}
+                            brand={bp.brand}
+                            category={bp.category}
+                            seed={bp.id}
+                            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                          <span className="shop-discount-badge absolute top-2 right-2 rounded px-1.5 py-0.5 text-[9px] font-bold">
                             -{bp.discountPercent}%
                           </span>
                         </div>
-                        <div className="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
+
+                        <div className="flex flex-1 flex-col justify-between space-y-1.5 p-3">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between gap-1 text-[9px]">
-                              <span className="font-semibold uppercase text-primary truncate">{bp.brand}</span>
-                              <span className="text-muted-foreground truncate flex items-center gap-0.5 shrink-0 max-w-[100px]" title={bp.shopName || bp.brand}>
+                              <span className="truncate font-semibold uppercase text-primary">{bp.brand}</span>
+                              <span
+                                className="flex max-w-[100px] shrink-0 items-center gap-0.5 truncate text-muted-foreground"
+                                title={bp.shopName || bp.brand}
+                              >
                                 <Store className="size-2.5 shrink-0" />
                                 <span className="truncate">{bp.shopName || bp.brand}</span>
                               </span>
                             </div>
-                            <h4 className="text-xs font-semibold text-foreground line-clamp-2 leading-snug">{bp.name}</h4>
+                            <h4 className="line-clamp-2 text-xs font-semibold leading-snug text-foreground">
+                              {bp.name}
+                            </h4>
                           </div>
-                          <div className="pt-1 flex items-baseline justify-between">
-                            <strong className="text-xs font-bold text-primary font-mono">{formatMoney(bp.priceVnd)}</strong>
+
+                          <div className="flex items-baseline justify-between pt-1">
+                            <strong className="font-mono text-xs font-bold text-primary">
+                              {formatMoney(bp.priceVnd)}
+                            </strong>
                             <span className="text-[10px] text-muted-foreground">Đã bán {bp.soldCount}</span>
                           </div>
                         </div>
@@ -2043,14 +2056,14 @@ export default function ShopProductPage() {
 
       {/* MODAL: XEM ĐẦY ĐỦ THÔNG SỐ SHOPEE CỦA SẢN PHẨM (INSPECTOR MODAL) */}
       {inspectingProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#26332F]/55 p-4 backdrop-blur-xs overflow-y-auto">
           <div className="my-8 max-h-[90vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-3xl border border-border bg-card p-5 shadow-2xl sm:p-7">
             <div className="flex items-start justify-between border-b border-border pb-3.5">
               <div className="flex items-center gap-3">
                 <SafeProductImage src={inspectingProduct.coverImage} alt={inspectingProduct.name} brand={inspectingProduct.brand} category={inspectingProduct.category} seed={inspectingProduct.id} className="size-12 shrink-0 rounded-xl border border-border object-cover" />
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-rose-600 px-1.5 py-0.2 text-[9px] font-bold text-white">
+                    <span className="rounded bg-amber-600 px-1.5 py-0.2 text-[9px] font-bold text-white">
                       SkinSense Mall
                     </span>
                     <span className="font-mono text-[11px] text-muted-foreground">{inspectingProduct.sku}</span>
@@ -2180,7 +2193,7 @@ export default function ShopProductPage() {
 
       {/* MODAL: ĐĂNG BÁN SẢN PHẨM MỚI CHUẨN ĐẦY ĐỦ CÁC TRƯỜNG SHOPEE */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#26332F]/55 p-4 backdrop-blur-xs overflow-y-auto">
           <div className="my-8 max-h-[90vh] w-full max-w-4xl space-y-5 overflow-y-auto rounded-3xl border border-border bg-card p-5 shadow-2xl sm:p-7">
             <div className="flex items-center justify-between border-b border-border pb-3.5">
               <div>
@@ -2210,7 +2223,7 @@ export default function ShopProductPage() {
 
                 <div>
                   <label className="mb-1 block font-medium text-foreground">
-                    Tên Sản Phẩm <span className="text-rose-600">*</span>
+                    Tên Sản Phẩm <span className="text-amber-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -2292,7 +2305,7 @@ export default function ShopProductPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="mb-1 block font-medium text-foreground">
-                      Giá Niêm Yết (Gốc) VNĐ <span className="text-rose-600">*</span>
+                      Giá Niêm Yết (Gốc) VNĐ <span className="text-amber-600">*</span>
                     </label>
                     <input
                       type="number"
@@ -2305,7 +2318,7 @@ export default function ShopProductPage() {
 
                   <div>
                     <label className="mb-1 block font-medium text-foreground">
-                      Giá Bán Khuyến Mãi VNĐ <span className="text-rose-600">*</span>
+                      Giá Bán Khuyến Mãi VNĐ <span className="text-amber-600">*</span>
                     </label>
                     <input
                       type="number"
@@ -2318,7 +2331,7 @@ export default function ShopProductPage() {
 
                   <div>
                     <label className="mb-1 block font-medium text-foreground">
-                      Kho Hàng (Tồn kho) <span className="text-rose-600">*</span>
+                      Kho Hàng (Tồn kho) <span className="text-amber-600">*</span>
                     </label>
                     <input
                       type="number"

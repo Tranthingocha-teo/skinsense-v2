@@ -128,7 +128,7 @@ export function ExportClinicalRecordModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#26332F]/55 backdrop-blur-sm animate-in fade-in">
       <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8 text-foreground">
         {/* Close Button */}
         <button

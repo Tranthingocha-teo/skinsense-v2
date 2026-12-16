@@ -435,7 +435,7 @@ export function ClinicalStorefront() {
               value={searchTerm}
               onChangeText={setSearchTerm}
               placeholder="Tìm sản phẩm, hãng, hoạt chất (B5, BHA...)"
-              placeholderTextColor="#8C8F8A"
+              placeholderTextColor="#596B65"
               className="flex-1 text-[13.5px] text-foreground"
             />
             {searchTerm.length > 0 && (
@@ -719,10 +719,10 @@ export function ClinicalStorefront() {
                   accessibilityLabel="Lưu vào Routine của tôi"
                   disabled={savingRoutine}
                   onPress={handleSaveRoutine}
-                  className="h-12 flex-row items-center justify-center gap-2 rounded-[14px] bg-emerald-600 px-4 active:scale-[0.98]"
+                  className="h-12 flex-row items-center justify-center gap-2 rounded-[14px] bg-primary px-4 active:scale-[0.98]"
                 >
                   {savingRoutine ? (
-                    <ActivityIndicator size="small" color="#ffffff" />
+                    <ActivityIndicator size="small" color="#FEFFFC" />
                   ) : (
                     <Icon as={CheckCircle2} size={16} className="text-white" />
                   )}
@@ -749,7 +749,7 @@ export function ClinicalStorefront() {
 
       {/* DETAIL MODAL FOR DYNAMIC PARTNER SHOP PRODUCTS */}
       <Modal visible={detailProduct !== null} animationType="fade" transparent>
-        <View className="flex-1 justify-center bg-black/65 p-5">
+        <View className="flex-1 justify-center bg-[#26332F]/65 p-5">
           {detailProduct && (
             <View className="rounded-[24px] border border-border/90 bg-card p-5 gap-3.5 max-h-[82%]">
               <View className="flex-row items-center justify-between">
@@ -849,7 +849,7 @@ export function ClinicalStorefront() {
                 value={customerName}
                 onChangeText={setCustomerName}
                 placeholder="Họ và tên người nhận"
-                placeholderTextColor="#8C8F8A"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
               <TextInput
@@ -857,14 +857,14 @@ export function ClinicalStorefront() {
                 onChangeText={setCustomerPhone}
                 placeholder="Số điện thoại nhận hàng"
                 keyboardType="phone-pad"
-                placeholderTextColor="#8C8F8A"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
               <TextInput
                 value={customerAddress}
                 onChangeText={setCustomerAddress}
                 placeholder="Địa chỉ giao hàng chi tiết"
-                placeholderTextColor="#8C8F8A"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
 
@@ -905,7 +905,7 @@ export function ClinicalStorefront() {
         transparent
         onRequestClose={() => setVietQrBundleOrder(null)}
       >
-        <View className="flex-1 items-center justify-center bg-black/75 p-5">
+        <View className="flex-1 items-center justify-center bg-[#26332F]/75 p-5">
           <View className="w-full max-w-sm gap-3 rounded-[24px] border border-border/90 bg-card p-5">
             <View className="flex-row items-center justify-between border-b border-border/70 pb-3">
               <Text className="text-[16px] font-semibold text-foreground">Thanh Toán VietQR</Text>
@@ -954,7 +954,7 @@ export function ClinicalStorefront() {
                         setPayingQr(false);
                       }
                     }}
-                    className="h-11 flex-1 items-center justify-center rounded-[13px] bg-emerald-600 active:scale-[0.98] disabled:opacity-50"
+                    className="h-11 flex-1 items-center justify-center rounded-[13px] bg-primary active:scale-[0.98] disabled:opacity-50"
                   >
                     <Text className="text-[13.5px] font-semibold text-white">
                       {payingQr ? 'Đang xác nhận...' : 'Thanh toán ngay'}

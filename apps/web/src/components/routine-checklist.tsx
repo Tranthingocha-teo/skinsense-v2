@@ -462,29 +462,31 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
         </header>
 
         {/* Switcher Sáng vs Tối */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-2/80 border border-border w-fit text-xs font-semibold">
+        <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/55 border border-white/80 shadow-[inset_0_1px_2px_rgba(38,51,47,0.08),0_6px_18px_rgba(47,113,96,0.1)] backdrop-blur-md w-fit text-xs font-semibold">
           <button
             type="button"
+            aria-pressed={timeOfDay === "morning"}
             onClick={() => setTimeOfDay("morning")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
               timeOfDay === "morning"
-                ? "bg-card text-foreground shadow-xs border border-border font-bold text-amber-500"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-gradient-to-br from-[#3D7565] to-[#245C50] text-white shadow-[0_3px_10px_rgba(36,92,80,0.28)] font-bold"
+                : "text-muted-foreground hover:bg-white/70 hover:text-foreground"
             }`}
           >
-            <Sun className="size-3.5 text-amber-500" />
+            <Sun className={`size-3.5 ${timeOfDay === "morning" ? "text-[#F3E4AD]" : "text-[#A8872E]"}`} />
             <span>{t("morning")}</span>
           </button>
           <button
             type="button"
+            aria-pressed={timeOfDay === "evening"}
             onClick={() => setTimeOfDay("evening")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
               timeOfDay === "evening"
-                ? "bg-card text-foreground shadow-xs border border-border font-bold text-indigo-400"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-gradient-to-br from-[#3D7565] to-[#245C50] text-white shadow-[0_3px_10px_rgba(36,92,80,0.28)] font-bold"
+                : "text-muted-foreground hover:bg-white/70 hover:text-foreground"
             }`}
           >
-            <Moon className="size-3.5 text-indigo-400" />
+            <Moon className={`size-3.5 ${timeOfDay === "evening" ? "text-[#D6F1E5]" : "text-[#4E8A75]"}`} />
             <span>{t("evening")}</span>
           </button>
         </div>
@@ -551,29 +553,31 @@ export function RoutineChecklist({ api, embedded = false }: { api: RoutineApi; e
           </span>
 
           {/* Switcher Sáng vs Tối */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-2/80 border border-border w-fit text-xs font-semibold">
+          <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/55 border border-white/80 shadow-[inset_0_1px_2px_rgba(38,51,47,0.08),0_6px_18px_rgba(47,113,96,0.1)] backdrop-blur-md w-fit text-xs font-semibold">
             <button
               type="button"
+              aria-pressed={timeOfDay === "morning"}
               onClick={() => setTimeOfDay("morning")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                 timeOfDay === "morning"
-                  ? "bg-card text-foreground shadow-xs border border-border font-bold text-amber-500"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-gradient-to-br from-[#3D7565] to-[#245C50] text-white shadow-[0_3px_10px_rgba(36,92,80,0.28)] font-bold"
+                  : "text-muted-foreground hover:bg-white/70 hover:text-foreground"
               }`}
             >
-              <Sun className="size-3.5 text-amber-500" />
+              <Sun className={`size-3.5 ${timeOfDay === "morning" ? "text-[#F3E4AD]" : "text-[#A8872E]"}`} />
               <span>{t("morning")}</span>
             </button>
             <button
               type="button"
+              aria-pressed={timeOfDay === "evening"}
               onClick={() => setTimeOfDay("evening")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                 timeOfDay === "evening"
-                  ? "bg-card text-foreground shadow-xs border border-border font-bold text-indigo-400"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-gradient-to-br from-[#3D7565] to-[#245C50] text-white shadow-[0_3px_10px_rgba(36,92,80,0.28)] font-bold"
+                  : "text-muted-foreground hover:bg-white/70 hover:text-foreground"
               }`}
             >
-              <Moon className="size-3.5 text-indigo-400" />
+              <Moon className={`size-3.5 ${timeOfDay === "evening" ? "text-[#D6F1E5]" : "text-[#4E8A75]"}`} />
               <span>{t("evening")}</span>
             </button>
           </div>

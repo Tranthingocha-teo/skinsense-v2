@@ -169,7 +169,7 @@ export function Today({ api }: { api: TodayApi }) {
           </div>
           <Link
             href="/specialist"
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl bg-[#2D5A43] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#234835] transition"
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl bg-[#2F7160] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#234835] transition"
           >
             <Stethoscope className="size-3.5" />
             <span>Mở Cổng Bác sĩ Chuyên khoa</span>
@@ -210,7 +210,7 @@ export function Today({ api }: { api: TodayApi }) {
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4 flex-wrap">
             <Link
               href={appHref("/capture")}
-              className="flex h-[52px] items-center justify-center gap-2.5 rounded-lg bg-primary text-[15px] font-medium text-primary-foreground md:h-12 md:px-6"
+              className="flex h-[52px] items-center justify-center gap-2.5 rounded-lg bg-primary text-[15px] font-semibold text-primary-foreground shadow-[0_8px_20px_rgba(47,113,96,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(47,113,96,0.27)] active:translate-y-0 active:scale-[0.99] md:h-12 md:px-6"
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <rect x="3" y="7" width="18" height="13" rx="2.5" />
@@ -223,7 +223,7 @@ export function Today({ api }: { api: TodayApi }) {
             <button
               type="button"
               onClick={() => setIsExportModalOpen(true)}
-              className="flex h-[52px] items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 text-[14px] font-semibold text-primary transition hover:bg-primary/20 md:h-12 cursor-pointer"
+              className="flex h-[52px] items-center justify-center gap-2 rounded-lg border border-[#9ABDA9]/60 bg-gradient-to-br from-white/95 to-[#E5EFE7] px-4 text-[14px] font-semibold text-[#2F7160] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_6px_18px_rgba(47,113,96,0.1)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4D947D]/70 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_24px_rgba(47,113,96,0.16)] active:translate-y-0 md:h-12 cursor-pointer"
             >
               <Stethoscope className="size-4.5" />
               <span>{t("exportRecord")}</span>

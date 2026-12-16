@@ -565,7 +565,7 @@ export function RoutineChecklist({ embedded = false }: { embedded?: boolean }) {
           transparent
           animationType="fade"
           onRequestClose={() => setShowCycleModal(false)}>
-          <View className="flex-1 items-center justify-center bg-black/60 px-4">
+          <View className="flex-1 items-center justify-center bg-[#26332F]/60 px-4">
             <View className="w-full max-w-sm rounded-[24px] border border-border bg-card p-5 shadow-lg">
               <View className="flex-row items-center justify-between pb-3 border-b border-border">
                 <View className="flex-row items-center gap-2">

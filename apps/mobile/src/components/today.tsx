@@ -530,7 +530,7 @@ function CustomerToday({ user }: { user: AuthUser | null }) {
                   multiline
                   numberOfLines={3}
                   placeholder="Ví dụ: Nổi mụn viêm vùng cằm, ửng đỏ hai má khi dùng acid..."
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="min-h-[82px] rounded-[13px] border border-border/90 bg-surface-2 p-3.5 text-[13.5px] text-foreground"
                 />
               </View>
@@ -568,7 +568,7 @@ function CustomerToday({ user }: { user: AuthUser | null }) {
                   value={clinicalAllergies}
                   onChangeText={setClinicalAllergies}
                   placeholder="Không có / Dị ứng BHA, hương liệu..."
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-11 rounded-[13px] border border-border/90 bg-surface-2 px-3.5 text-[13.5px] text-foreground"
                 />
               </View>
@@ -582,7 +582,7 @@ function CustomerToday({ user }: { user: AuthUser | null }) {
                   onChangeText={setClinicalPhone}
                   keyboardType="phone-pad"
                   placeholder="09xx xxx xxx"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-11 rounded-[13px] border border-border/90 bg-surface-2 px-3.5 text-[13.5px] text-foreground"
                 />
               </View>
@@ -590,7 +590,7 @@ function CustomerToday({ user }: { user: AuthUser | null }) {
               <Pressable
                 disabled={exportingClinical || !clinicalSymptoms.trim()}
                 onPress={() => void handleSubmitClinicalRecord()}
-                className="mt-1 h-12 flex-row items-center justify-center gap-2 rounded-[13px] bg-emerald-600 active:scale-[0.99] disabled:opacity-50"
+                className="mt-1 h-12 flex-row items-center justify-center gap-2 rounded-[13px] bg-primary active:scale-[0.99] disabled:opacity-50"
               >
                 {exportingClinical ? (
                   <ActivityIndicator color="#fff" size="small" />

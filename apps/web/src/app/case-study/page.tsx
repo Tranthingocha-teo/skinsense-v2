@@ -200,12 +200,12 @@ export default function CaseStudyPage() {
         <div className="grid grid-cols-3 gap-2.5 md:gap-8">
           {/* C1 and C2 depict the rejected palettes, so their colours are content, not theme tokens. */}
           <figure className="flex flex-col gap-2 md:gap-3">
-            <div className="relative h-[180px] rounded-[12px] bg-[#1D1711] md:h-[300px] md:rounded-xl">
+            <div className="relative h-[180px] rounded-[12px] bg-[#F0E7C4] md:h-[300px] md:rounded-xl">
             </div>
             <figcaption className="text-[12.5px] text-muted-foreground md:text-sm">C1 · Warm dark</figcaption>
           </figure>
           <figure className="flex flex-col gap-2 md:gap-3">
-            <div className="relative h-[180px] rounded-[12px] bg-[#EEF2F5] md:h-[300px] md:rounded-xl">
+            <div className="relative h-[180px] rounded-[12px] bg-[#F4F7F3] md:h-[300px] md:rounded-xl">
             </div>
             <figcaption className="text-[12.5px] text-muted-foreground md:text-sm">C2 · Cool light</figcaption>
           </figure>

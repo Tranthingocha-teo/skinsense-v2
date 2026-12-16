@@ -234,7 +234,7 @@ export function QrImage({ value, size = 192, label }: { value: string; size?: nu
     <View accessible accessibilityRole="image" accessibilityLabel={label ?? 'Mã QR'} style={{ width: size, height: size }}>
       <Svg viewBox={`0 0 ${path.n} ${path.n}`} width={size} height={size}>
         <Rect x={0} y={0} width={path.n} height={path.n} fill="#FFFFFF" />
-        <Path d={path.d} fill="#191B19" />
+        <Path d={path.d} fill="#26332F" />
       </Svg>
     </View>
   );

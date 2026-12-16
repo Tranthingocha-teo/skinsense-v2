@@ -358,7 +358,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
                 role="button"
                 accessibilityLabel="Mở cổng bác sĩ toàn màn hình"
                 onPress={() => router.push('/specialist' as Href)}
-                className="h-9 items-center justify-center rounded-[12px] bg-emerald-600 px-3 active:scale-[0.97]"
+                className="h-9 items-center justify-center rounded-[12px] bg-primary px-3 active:scale-[0.97]"
               >
                 <Text className="text-[11.5px] font-semibold text-white">Cổng Bác sĩ</Text>
               </Pressable>
@@ -468,7 +468,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
               value={searchTerm}
               onChangeText={setSearchTerm}
               placeholder="Tìm bệnh nhân, mã BA-..., số điện thoại..."
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className="flex-1 text-[13.5px] text-foreground"
             />
           </View>
@@ -601,7 +601,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
                 <Text className="text-[12px] text-foreground">
                   AI Score: <Text className="font-bold">{c.aiAnalysis?.skinHealthScore ?? 70}</Text>
                 </Text>
-                <Text className="text-[12px] text-rose-500">
+                <Text className="text-[12px] text-amber-500">
                   Mẩn đỏ: <Text className="font-bold">{c.aiAnalysis?.rednessIndex ?? 0}%</Text>
                 </Text>
                 <Text className="text-[12px] text-amber-500">
@@ -629,7 +629,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
                   role="button"
                   disabled={isPendingDoctor}
                   onPress={() => openPrescribe(c)}
-                  className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[13px] bg-emerald-600 py-2.5 active:scale-[0.98] disabled:opacity-45"
+                  className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[13px] bg-primary py-2.5 active:scale-[0.98] disabled:opacity-45"
                 >
                   <Icon as={FileText} size={15} className="text-white" />
                   <Text className="text-[13px] font-semibold text-white">Kê Phác Đồ & Dặn Dò</Text>
@@ -700,7 +700,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
             <View className={`gap-1.5 ${MODERN_SUBCARD} p-3.5`}>
               <Text className="text-[12px] font-semibold text-foreground">Triệu chứng:</Text>
               <Text className="text-[12.5px] text-muted-foreground leading-4">{detailCase?.symptoms}</Text>
-              <Text className="mt-1 text-[12px] font-semibold text-rose-500">Tiền sử dị ứng:</Text>
+              <Text className="mt-1 text-[12px] font-semibold text-amber-500">Tiền sử dị ứng:</Text>
               <Text className="text-[12.5px] text-muted-foreground leading-4">
                 {detailCase?.allergies || 'Không ghi nhận'}
               </Text>
@@ -802,21 +802,21 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
                     value={customName}
                     onChangeText={setCustomName}
                     placeholder="Tên sản phẩm kê ngoài *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="h-11 rounded-[12px] border border-border/90 bg-background px-3 text-[12.5px] text-foreground"
                   />
                   <TextInput
                     value={customBrand}
                     onChangeText={setCustomBrand}
                     placeholder="Hãng / Nhà sản xuất"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="h-11 rounded-[12px] border border-border/90 bg-background px-3 text-[12.5px] text-foreground"
                   />
                   <TextInput
                     value={customActives}
                     onChangeText={setCustomActives}
                     placeholder="Hoạt chất (vd: Adapalene 0.1%, B5)"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="h-11 rounded-[12px] border border-border/90 bg-background px-3 text-[12.5px] text-foreground"
                   />
                   <View className="flex-row gap-1.5">
@@ -913,7 +913,7 @@ export function SpecialistPortal({ embedded = false }: { embedded?: boolean }) {
             <Pressable
               disabled={saving}
               onPress={() => void handleSubmitPrescription()}
-              className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[13px] bg-emerald-600 py-3 active:scale-[0.98] disabled:opacity-50"
+              className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[13px] bg-primary py-3 active:scale-[0.98] disabled:opacity-50"
             >
               {saving ? (
                 <ActivityIndicator size="small" color="#fff" />
