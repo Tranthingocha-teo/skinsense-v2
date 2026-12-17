@@ -14,7 +14,7 @@ describe('Tabs', () => {
     ['Settings', '/settings'],
     ['Today', '/'],
   ])('%s tab opens its screen and marks itself active', async (name, path) => {
-    const router = renderRouter(
+    const router = await renderRouter(
       {
         '(tabs)/_layout': TabsLayout,
         '(tabs)/index': stub('Today'),

@@ -40,7 +40,9 @@
       "expo-secure-store",
       [
         "expo-image-picker",
-        { "photosPermission": "SkinSense cần truy cập thư viện ảnh để bạn chọn ảnh sản phẩm." }
+        {
+          "photosPermission": "SkinSense cần truy cập thư viện ảnh để bạn chọn ảnh sản phẩm."
+        }
       ],
       "expo-localization",
       "react-native-fast-tflite",
@@ -88,7 +90,11 @@
           }
         }
       ],
-      "expo-quick-actions"
+      "expo-quick-actions",
+      "expo-image",
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

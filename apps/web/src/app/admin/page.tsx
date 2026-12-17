@@ -736,7 +736,7 @@ export default function AdminDashboardPage() {
               <ShoppingBag className="size-4" />
               <span>Đơn hàng</span>
               {summaryMetrics.pendingOrdersCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-800 text-rose-50 font-bold">
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-800 text-amber-50 font-bold">
                   {summaryMetrics.pendingOrdersCount}
                 </span>
               )}
@@ -1039,13 +1039,13 @@ export default function AdminDashboardPage() {
                               </span>
                             )}
                             {user.status === "suspended" && (
-                              <span className="inline-flex items-center gap-1.5 text-rose-800 dark:text-rose-300 text-xs font-semibold">
+                              <span className="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300 text-xs font-semibold">
                                 <XCircle className="size-4" />
                                 Đã tạm khóa
                               </span>
                             )}
                             {user.status === "rejected" && (
-                              <span className="inline-flex items-center gap-1.5 text-rose-800 dark:text-rose-300 text-xs font-semibold">
+                              <span className="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300 text-xs font-semibold">
                                 <XCircle className="size-4" />
                                 Bị từ chối
                               </span>
@@ -1072,7 +1072,7 @@ export default function AdminDashboardPage() {
                                     <button
                                       onClick={() => handleRejectShop(user.id, user.name)}
                                       disabled={saving.has(`user:${user.id}`)}
-                                      className="px-3 py-1.5 rounded-md text-xs font-semibold text-rose-800 dark:text-rose-300 hover:bg-rose-500/10 border border-rose-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                      className="px-3 py-1.5 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                       Từ chối
                                     </button>
@@ -1098,7 +1098,7 @@ export default function AdminDashboardPage() {
                                     <button
                                       onClick={() => handleRejectSpecialist(user.id, user.name)}
                                       disabled={saving.has(`user:${user.id}`)}
-                                      className="px-3 py-1.5 rounded-md text-xs font-semibold text-rose-800 dark:text-rose-300 hover:bg-rose-500/10 border border-rose-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                      className="px-3 py-1.5 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                       Từ chối
                                     </button>
@@ -1136,13 +1136,13 @@ export default function AdminDashboardPage() {
                                     {user.status === "suspended" ? (
                                       <Unlock className="size-4 text-emerald-700 dark:text-emerald-300" />
                                     ) : (
-                                      <Lock className="size-4 text-muted-foreground hover:text-rose-700" />
+                                      <Lock className="size-4 text-muted-foreground hover:text-amber-700" />
                                     )}
                                   </button>
                                   <button
                                     onClick={() => handleDeleteUser(user.id, user.name)}
                                     disabled={saving.has(`user:${user.id}`)}
-                                    className="p-2 rounded-lg text-muted-foreground hover:text-rose-700 hover:bg-surface-2 transition cursor-pointer disabled:opacity-50"
+                                    className="p-2 rounded-lg text-muted-foreground hover:text-amber-700 hover:bg-surface-2 transition cursor-pointer disabled:opacity-50"
                                     title="Xóa tài khoản"
                                     aria-label="Xóa tài khoản"
                                   >
@@ -1232,7 +1232,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setSpecialistFilter("rejected")}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
                     specialistFilter === "rejected"
-                      ? "bg-rose-700 text-white font-semibold"
+                      ? "bg-amber-700 text-white font-semibold"
                       : "bg-card border border-border text-muted-foreground"
                   }`}
                 >
@@ -1318,14 +1318,14 @@ export default function AdminDashboardPage() {
                               </span>
                             )}
                             {doc.status === "rejected" && (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-700/10 text-rose-950 dark:text-rose-200 border border-rose-800/25">
-                                <XCircle className="size-3.5 text-rose-600" />
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-700/10 text-amber-950 dark:text-amber-200 border border-amber-800/25">
+                                <XCircle className="size-3.5 text-amber-600" />
                                 Bị từ chối
                               </span>
                             )}
                             {doc.status === "suspended" && (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-700/10 text-rose-950 dark:text-rose-200 border border-rose-800/25">
-                                <XCircle className="size-3.5 text-rose-600" />
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-700/10 text-amber-950 dark:text-amber-200 border border-amber-800/25">
+                                <XCircle className="size-3.5 text-amber-600" />
                                 Đã tạm khóa
                               </span>
                             )}
@@ -1351,7 +1351,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     onClick={() => handleRejectSpecialist(doc.id, doc.name)}
                                     disabled={saving.has(`user:${doc.id}`)}
-                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-rose-600/10 text-rose-700 hover:bg-rose-600/20 border border-rose-600/30 transition cursor-pointer"
+                                    className="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-amber-600/10 text-amber-700 hover:bg-amber-600/20 border border-amber-600/30 transition cursor-pointer"
                                   >
                                     Từ chối
                                   </button>
@@ -1360,7 +1360,7 @@ export default function AdminDashboardPage() {
                                 <button
                                   onClick={() => handleRejectSpecialist(doc.id, doc.name)}
                                     disabled={saving.has(`user:${doc.id}`)}
-                                  className="px-3 py-1.5 rounded-md text-xs font-medium text-rose-700 hover:bg-rose-600/10 transition cursor-pointer"
+                                  className="px-3 py-1.5 rounded-md text-xs font-medium text-amber-700 hover:bg-amber-600/10 transition cursor-pointer"
                                 >
                                   Thu hồi quyền
                                 </button>
@@ -1854,7 +1854,7 @@ export default function AdminDashboardPage() {
                             </span>
                           )}
                           {p.status === "rejected" && (
-                            <span className="inline-flex items-center gap-1.5 text-rose-800 dark:text-rose-300 font-semibold text-xs">
+                            <span className="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300 font-semibold text-xs">
                               <XCircle className="size-4" /> Bị từ chối
                             </span>
                           )}
@@ -1870,7 +1870,7 @@ export default function AdminDashboardPage() {
                               <button
                                 onClick={() => handleRejectProduct(p.id, p.name)}
                                 disabled={saving.has(`product:${p.id}`)}
-                                className="px-3 py-1.5 rounded-md text-xs font-semibold text-rose-800 dark:text-rose-300 hover:bg-rose-500/10 border border-rose-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="px-3 py-1.5 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 Từ chối
                               </button>
@@ -1879,7 +1879,7 @@ export default function AdminDashboardPage() {
                               <button
                                 onClick={() => handleProductStatus(p.id, p.name, "hidden")}
                                 disabled={saving.has(`product:${p.id}`)}
-                                className="px-3 py-1.5 rounded-md text-xs font-semibold text-rose-800 dark:text-rose-300 hover:bg-rose-500/10 border border-rose-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="px-3 py-1.5 rounded-md text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 Ẩn khỏi sàn
                               </button>
@@ -1965,7 +1965,7 @@ export default function AdminDashboardPage() {
                               o.status === "delivered"
                                 ? "text-emerald-800 dark:text-emerald-300"
                                 : o.status === "cancelled"
-                                  ? "text-rose-800 dark:text-rose-300"
+                                  ? "text-amber-800 dark:text-amber-300"
                                   : o.status === "delivering"
                                     ? "text-sky-800 dark:text-sky-300"
                                     : "text-amber-900 dark:text-amber-300"
@@ -1998,7 +1998,7 @@ export default function AdminDashboardPage() {
                                   disabled={saving.has(`order:${o.orderCode}`)}
                                   className={`px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                                     next.status === "cancelled"
-                                      ? "text-rose-800 dark:text-rose-300 hover:bg-rose-500/10 border border-rose-600/30"
+                                      ? "text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30"
                                       : "bg-primary text-primary-foreground hover:opacity-90"
                                   }`}
                                 >
@@ -2203,7 +2203,7 @@ export default function AdminDashboardPage() {
                       type="button"
                       onClick={() => setMaintenanceMode(!maintenanceMode)}
                       className={`w-12 h-6.5 rounded-full transition relative cursor-pointer ${
-                        maintenanceMode ? "bg-rose-700" : "bg-surface-2 border border-border"
+                        maintenanceMode ? "bg-amber-700" : "bg-surface-2 border border-border"
                       }`}
                     >
                       <span
@@ -2289,7 +2289,7 @@ export default function AdminDashboardPage() {
 
       {/* MODAL 1: DUYỆT HỒ SƠ CỬA HÀNG (SHOP APPROVAL) */}
       {inspectingShop && inspectingShop.shopDetails && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#26332F]/55 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
@@ -2356,7 +2356,7 @@ export default function AdminDashboardPage() {
               <button
                 onClick={() => handleRejectShop(inspectingShop.id, inspectingShop.name)}
                 disabled={saving.has(`user:${inspectingShop.id}`)}
-                className="px-4 py-2 rounded-lg text-xs font-semibold text-rose-800 dark:text-rose-300 hover:bg-rose-500/10 border border-rose-600/30 transition cursor-pointer"
+                className="px-4 py-2 rounded-lg text-xs font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30 transition cursor-pointer"
               >
                 Từ chối cấp phép
               </button>
@@ -2375,7 +2375,7 @@ export default function AdminDashboardPage() {
 
       {/* MODAL 2: CHUYỂN ĐỔI ROLE (4 ROLE CHANGER) */}
       {editingUserRole && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#26332F]/55 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between">
               <div>
@@ -2446,7 +2446,7 @@ export default function AdminDashboardPage() {
 
       {/* MODAL SPECIALIST: XEM CHI TIẾT CCHN & DUYỆT BÁC SĨ */}
       {inspectingSpecialist && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in-50 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#26332F]/55 p-4 backdrop-blur-xs animate-in fade-in-50 duration-200">
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
@@ -2520,7 +2520,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => handleRejectSpecialist(inspectingSpecialist.id, inspectingSpecialist.name)}
                 disabled={saving.has(`user:${inspectingSpecialist.id}`)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600/10 text-rose-700 hover:bg-rose-600/20 border border-rose-600/30 transition cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-600/10 text-amber-700 hover:bg-amber-600/20 border border-amber-600/30 transition cursor-pointer"
                   >
                     Từ chối
                   </button>
@@ -2542,7 +2542,7 @@ export default function AdminDashboardPage() {
 
       {/* MODAL 3: THÊM NGƯỜI DÙNG MỚI */}
       {isAddUserOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#26332F]/55 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between">
               <div>

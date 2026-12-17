@@ -256,13 +256,11 @@ function UserProductsMarketplaceContent() {
   }, [productsList, searchTerm, selectedBrand, selectedSkinType, sortBy]);
 
   // 1. Khi bấm vào "Chi Tiết": Hiển thị trang chi tiết của sản phẩm đó
-  const handleOpenDetail = (product: ShopeeProduct) => {
-    setSelectedProduct(product);
-    setSelectedVariantIndex(0);
-    setActiveImageIndex(0);
-    setQuantity(1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+
+const handleOpenDetail = (product: ShopeeProduct) => {
+  router.push(`/shop?productId=${encodeURIComponent(product.id)}`);
+};
+
 
   // Quay lại danh sách sản phẩm
   const handleBackToList = () => {
@@ -364,9 +362,9 @@ function UserProductsMarketplaceContent() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#191B19]">
+    <div className="shop-page-surface min-h-screen bg-background text-foreground">
       {/* 1. HEADER DÀNH CHO KHÁCH HÀNG (KHÔNG CÓ GIỎ HÀNG, KHÔNG LINK SANG SHOP) */}
-      <header className="sticky top-0 z-40 border-b border-[#D8D4CA] bg-[#E8E5DE]/95 backdrop-blur-md">
+      <header className="shop-header-glass sticky top-0 z-40 border-b border-border">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-3 sm:px-6">
           {/* Logo & Slogan */}
           <div className="flex items-center gap-3">
@@ -377,21 +375,21 @@ function UserProductsMarketplaceContent() {
             >
               <LogoMark className="size-8 transition group-hover:scale-105" />
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-bold tracking-tight text-[#191B19] leading-tight">
-                  SkinSense <span className="text-[#2D5A43] font-sans text-xs font-bold tracking-wider">CLINICAL</span>
+                <span className="font-display text-lg font-medium tracking-tight text-foreground leading-tight">
+                  SkinSense <span className="text-primary font-sans text-xs font-semibold tracking-wider">CLINICAL</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#5C605C]">
+                <span className="text-[11px] font-medium text-muted-foreground">
                   Dược Mỹ Phẩm Chính Hãng 100%
                 </span>
               </div>
             </button>
 
-            <span className="h-5 w-px bg-[#D8D4CA] hidden sm:inline-block" />
+            <span className="h-5 w-px bg-border hidden sm:inline-block" />
 
             {/* Badges cam kết */}
-            <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-[#2D5A43]">
-              <span className="flex items-center gap-1 rounded-full bg-[#2D5A43]/10 px-2.5 py-0.5 border border-[#2D5A43]/20">
-                <ShieldCheck className="size-3.5 text-[#2D5A43]" />
+            <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-primary">
+              <span className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 border border-primary/20">
+                <ShieldCheck className="size-3.5 text-primary" />
                 Kiểm Nghiệm Da Liễu
               </span>
             </div>
@@ -400,21 +398,21 @@ function UserProductsMarketplaceContent() {
           {/* Ô tìm kiếm sản phẩm */}
           <div className="hidden md:flex flex-1 max-w-md mx-6">
             <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#33664C]/70" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Tìm kem chống nắng, serum B5, hoạt chất..."
-                className="w-full h-9 rounded-xl border border-[#D8D4CA] bg-white pl-9 pr-3 text-xs text-[#191B19] placeholder:text-[#8C8F8A] focus:border-[#2D5A43] focus:outline-none shadow-2xs"
+                className="w-full h-9 rounded-xl border border-border bg-background pl-9 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none shadow-2xs"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#33664C] hover:text-[#28523D]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
                 >
-                  <X className="size-3.5 text-[#33664C]" />
+                  <X className="size-3.5" />
                 </button>
               )}
             </div>
@@ -428,14 +426,14 @@ function UserProductsMarketplaceContent() {
                 onClick={() => setIsRoutineOpen((v) => !v)}
                 className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer shadow-2xs ${
                   isRoutineOpen || routineProducts.length > 0
-                    ? "border-[#2D5A43] bg-[#2D5A43] text-white hover:bg-[#234835]"
-                    : "border-[#D8D4CA] bg-white text-[#191B19] hover:border-[#2D5A43] hover:text-[#2D5A43]"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
                 }`}
                 title="Kiểm tra xung đột hoạt chất và sắp xếp routine Sáng/Tối"
               >
                 <Layers className="size-3.5" />
                 <span className="hidden sm:inline">Routine</span>
-                <span className="tabular-nums rounded-full bg-black/15 px-1.5 py-0.2 text-[10px]">
+                <span className="tabular-nums rounded-full bg-foreground/10 px-1.5 py-0.2 text-[10px]">
                   {routineProducts.length}
                 </span>
               </button>
@@ -443,22 +441,22 @@ function UserProductsMarketplaceContent() {
             {/* Đơn mua của người đang đăng nhập */}
             <Link
               href="/user/profile"
-              className="flex items-center gap-1.5 rounded-xl border border-[#D8D4CA] bg-white px-3 py-1.5 text-xs font-bold text-[#191B19] hover:border-[#2D5A43] hover:text-[#2D5A43] transition shadow-2xs whitespace-nowrap"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:border-primary hover:text-primary transition shadow-2xs whitespace-nowrap"
               title="Xem lịch sử đơn mua, theo dõi tiến trình đơn hàng và Đánh giá"
             >
-              <Package className="size-3.5 text-[#C2410C] shrink-0" />
+              <Package className="size-3.5 text-primary shrink-0" />
               <span className="hidden sm:inline">Đơn Mua Của Tôi</span>
               <span className="sm:hidden">Đơn Mua</span>
             </Link>
 
-            {/* Tài khoản: hồ sơ dựng từ phiên đăng nhập */}
+            {/* Tài khoản: hồ sơ dựng từ phiên đăng nhập (lib/profile-from-user.ts) */}
             <Link
               href="/user/profile"
-              className="flex items-center gap-1.5 rounded-xl border border-[#33664C]/30 bg-[#F6F4EF] p-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold text-[#33664C] hover:bg-[#33664C] hover:text-[#F6F4EF] transition group"
+              className="flex items-center gap-1.5 rounded-xl border border-border bg-card p-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold text-foreground hover:border-primary hover:text-primary transition"
               title="Tài khoản của tôi"
               aria-label="Tài khoản của tôi"
             >
-              <User className="size-4 text-[#33664C] group-hover:text-[#F6F4EF]" />
+              <User className="size-4 text-primary" />
               <span className="hidden md:inline font-bold">Tài khoản</span>
             </Link>
           </div>
@@ -466,33 +464,42 @@ function UserProductsMarketplaceContent() {
       </header>
 
       {/* 2. ĐIỀU KIỆN HIỂN THỊ: NẾU BẤM VÀO "CHI TIẾT" MỚI HIỆN TRANG CHI TIẾT SẢN PHẨM */}
-      {selectedProduct && currentVariant ? (
-        <main className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 space-y-6">
+      {/* 2. ĐIỀU KIỆN HIỂN THỊ: NẾU BẤM VÀO "CHI TIẾT" MỚI HIỆN TRANG CHI TIẾT SẢN PHẨM */}
+{selectedProduct && currentVariant ? (
+  <div
+    className="fixed inset-0 z-[70] overflow-y-auto bg-black/40 p-3 backdrop-blur-[3px] sm:p-6"
+    onMouseDown={(event) => {
+      if (event.target === event.currentTarget) {
+        handleBackToList();
+      }
+    }}
+  >
+    <main className="mx-auto max-w-[1100px] rounded-3xl bg-[#FAF8F5] px-4 py-5 shadow-2xl sm:px-6 sm:py-6 space-y-6">
           {/* Nút quay lại danh sách sản phẩm & Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleBackToList}
-              className="flex items-center gap-2 rounded-xl border border-[#33664C]/40 bg-[#F6F4EF] px-4 py-2 text-xs font-bold text-[#33664C] hover:bg-[#33664C] hover:text-[#F6F4EF] transition shadow-2xs cursor-pointer group"
+              className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:border-primary hover:text-primary transition shadow-2xs cursor-pointer"
             >
-              <ArrowLeft className="size-4 text-[#33664C] group-hover:text-[#F6F4EF]" />
+              <ArrowLeft className="size-4" />
               <span>Quay lại Danh Sách Sản Phẩm</span>
             </button>
 
-            <div className="text-xs text-[#5C605C] truncate max-w-xl">
+            <div className="text-xs text-muted-foreground truncate max-w-xl">
               <span>Mall</span> {">"} <span>{selectedProduct.category}</span> {">"}{" "}
-              <strong className="text-[#191B19] font-bold">{selectedProduct.brand}</strong> {">"}{" "}
+              <strong className="text-foreground font-semibold">{selectedProduct.brand}</strong> {">"}{" "}
               <span className="truncate">{selectedProduct.name}</span>
             </div>
           </div>
 
           {/* KHỐI CHI TIẾT SẢN PHẨM CHÍNH (CHUẨN 100% THEO HÌNH ẢNH USER GỬI) */}
-          <div className="rounded-3xl border border-[#D8D4CA] bg-white p-5 sm:p-7 lg:p-9 shadow-sm space-y-8">
+          <div className="shop-product-shell rounded-3xl border border-border bg-card/95 p-5 sm:p-7 lg:p-9 shadow-sm space-y-8">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
               {/* CỘT TRÁI: GALLERY ẢNH SẢN PHẨM (5 CỘT) */}
               <div className="space-y-4 lg:col-span-5">
                 {/* Ảnh bìa chính lớn */}
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[#D8D4CA]/80 bg-[#F6F4EF] shadow-2xs">
+                <div className="shop-gallery-stage relative aspect-square w-full overflow-hidden rounded-2xl border shadow-2xs">
                   <SafeProductImage
                     src={selectedProduct.images?.[activeImageIndex] || selectedProduct.coverImage}
                     alt={selectedProduct.name}
@@ -501,14 +508,15 @@ function UserProductsMarketplaceContent() {
                     seed={selectedProduct.id}
                     className="absolute inset-0 size-full object-cover"
                   />
+                  <div aria-hidden="true" className="shop-gallery-glow pointer-events-none absolute inset-0 z-10" />
                   {/* Badge Mall đỏ cũ thay bằng badge Y khoa tinh tế */}
-                  <div className="absolute top-3 left-3 rounded-lg bg-[#191B19]/85 backdrop-blur-xs px-2.5 py-1 text-xs font-bold text-white shadow-xs flex items-center gap-1">
-                    <BadgeCheck className="size-3.5 text-[#7AE5A6]" />
+                  <div className="shop-mall-badge absolute top-3 left-3 z-20 rounded-lg px-2.5 py-1 text-xs font-bold flex items-center gap-1">
+                    <BadgeCheck className="size-3.5" />
                     <span>Chính Hãng</span>
                   </div>
-                  {/* Tag giảm giá */}
+                  {/* Tag giảm giá vàng cam góc phải */}
                   {selectedProduct.discountPercent > 0 && (
-                    <span className="absolute top-3 right-3 rounded-lg border border-[#F59E0B]/40 bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-bold text-[#92400E] shadow-2xs">
+                    <span className="shop-discount-badge absolute top-3 right-3 z-20 rounded-lg px-2.5 py-0.5 text-xs font-bold">
                       GIẢM {selectedProduct.discountPercent}%
                     </span>
                   )}
@@ -528,8 +536,8 @@ function UserProductsMarketplaceContent() {
                       onClick={() => setActiveImageIndex(i)}
                       className={`relative size-16 rounded-xl overflow-hidden border-2 transition cursor-pointer shrink-0 ${
                         activeImageIndex === i
-                          ? "border-[#33664C] ring-2 ring-[#33664C]/20 shadow-xs"
-                          : "border-[#D8D4CA] opacity-75 hover:opacity-100"
+                          ? "border-primary ring-2 ring-primary/20 shadow-xs"
+                          : "border-border opacity-75 hover:opacity-100"
                       }`}
                     >
                       <SafeProductImage
@@ -545,12 +553,12 @@ function UserProductsMarketplaceContent() {
                 </div>
 
                 {/* Khối Đảm Bảo Chính Hãng */}
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#33664C]/20 bg-[#F6F4EF] p-3 text-xs text-[#33664C]">
-                  <span className="flex items-center gap-1.5 font-bold text-[#33664C]">
-                    <ShieldCheck className="size-4 text-[#33664C]" />
+                <div className="shop-trust-panel flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1.5 font-semibold text-primary">
+                    <ShieldCheck className="size-4 text-primary" />
                     <span>Đảm Bảo Chính Hãng</span>
                   </span>
-                  <span className="font-medium text-[#33664C]">3 Ngày Trả Hàng / Hoàn Tiền 100%</span>
+                  <span className="font-medium">3 Ngày Trả Hàng / Hoàn Tiền 100%</span>
                 </div>
               </div>
 
@@ -559,43 +567,43 @@ function UserProductsMarketplaceContent() {
                 <div className="space-y-4">
                   {/* Badges: Mall + Thương hiệu + Gian hàng + SKU */}
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-[#D0011B] px-2 py-0.5 text-xs font-bold text-white">
+                    <span className="shop-mall-badge rounded px-2 py-0.5 text-xs font-bold">
                       Mall
                     </span>
-                    <span className="rounded bg-[#33664C]/10 px-2 py-0.5 text-xs font-bold text-[#33664C]">
+                    <span className="rounded bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                       {selectedProduct.brand} Chính Hãng
                     </span>
-                    <span className="rounded bg-[#F6F4EF] border border-[#33664C]/20 px-2 py-0.5 text-xs font-semibold text-[#33664C] flex items-center gap-1">
-                      <Store className="size-3 text-[#33664C]" />
+                    <span className="rounded bg-card border border-border px-2 py-0.5 text-xs font-semibold text-foreground flex items-center gap-1">
+                      <Store className="size-3 text-primary" />
                       <span>Gian hàng: {selectedProduct.shopName || selectedProduct.brand}</span>
                     </span>
-                    <span className="font-mono text-xs text-[#5C605C]">
+                    <span className="font-mono text-xs text-muted-foreground">
                       SKU: {selectedProduct.sku}
                     </span>
                   </div>
 
                   {/* Tên sản phẩm */}
-                  <h1 className="text-xl sm:text-2xl font-bold leading-snug text-[#191B19]">
+                  <h1 className="font-display text-xl sm:text-2xl font-medium leading-snug text-foreground">
                     {selectedProduct.name}
                   </h1>
 
                   {/* KHỐI GIÁ KHUYẾN MÃI MALL */}
-                  <div className="space-y-1.5 rounded-2xl border border-[#33664C]/20 bg-[#F6F4EF] p-4 sm:p-5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#33664C]">
-                      <Sparkles className="size-3.5 text-[#33664C]" />
+                  <div className="shop-price-panel space-y-1.5 rounded-2xl border p-4 sm:p-5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                      <Sparkles className="size-3.5 text-primary" />
                       <span>GIÁ KHUYẾN MÃI MALL</span>
                     </div>
                     <div className="flex flex-wrap items-baseline gap-3">
-                      <span className="text-2xl sm:text-3xl font-black text-[#33664C]">
+                      <span className="font-display text-2xl sm:text-3xl font-semibold text-primary">
                         {formatVnd(currentVariant.priceVnd)}
                       </span>
                       {(currentVariant.originalPriceVnd ?? 0) > currentVariant.priceVnd && (
-                        <span className="text-sm text-[#8C8F8A] line-through">
+                        <span className="text-sm text-muted-foreground line-through">
                           {formatVnd(currentVariant.originalPriceVnd ?? 0)}
                         </span>
                       )}
                       {selectedProduct.discountPercent > 0 && (
-                        <span className="rounded bg-[#33664C] px-2 py-0.5 text-xs font-bold text-[#F6F4EF] shadow-xs">
+                        <span className="shop-discount-badge rounded px-2 py-0.5 text-xs font-bold">
                           -{selectedProduct.discountPercent}% GIẢM
                         </span>
                       )}
@@ -605,18 +613,18 @@ function UserProductsMarketplaceContent() {
                   {/* Mã Giảm Giá Của Shop */}
                   {selectedProduct.vouchers && selectedProduct.vouchers.length > 0 && (
                     <div className="space-y-1.5 pt-0.5">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-[#5C605C]">
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         MÃ GIẢM GIÁ CỦA SHOP:
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
                         {selectedProduct.vouchers.map((vc) => (
                           <div
                             key={vc.id}
-                            className="flex items-center gap-1 rounded-lg border border-dashed border-[#33664C]/30 bg-[#F6F4EF] px-2.5 py-1.5 text-xs font-medium text-[#33664C]"
+                            className="flex items-center gap-1 rounded-lg border border-dashed border-primary/30 bg-card px-2.5 py-1.5 text-xs font-medium text-foreground"
                           >
-                            <Tag className="size-3 text-[#33664C]" />
+                            <Tag className="size-3 text-primary" />
                             <span>{vc.discountLabel}</span>
-                            <span className="text-[10px] font-normal text-[#33664C]/80">({vc.minSpendLabel})</span>
+                            <span className="text-[10px] font-normal text-muted-foreground">({vc.minSpendLabel})</span>
                           </div>
                         ))}
                       </div>
@@ -624,24 +632,24 @@ function UserProductsMarketplaceContent() {
                   )}
 
                   {/* Vận chuyển */}
-                  <div className="space-y-1.5 rounded-xl border border-[#33664C]/20 bg-[#F6F4EF] p-3 text-xs">
-                    <div className="flex items-center gap-1.5 font-bold text-[#33664C]">
-                      <Truck className="size-4 text-[#33664C]" />
+                  <div className="shop-trust-panel space-y-1.5 rounded-xl border p-3 text-xs">
+                    <div className="flex items-center gap-1.5 font-semibold text-primary">
+                      <Truck className="size-4" />
                       <span>Vận Chuyển</span>
                     </div>
-                    <div className="space-y-0.5 pl-5 text-xs text-[#5C605C]">
+                    <div className="space-y-0.5 pl-5 text-xs text-muted-foreground">
                       <div>
-                        Gửi hàng từ: <strong className="text-[#191B19]">{selectedProduct.shippingInfo.shippingFrom}</strong>
+                        Gửi hàng từ:                         <strong className="text-foreground">{selectedProduct.shippingInfo.shippingFrom}</strong>
                       </div>
                       <div>
-                        Dự kiến nhận hàng: <strong className="text-[#191B19]">{selectedProduct.shippingInfo.estimatedDelivery}</strong>
+                        Dự kiến nhận hàng:                         <strong className="text-foreground">{selectedProduct.shippingInfo.estimatedDelivery}</strong>
                       </div>
                     </div>
                   </div>
 
                   {/* Phân loại hàng / Dung tích (Variants) */}
                   <div className="space-y-2">
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#33664C]">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       PHÂN LOẠI HÀNG:
                     </span>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -655,12 +663,12 @@ function UserProductsMarketplaceContent() {
                           onClick={() => setSelectedVariantIndex(idx)}
                           className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                             selectedVariantIndex === idx
-                              ? "border-[#33664C] bg-[#33664C] text-[#F6F4EF] shadow-xs"
-                              : "border border-[#33664C]/30 bg-[#F6F4EF] text-[#33664C] hover:bg-[#33664C]/10"
+                              ? "border-primary bg-primary/10 text-primary ring-2 ring-primary/20 shadow-xs"
+                              : "border-border bg-background text-muted-foreground hover:border-primary hover:text-primary"
                           }`}
                         >
                           <span>{v.name}</span>
-                          <span className="block text-[11px] font-medium opacity-90">{formatVnd(v.priceVnd)}</span>
+                          <span className="block text-[11px] font-medium opacity-80">{formatVnd(v.priceVnd)}</span>
                         </button>
                       ))}
                     </div>
@@ -668,45 +676,45 @@ function UserProductsMarketplaceContent() {
 
                   {/* Số lượng */}
                   <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#33664C]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       SỐ LƯỢNG:
                     </span>
-                    <div className="flex items-center rounded-xl border border-[#33664C]/30 bg-[#F6F4EF] overflow-hidden">
+                    <div className="flex items-center rounded-xl border border-border bg-background">
                       <button
                         type="button"
                         aria-label="Giảm số lượng"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        className="px-3 py-2 text-sm font-bold text-[#33664C] hover:bg-[#33664C] hover:text-[#F6F4EF] transition cursor-pointer"
+                        className="px-3 py-2 text-sm font-semibold text-muted-foreground hover:bg-primary/10 hover:text-primary cursor-pointer"
                       >
                         -
                       </button>
-                      <span className="px-3 py-1 text-sm font-bold text-[#33664C] bg-white tabular-nums">
+                      <span className="px-3 py-1 text-sm font-semibold text-foreground tabular-nums">
                         {quantity}
                       </span>
                       <button
                         type="button"
                         aria-label="Tăng số lượng"
                         onClick={() => setQuantity((q) => q + 1)}
-                        className="px-3 py-2 text-sm font-bold text-[#33664C] hover:bg-[#33664C] hover:text-[#F6F4EF] transition cursor-pointer"
+                        className="px-3 py-2 text-sm font-semibold text-muted-foreground hover:bg-primary/10 hover:text-primary cursor-pointer"
                       >
                         +
                       </button>
                     </div>
-                    <span className="text-xs text-[#5C605C]">
+                    <span className="text-xs text-muted-foreground">
                       Còn <strong>{currentVariant.stock}</strong> sản phẩm trong kho
                     </span>
                   </div>
                 </div>
 
                 {/* DUY NHẤT 1 NÚT: [MUA NGAY] (KHÔNG CÓ GIỎ HÀNG) */}
-                <div className="pt-4 border-t border-[#D8D4CA]/60">
+                <div className="pt-4 border-t border-border/70">
                   <button
                     type="button"
                     onClick={() => handleBuyNow(selectedProduct.id, selectedVariantIndex, quantity)}
-                    className="w-full sm:w-auto sm:min-w-[320px] h-12 rounded-xl bg-[#33664C] hover:bg-[#28523D] text-[#F6F4EF] text-sm font-bold shadow-md transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                    className="w-full sm:w-auto sm:min-w-[320px] h-12 rounded-xl bg-primary px-6 text-primary-foreground text-sm font-semibold shadow-md transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                     title="Chuyển trực tiếp sang trang thanh toán của Khách hàng"
                   >
-                    <ShoppingBag className="size-4.5 text-[#F6F4EF]" />
+                    <ShoppingBag className="size-4.5" />
                     <span>Mua Ngay</span>
                   </button>
                 </div>
@@ -714,38 +722,38 @@ function UserProductsMarketplaceContent() {
             </div>
 
             {/* BẢNG CHI TIẾT THÔNG SỐ SẢN PHẨM (CHUẨN 100% ẢNH USER GỬI) */}
-            <div className="space-y-4 border-t border-[#D8D4CA]/70 pt-6">
-              <h3 className="text-base font-bold text-[#191B19]">
+            <div className="space-y-4 border-t border-border/70 pt-6">
+              <h3 className="font-display text-base font-medium text-foreground">
                 Chi Tiết Thông Số Kỹ Thuật Sản Phẩm
               </h3>
 
-              <div className="divide-y divide-[#D8D4CA]/60 rounded-xl border border-[#D8D4CA] bg-[#FAF8F5] p-4 text-xs">
+              <div className="divide-y divide-border/70 rounded-xl border border-border bg-card p-4 text-xs">
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Danh Mục</span>
-                  <span className="text-[#191B19] font-medium sm:col-span-2">{selectedProduct.category}</span>
+                  <span className="text-muted-foreground">Danh Mục</span>
+                  <span className="text-foreground font-medium sm:col-span-2">{selectedProduct.category}</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Thương Hiệu</span>
-                  <span className="font-bold text-[#2D5A43] sm:col-span-2">{selectedProduct.brand} (Mall)</span>
+                  <span className="text-muted-foreground">Thương Hiệu</span>
+                  <span className="font-semibold text-primary sm:col-span-2">{selectedProduct.brand} (Mall)</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Xuất Xứ</span>
-                  <span className="text-[#191B19] font-medium sm:col-span-2">{selectedProduct.origin}</span>
+                  <span className="text-muted-foreground">Xuất Xứ</span>
+                  <span className="text-foreground font-medium sm:col-span-2">{selectedProduct.origin}</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Loại Da Phù Hợp</span>
-                  <span className="text-[#191B19] font-medium sm:col-span-2">{selectedProduct.specifications.skinType}</span>
+                  <span className="text-muted-foreground">Loại Da Phù Hợp</span>
+                  <span className="text-foreground font-medium sm:col-span-2">{selectedProduct.specifications.skinType}</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Thành Phần Hoạt Chất</span>
+                  <span className="text-muted-foreground">Thành Phần Hoạt Chất</span>
                   <div className="sm:col-span-2 space-y-1.5">
-                    <span className="font-bold text-[#2D5A43] block">{selectedProduct.specifications.actives}</span>
+                    <span className="font-semibold text-primary block">{selectedProduct.specifications.actives}</span>
                     {extractProductActives(selectedProduct.specifications.actives, selectedProduct.name).length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {extractProductActives(selectedProduct.specifications.actives, selectedProduct.name).map((active) => (
                           <span
                             key={active}
-                            className="inline-flex items-center rounded-md border border-[#2D5A43]/25 bg-[#2D5A43]/8 px-2 py-0.5 text-[11px] font-semibold text-[#2D5A43]"
+                            className="inline-flex items-center rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary"
                           >
                             {active}
                           </span>
@@ -755,35 +763,35 @@ function UserProductsMarketplaceContent() {
                   </div>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Dung Tích / Khối Lượng</span>
-                  <span className="text-[#191B19] font-medium sm:col-span-2">{selectedProduct.specifications.volume}</span>
+                  <span className="text-muted-foreground">Dung Tích / Khối Lượng</span>
+                  <span className="text-foreground font-medium sm:col-span-2">{selectedProduct.specifications.volume}</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Hạn Sử Dụng</span>
-                  <span className="text-[#191B19] font-medium sm:col-span-2">{selectedProduct.specifications.expiryMonths} tháng kể từ NSX</span>
+                  <span className="text-muted-foreground">Hạn Sử Dụng</span>
+                  <span className="text-foreground font-medium sm:col-span-2">{selectedProduct.specifications.expiryMonths} tháng kể từ NSX</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Số Công Bố (Bộ Y Tế)</span>
-                  <span className="font-mono font-bold text-[#191B19] sm:col-span-2">{selectedProduct.specifications.healthMinistryLicense}</span>
+                  <span className="text-muted-foreground">Số Công Bố (Bộ Y Tế)</span>
+                  <span className="font-mono font-semibold text-foreground sm:col-span-2">{selectedProduct.specifications.healthMinistryLicense}</span>
                 </div>
                 <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2 py-2 sm:grid-cols-3">
-                  <span className="text-[#5C605C]">Gửi Hàng Từ</span>
-                  <span className="text-[#191B19] font-medium sm:col-span-2">{selectedProduct.shippingInfo.shippingFrom}</span>
+                  <span className="text-muted-foreground">Gửi Hàng Từ</span>
+                  <span className="text-foreground font-medium sm:col-span-2">{selectedProduct.shippingInfo.shippingFrom}</span>
                 </div>
               </div>
 
               {/* Khối Mô Tả Sản Phẩm Chi Tiết */}
               <div className="space-y-2 pt-2">
-                <h4 className="text-sm font-bold text-[#191B19]">
+                <h4 className="font-display text-sm font-medium text-foreground">
                   Mô Tả Sản Phẩm Chi Tiết
                 </h4>
-                <div className="space-y-2 rounded-xl border border-[#D8D4CA] bg-[#FAF8F5] p-4 text-xs leading-relaxed text-[#5C605C]">
+                <div className="space-y-2 rounded-xl border border-border bg-card p-4 text-xs leading-relaxed text-muted-foreground">
                   <p>{selectedProduct.description}</p>
                   <div>
-                    <strong className="mb-0.5 block text-[#191B19]">Hướng Dẫn Sử Dụng:</strong>
+                    <strong className="mb-0.5 block text-foreground">Hướng Dẫn Sử Dụng:</strong>
                     <p>{selectedProduct.howToUse}</p>
                   </div>
-                  <div className="rounded-lg border border-[#2D5A43]/20 bg-[#2D5A43]/5 p-2.5 text-[11px] font-bold text-[#2D5A43]">
+                  <div className="rounded-lg border border-primary/20 bg-primary/5 p-2.5 text-[11px] font-semibold text-primary">
                     ✓ Cam kết 100% hàng chính hãng, tem phụ tiếng Việt và hóa đơn VAT.
                   </div>
                 </div>
@@ -791,50 +799,51 @@ function UserProductsMarketplaceContent() {
             </div>
           </div>
         </main>
+        </div>
       ) : (
         /* 3. MÀN HÌNH ĐẦU TIÊN CỦA USER: DANH SÁCH CÁC SẢN PHẨM ĐỂ CHỌN MUA */
         <>
           {/* EDITORIAL CLINICAL HERO - ẤM ÁP, TINH TẾ & TẬP TRUNG HOẠT CHẤT */}
-          <section className="border-b border-[#D8D4CA] bg-[#FAF8F5] py-7 px-4 sm:px-6">
-            <div className="mx-auto max-w-[1360px] rounded-3xl border border-[#D8D4CA] bg-white p-5 sm:p-7 shadow-xs">
+          <section className="border-b border-border/60 bg-transparent px-4 py-7 sm:px-6">
+            <div className="shop-product-shell mx-auto max-w-[1360px] rounded-3xl border border-border bg-card/95 p-5 shadow-sm sm:p-7">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
                 <div className="space-y-2.5 lg:col-span-7">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2D5A43]/25 bg-[#2D5A43]/8 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2D5A43]">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
                     <Sparkles className="size-3.5" />
                     <span>SkinSense Clinical Apothecary</span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-serif font-semibold tracking-tight text-[#191B19] leading-snug">
+                  <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-snug">
                     Sàn Dược Mỹ Phẩm Chuẩn Y Khoa Cho Hàng Rào Da
                   </h1>
-                  <p className="text-xs sm:text-sm text-[#5C605C] max-w-2xl leading-relaxed">
+                  <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
                     Minh bạch nồng độ hoạt chất, số công bố Bộ Y tế và hướng dẫn chia bước Sáng/Tối từ các thương hiệu{" "}
-                    <strong className="font-semibold text-[#191B19]">La Roche-Posay, Bioderma, CeraVe</strong>.
+                    <strong className="font-semibold text-foreground">La Roche-Posay, Bioderma, CeraVe</strong>.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 lg:col-span-5">
-                  <div className="rounded-2xl border border-[#D8D4CA] bg-[#FAF8F5] p-3 space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A43] block">
+                  <div className="rounded-2xl border border-border bg-card p-3 space-y-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-primary block">
                       Công bố BYT
                     </span>
-                    <p className="text-xs font-semibold text-[#191B19]">100% Chính hãng & VAT</p>
+                    <p className="text-xs font-semibold text-foreground">100% Chính hãng & VAT</p>
                   </div>
-                  <div className="rounded-2xl border border-[#D8D4CA] bg-[#FAF8F5] p-3 space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A43] block">
+                  <div className="rounded-2xl border border-border bg-card p-3 space-y-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-primary block">
                       Hoạt chất rõ ràng
                     </span>
-                    <p className="text-xs font-semibold text-[#191B19]">Gắn nhãn AM / PM</p>
+                    <p className="text-xs font-semibold text-foreground">Gắn nhãn AM / PM</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsRoutineOpen((v) => !v)}
-                    className="col-span-2 sm:col-span-1 rounded-2xl border border-[#2D5A43]/30 bg-[#2D5A43]/8 hover:bg-[#2D5A43]/15 p-3 text-left transition cursor-pointer space-y-1"
+                    className="col-span-2 sm:col-span-1 rounded-2xl border border-primary/25 bg-primary/5 hover:bg-primary/10 p-3 text-left transition cursor-pointer space-y-1"
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A43] flex items-center gap-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-primary flex items-center gap-1">
                       <Layers className="size-3" />
                       Routine Builder
                     </span>
-                    <p className="text-xs font-bold text-[#191B19]">
+                    <p className="text-xs font-semibold text-foreground">
                       {isRoutineOpen ? "Thu gọn" : `Kiểm tra (${routineProducts.length}) →`}
                     </p>
                   </button>
@@ -848,20 +857,20 @@ function UserProductsMarketplaceContent() {
             {/* Thanh tìm kiếm trên màn hình nhỏ */}
             <div className="md:hidden">
               <div className="relative w-full">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#8C8F8A]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Tìm sản phẩm, hãng, hoạt chất (B5, BHA...)"
-                  className="w-full h-10 rounded-xl border border-[#D8D4CA] bg-white pl-9 pr-8 text-xs text-[#191B19] placeholder:text-[#8C8F8A] focus:border-[#2D5A43] focus:outline-none shadow-2xs"
+                  className="w-full h-10 rounded-xl border border-border bg-background pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none shadow-2xs"
                 />
                 {searchTerm && (
                   <button
                     type="button"
                     onClick={() => setSearchTerm("")}
                     aria-label="Xóa từ khóa"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8C8F8A] hover:text-[#191B19]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -871,8 +880,8 @@ function UserProductsMarketplaceContent() {
 
             {/* Bộ lọc nhanh theo thương hiệu */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              <span className="text-xs font-bold text-[#33664C] shrink-0 flex items-center gap-1">
-                <Tag className="size-3.5 text-[#33664C]" />
+              <span className="text-xs font-semibold text-muted-foreground shrink-0 flex items-center gap-1">
+                <Tag className="size-3.5 text-primary" />
                 Thương hiệu:
               </span>
               {brands.map((brand) => (
@@ -882,8 +891,8 @@ function UserProductsMarketplaceContent() {
                   onClick={() => setSelectedBrand(brand)}
                   className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition shrink-0 cursor-pointer ${
                     selectedBrand === brand
-                      ? "bg-[#33664C] text-[#F6F4EF] shadow-xs"
-                      : "border border-[#33664C]/30 bg-[#F6F4EF] text-[#33664C] hover:bg-[#33664C]/10"
+                      ? "bg-primary text-primary-foreground shadow-xs"
+                      : "border border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
                   }`}
                 >
                   {brand}
@@ -892,10 +901,10 @@ function UserProductsMarketplaceContent() {
             </div>
 
             {/* Bộ lọc theo vấn đề / loại da & Sắp xếp */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D8D4CA]/60 pt-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border/70 pt-3">
               <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                <span className="text-xs font-bold text-[#5C605C] shrink-0 flex items-center gap-1">
-                  <Filter className="size-3.5 text-[#2D5A43]" />
+                <span className="text-xs font-semibold text-muted-foreground shrink-0 flex items-center gap-1">
+                  <Filter className="size-3.5 text-primary" />
                   Nhu cầu da:
                 </span>
                 {SKIN_TYPES.map((st) => (
@@ -905,8 +914,8 @@ function UserProductsMarketplaceContent() {
                     onClick={() => setSelectedSkinType(st.id)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition shrink-0 cursor-pointer ${
                       selectedSkinType === st.id
-                        ? "bg-[#191B19] text-white shadow-2xs"
-                        : "border border-[#D8D4CA]/80 bg-white text-[#5C605C] hover:border-[#2D5A43] hover:text-[#191B19]"
+                        ? "bg-primary text-primary-foreground shadow-xs"
+                        : "border border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
                     }`}
                   >
                     {renderSkinTypeIcon(st.id)}
@@ -916,11 +925,11 @@ function UserProductsMarketplaceContent() {
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 text-xs">
-                <span className="text-[#33664C] font-medium">Sắp xếp:</span>
+                <span className="text-muted-foreground font-medium">Sắp xếp:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="h-9 rounded-xl border border-[#D8D4CA] bg-white px-3 text-xs font-bold text-[#191B19] focus:outline-none focus:border-[#2D5A43]"
+                  className="h-9 rounded-xl border border-border bg-background px-3 text-xs font-semibold text-foreground focus:outline-none focus:border-primary"
                 >
                   <option value="default">Mặc định</option>
                   <option value="price-asc">Giá: Thấp đến Cao</option>
@@ -936,15 +945,15 @@ function UserProductsMarketplaceContent() {
             {isRoutineOpen && (
               <section
                 aria-label="Xây dựng chu trình dưỡng da"
-                className="rounded-3xl border border-[#2D5A43]/30 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+                className="shop-product-shell rounded-3xl border border-primary/25 bg-card/95 p-5 shadow-sm space-y-4 sm:p-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8D4CA]/70 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-3">
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#191B19] flex items-center gap-2">
-                      <Layers className="size-4 text-[#2D5A43]" />
+                    <h3 className="font-display text-lg font-medium text-foreground flex items-center gap-2">
+                      <Layers className="size-4 text-primary" />
                       Xây dựng Routine & Kiểm tra xung đột hoạt chất
                     </h3>
-                    <p className="text-xs text-[#5C605C]">
+                    <p className="text-xs text-muted-foreground">
                       Chọn &ldquo;+ Routine&rdquo; ở từng sản phẩm để kiểm tra thứ tự bước Làm sạch → Đặc trị → Phục hồi → Chống nắng và cảnh báo tương tác hoạt chất.
                     </p>
                   </div>
@@ -953,7 +962,7 @@ function UserProductsMarketplaceContent() {
                       <button
                         type="button"
                         onClick={() => setRoutineIds([])}
-                        className="rounded-xl border border-[#D8D4CA] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#5C605C] hover:text-[#191B19] cursor-pointer"
+                        className="rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary hover:text-primary cursor-pointer"
                       >
                         Làm mới danh sách
                       </button>
@@ -962,7 +971,7 @@ function UserProductsMarketplaceContent() {
                       type="button"
                       onClick={() => setIsRoutineOpen(false)}
                       aria-label="Đóng bảng xây dựng routine"
-                      className="rounded-xl border border-[#D8D4CA] p-1.5 text-[#5C605C] hover:text-[#191B19] cursor-pointer"
+                      className="rounded-xl border border-border p-1.5 text-muted-foreground hover:border-primary hover:text-primary cursor-pointer"
                     >
                       <X className="size-4" />
                     </button>
@@ -970,7 +979,7 @@ function UserProductsMarketplaceContent() {
                 </div>
 
                 {routineProducts.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-[#D8D4CA] bg-[#FAF8F5] p-6 text-center text-xs text-[#5C605C]">
+                  <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-center text-xs text-muted-foreground">
                     Chưa có sản phẩm nào trong Routine thử nghiệm. Nhấn <strong>&ldquo;+ Routine&rdquo;</strong> trên bất kỳ thẻ sản phẩm nào bên dưới để thêm.
                   </div>
                 ) : (
@@ -984,19 +993,19 @@ function UserProductsMarketplaceContent() {
                             className={`rounded-2xl border p-3.5 text-xs flex items-start gap-2.5 ${
                               warn.severity === "caution"
                                 ? "border-amber-300 bg-amber-50 text-amber-950"
-                                : "border-[#D8D4CA] bg-[#FAF8F5] text-[#191B19]"
+                                : "border-border bg-card text-foreground"
                             }`}
                           >
                             <AlertTriangle className="size-4 shrink-0 text-amber-700 mt-0.5" />
                             <div className="space-y-0.5">
                               <div className="font-bold">{warn.title}</div>
-                              <div className="text-[#5C605C] leading-relaxed">{warn.advice}</div>
+                              <div className="text-muted-foreground leading-relaxed">{warn.advice}</div>
                             </div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-[#2D5A43]/25 bg-[#2D5A43]/8 p-3 text-xs text-[#2D5A43] flex items-center gap-2 font-semibold">
+                      <div className="rounded-2xl border border-primary/25 bg-primary/10 p-3 text-xs text-primary flex items-center gap-2 font-semibold">
                         <CheckCircle2 className="size-4 shrink-0" />
                         <span>Các hoạt chất trong chu trình hiện tại tương thích an toàn, chưa ghi nhận xung đột.</span>
                       </div>
@@ -1010,7 +1019,7 @@ function UserProductsMarketplaceContent() {
                         return (
                           <div
                             key={rp.id}
-                            className="flex items-start gap-2.5 rounded-2xl border border-[#D8D4CA] bg-[#FAF8F5] p-3 text-xs"
+                            className="flex items-start gap-2.5 rounded-2xl border border-border bg-card p-3 text-xs"
                           >
                             <SafeProductImage
                               src={rp.coverImage || rp.images?.[0]}
@@ -1018,24 +1027,24 @@ function UserProductsMarketplaceContent() {
                               brand={rp.brand}
                               category={rp.category}
                               seed={rp.id}
-                              className="size-12 rounded-xl object-cover border border-[#D8D4CA] shrink-0"
+                              className="size-12 rounded-xl object-cover border border-border shrink-0"
                             />
                             <div className="min-w-0 flex-1 space-y-1">
                               <div className="flex items-center justify-between gap-1">
-                                <span className="text-[10px] font-bold text-[#2D5A43] uppercase tracking-wider">
+                                <span className="text-[10px] font-semibold text-primary uppercase tracking-wider">
                                   {ROUTINE_STEP_LABELS[stepCat]}
                                 </span>
-                                <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold border border-[#D8D4CA] text-[#191B19]">
+                                <span className="rounded bg-background px-1.5 py-0.5 text-[10px] font-semibold border border-border text-foreground">
                                   {slot}
                                 </span>
                               </div>
-                              <p className="font-semibold text-[#191B19] line-clamp-2 leading-snug">{rp.name}</p>
+                              <p className="font-semibold text-foreground line-clamp-2 leading-snug">{rp.name}</p>
                             </div>
                             <button
                               type="button"
                               onClick={() => toggleRoutineProduct(rp)}
                               aria-label={`Gỡ ${rp.name} khỏi routine`}
-                              className="text-[#8C8F8A] hover:text-[#191B19] shrink-0 cursor-pointer"
+                              className="text-muted-foreground hover:text-primary shrink-0 cursor-pointer"
                             >
                               <X className="size-3.5" />
                             </button>
@@ -1045,20 +1054,20 @@ function UserProductsMarketplaceContent() {
                     </div>
 
                     {/* Thanh đồng bộ Supabase / Mua trọn bộ Routine */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#D8D4CA]/70 pt-3.5">
-                      <div className="text-xs text-[#5C605C]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border/70 pt-3.5">
+                      <div className="text-xs text-muted-foreground">
                         {routineSaveStatus === "saved" ? (
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#2D5A43]">
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
                             <CheckCircle2 className="size-4" />
                             <span>Đã đồng bộ lên tài khoản!</span>
-                            <Link href="/app/routine" className="underline hover:text-[#191B19] ml-1">
+                            <Link href="/app/routine" className="underline hover:text-primary ml-1">
                               Mở Routine hàng ngày →
                             </Link>
                           </span>
                         ) : routineSaveStatus === "need-auth" ? (
                           <span className="text-amber-800 font-medium">
                             Bạn chưa đăng nhập.{" "}
-                            <Link href="/" className="font-bold underline text-[#2D5A43]">
+                            <Link href="/" className="font-semibold underline text-primary">
                               Đăng nhập Google ở Trang chủ
                             </Link>{" "}
                             để lưu vĩnh viễn vào tài khoản.
@@ -1075,7 +1084,7 @@ function UserProductsMarketplaceContent() {
                           type="button"
                           onClick={handleSaveRoutineToAccount}
                           disabled={isSavingRoutine}
-                          className="h-9 rounded-xl bg-[#2D5A43] px-4 text-xs font-bold text-white hover:bg-[#234835] disabled:opacity-60 transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
+                          className="h-10 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground disabled:opacity-60 transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
                         >
                           <CheckCircle2 className="size-3.5" />
                           <span>{isSavingRoutine ? "Đang lưu..." : "Lưu vào Routine của tôi"}</span>
@@ -1083,7 +1092,7 @@ function UserProductsMarketplaceContent() {
                         <button
                           type="button"
                           onClick={handleBuyRoutineBundle}
-                          className="h-9 rounded-xl border border-[#191B19] bg-[#191B19] px-4 text-xs font-bold text-white hover:bg-[#2D5A43] hover:border-[#2D5A43] transition cursor-pointer inline-flex items-center gap-1.5"
+                          className="h-10 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
                         >
                           <ShoppingBag className="size-3.5" />
                           <span>Đặt mua cả bộ ({routineProducts.length} SP)</span>
@@ -1096,19 +1105,19 @@ function UserProductsMarketplaceContent() {
             )}
 
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="text-sm sm:text-base font-bold text-[#191B19] uppercase tracking-wide flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-semibold text-foreground uppercase tracking-wide flex items-center gap-2">
                 <span>Danh Sách Sản Phẩm</span>
-                <span className="text-xs font-normal text-[#5C605C]">
+                <span className="text-xs font-normal text-muted-foreground">
                   ({filteredProducts.length} sản phẩm sẵn có)
                 </span>
               </h2>
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-[#D8D4CA] bg-white p-12 text-center space-y-3">
-                <Package className="mx-auto size-12 text-[#8C8F8A]" />
-                <p className="text-sm font-bold text-[#191B19]">Không tìm thấy sản phẩm phù hợp</p>
-                <p className="text-xs text-[#5C605C]">Vui lòng thử xóa từ khóa tìm kiếm hoặc chọn thương hiệu khác.</p>
+              <div className="rounded-3xl border border-dashed border-border bg-card p-12 text-center space-y-3">
+                <Package className="mx-auto size-12 text-muted-foreground" />
+                <p className="text-sm font-semibold text-foreground">Không tìm thấy sản phẩm phù hợp</p>
+                <p className="text-xs text-muted-foreground">Vui lòng thử xóa từ khóa tìm kiếm hoặc chọn thương hiệu khác.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -1116,13 +1125,13 @@ function UserProductsMarketplaceContent() {
                     setSelectedBrand(ALL_BRANDS);
                     setSelectedSkinType("all");
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#33664C] text-[#F6F4EF] text-xs font-bold hover:bg-[#28523D] transition cursor-pointer"
+                  className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition shadow-2xs"
                 >
                   Xóa Bộ Lọc
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4">
+              <div className="shop-buyer-grid grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4">
                 {filteredProducts.map((prod) => {
                   const defaultVariant = prod.variants?.[0] || { name: "Mặc định", priceVnd: prod.priceVnd };
                   const discountPercent = prod.discountPercent;
@@ -1134,12 +1143,12 @@ function UserProductsMarketplaceContent() {
                   return (
                     <div
                       key={prod.id}
-                      className="group flex flex-col rounded-2xl border border-[#D8D4CA] bg-white p-3.5 shadow-2xs hover:shadow-md hover:border-[#2D5A43]/60 transition-all duration-200"
+                      className="shop-buyer-card group flex flex-col rounded-2xl border border-border bg-card p-3.5 text-left transition-all duration-200"
                     >
                       {/* Ảnh sản phẩm + Badge Y khoa & AM/PM */}
                       <div
                         onClick={() => handleOpenDetail(prod)}
-                        className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#FAF8F5] cursor-pointer mb-3 border border-[#D8D4CA]/40"
+                        className="shop-gallery-stage relative aspect-square w-full overflow-hidden rounded-xl cursor-pointer mb-3 border border-border/60"
                       >
                         <SafeProductImage
                           src={prod.coverImage || prod.images?.[0]}
@@ -1149,27 +1158,28 @@ function UserProductsMarketplaceContent() {
                           seed={prod.id}
                           className="absolute inset-0 size-full object-cover transition duration-300 group-hover:scale-105"
                         />
+                        <div aria-hidden="true" className="shop-gallery-glow pointer-events-none absolute inset-0 z-10" />
                         {/* Badge Chính Hãng */}
-                        <span className="absolute top-2 left-2 rounded-md bg-[#191B19]/85 backdrop-blur-xs px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-xs">
+                        <span className="shop-mall-badge absolute top-2 left-2 z-20 rounded-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">
                           Chính Hãng
                         </span>
                         {/* Nhãn AM/PM */}
-                        <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded-md border border-[#D8D4CA] bg-white/95 px-1.5 py-0.5 text-[9px] font-bold text-[#191B19] shadow-2xs">
+                        <span className="absolute top-2 right-2 z-20 inline-flex items-center gap-0.5 rounded-md border border-border bg-card/95 px-1.5 py-0.5 text-[9px] font-bold text-foreground shadow-2xs">
                           {slot === "AM" ? (
                             <Sun className="size-2.5 text-amber-600" />
                           ) : slot === "PM" ? (
-                            <Moon className="size-2.5 text-[#2D5A43]" />
+                            <Moon className="size-2.5 text-primary" />
                           ) : (
                             <>
                               <Sun className="size-2.5 text-amber-600" />
-                              <Moon className="size-2.5 text-[#2D5A43]" />
+                              <Moon className="size-2.5 text-primary" />
                             </>
                           )}
                           <span>{slot}</span>
                         </span>
                         {/* Tag giảm giá ở góc dưới phải ảnh */}
                         {discountPercent > 0 && (
-                          <span className="absolute bottom-2 right-2 rounded-md border border-[#F59E0B]/40 bg-[#FEF3C7] px-1.5 py-0.5 text-[9px] font-bold text-[#92400E] shadow-2xs">
+                          <span className="shop-discount-badge absolute bottom-2 right-2 z-20 rounded-md px-1.5 py-0.5 text-[9px] font-bold">
                             -{discountPercent}%
                           </span>
                         )}
@@ -1178,17 +1188,17 @@ function UserProductsMarketplaceContent() {
                       {/* Thông tin sản phẩm */}
                       <div className="flex-1 flex flex-col">
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D5A43] truncate">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-primary truncate">
                             {prod.brand}
                           </span>
-                          <span className="text-[10px] font-medium text-[#5C605C] shrink-0">
+                          <span className="text-[10px] font-medium text-muted-foreground shrink-0">
                             {stepLabel}
                           </span>
                         </div>
 
                         <h3
                           onClick={() => handleOpenDetail(prod)}
-                          className="text-xs font-semibold text-[#191B19] line-clamp-2 leading-snug cursor-pointer group-hover:text-[#2D5A43] transition mb-2 min-h-[34px]"
+                          className="text-xs font-semibold text-foreground line-clamp-2 leading-snug cursor-pointer group-hover:text-primary transition mb-2 min-h-[34px]"
                           title={prod.name}
                         >
                           {prod.name}
@@ -1200,7 +1210,7 @@ function UserProductsMarketplaceContent() {
                             {actives.map((act) => (
                               <span
                                 key={act}
-                                className="rounded-md border border-[#2D5A43]/20 bg-[#2D5A43]/6 px-1.5 py-0.5 text-[10px] font-medium text-[#2D5A43] truncate max-w-full"
+                                className="rounded-md border border-primary/20 bg-primary/5 px-1.5 py-0.5 text-[10px] font-medium text-primary truncate max-w-full"
                               >
                                 {act}
                               </span>
@@ -1209,14 +1219,14 @@ function UserProductsMarketplaceContent() {
                         )}
 
                         {/* Giá tiền + Nút thêm nhanh vào Routine */}
-                        <div className="mt-auto pt-2 border-t border-[#D8D4CA]/50 space-y-1">
+                        <div className="mt-auto pt-2 border-t border-border/70 space-y-1">
                           <div className="flex items-baseline justify-between gap-1">
                             <div className="flex items-baseline gap-1.5 min-w-0">
-                              <span className="text-sm font-bold text-[#191B19] tabular-nums">
+                              <span className="text-sm font-semibold text-foreground tabular-nums">
                                 {formatVnd(prod.priceVnd)}
                               </span>
                               {prod.originalPriceVnd > prod.priceVnd && (
-                                <span className="text-[10px] text-[#8C8F8A] line-through tabular-nums truncate">
+                                <span className="text-[10px] text-muted-foreground line-through tabular-nums truncate">
                                   {formatVnd(prod.originalPriceVnd)}
                                 </span>
                               )}
@@ -1227,8 +1237,8 @@ function UserProductsMarketplaceContent() {
                               aria-label={inRoutine ? `Bỏ ${prod.name} khỏi routine` : `Thêm ${prod.name} vào routine`}
                               className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold transition cursor-pointer inline-flex items-center gap-0.5 ${
                                 inRoutine
-                                  ? "bg-[#2D5A43] text-white"
-                                  : "border border-[#D8D4CA] bg-[#FAF8F5] text-[#5C605C] hover:border-[#2D5A43] hover:text-[#2D5A43]"
+                                  ? "bg-primary text-primary-foreground"
+                                  : "border border-border bg-background text-muted-foreground hover:border-primary hover:text-primary"
                               }`}
                             >
                               {inRoutine ? <CheckCircle2 className="size-2.5" /> : <Plus className="size-2.5" />}
@@ -1236,32 +1246,32 @@ function UserProductsMarketplaceContent() {
                             </button>
                           </div>
 
-                          <span className="text-[10px] text-[#5C605C] block truncate">
+                          <span className="text-[10px] text-muted-foreground block truncate">
                             Dung tích: {defaultVariant.name}
                           </span>
                         </div>
 
                         {/* ĐÚNG 2 NÚT BẤM THEO YÊU CẦU: [CHI TIẾT] VÀ [MUA NGAY] */}
                         <div className="mt-3 grid grid-cols-2 gap-1.5">
-                          {/* NÚT 1: [Chi Tiết] -> Màu kem #F6F4EF, viền/chữ/icon màu xanh #33664C */}
+                          {/* NÚT 1: [Chi Tiết] -> Bấm vào thì phần chi tiết sản phẩm mới hiện */}
                           <button
                             type="button"
                             onClick={() => handleOpenDetail(prod)}
-                            className="flex items-center justify-center gap-1 h-9 rounded-xl border border-[#33664C]/40 bg-[#F6F4EF] text-[11px] font-semibold text-[#33664C] hover:bg-[#33664C] hover:text-[#F6F4EF] transition cursor-pointer group"
+                            className="flex items-center justify-center gap-1 h-9 rounded-xl border border-border bg-card text-[11px] font-semibold text-foreground hover:border-primary hover:text-primary transition cursor-pointer"
                             title="Bấm để xem chi tiết sản phẩm"
                           >
-                            <Eye className="size-3 text-[#33664C] group-hover:text-[#F6F4EF]" />
+                            <Eye className="size-3 text-primary" />
                             <span>Chi Tiết</span>
                           </button>
 
-                          {/* NÚT 2: [Mua Ngay] -> Màu xanh #33664C, chữ/icon màu kem #F6F4EF */}
+                          {/* NÚT 2: [Mua Ngay] -> Bấm vào thì trang thanh toán hiện */}
                           <button
                             type="button"
                             onClick={() => handleBuyNow(prod.id, 0, 1)}
-                            className="flex items-center justify-center gap-1 h-9 rounded-xl bg-[#33664C] hover:bg-[#28523D] text-[11px] font-bold text-[#F6F4EF] transition shadow-2xs cursor-pointer active:scale-[0.98]"
+                            className="flex items-center justify-center gap-1 h-9 rounded-xl bg-primary text-[11px] font-semibold text-primary-foreground transition shadow-2xs cursor-pointer active:scale-[0.98]"
                             title="Bấm để mua ngay và chuyển sang trang thanh toán"
                           >
-                            <ShoppingBag className="size-3 text-[#F6F4EF]" />
+                            <ShoppingBag className="size-3" />
                             <span>Mua Ngay</span>
                           </button>
                         </div>
@@ -1283,7 +1293,7 @@ export default function UserProductsMarketplacePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F6F4EF] p-8 text-center text-xs font-semibold text-[#5C605C] flex items-center justify-center">
+        <div className="shop-page-surface min-h-screen p-8 text-center text-xs font-semibold text-muted-foreground flex items-center justify-center">
           Đang tải Sản Phẩm...
         </div>
       }

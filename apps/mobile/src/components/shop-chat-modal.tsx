@@ -108,7 +108,7 @@ export function ShopChatModal({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        className="flex-1 justify-end bg-black/75"
+        className="flex-1 justify-end bg-[#26332F]/75"
       >
         <View className="h-[80%] rounded-t-3xl border-t border-border bg-card p-4 pb-6">
           {/* Header */}
@@ -210,7 +210,7 @@ export function ShopChatModal({
               value={inputText}
               onChangeText={setInputText}
               placeholder="Nhập tin nhắn gửi Gian hàng..."
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className="flex-1 min-h-11 rounded-control border border-border bg-surface-2 px-3.5 py-2 text-[13px] text-foreground"
             />
             <Pressable

@@ -63,7 +63,7 @@ export function positionAt(i: number, p: number, out: number[]) {
 }
 
 // Point size factor: points outside the zones dim to 0.3 as the zones split.
-export const presenceAt = (i: number, p: number) => (ZONE_OF[i] < 0 ? 1 - 0.7 * splitAt(p) : 1);
+export const presenceAt = (i: number, p: number) => (ZONE_OF[i] < 0 ? 1 - 0.45 * splitAt(p) : 1);
 
 // 0 when the box's top enters at the viewport bottom, 1 once the box is centred, clamped.
 export const progressFor = (top: number, height: number, viewportHeight: number) =>

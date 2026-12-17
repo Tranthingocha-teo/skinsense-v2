@@ -28,7 +28,7 @@ import {
   View,
 } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy'; // SDK 58 moved writeAsStringAsync here
 import * as Sharing from 'expo-sharing';
 import { exportNotesAndTagsCsv, exportRoutineCsv, exportSpotsCsv, exportZoneReadingsCsv } from '@skinsense/domain';
 import { submitRoleApplicationRemote } from '@/lib/api';
@@ -584,7 +584,7 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
                 value={applyName}
                 onChangeText={setApplyName}
                 placeholder={applyRole === 'specialist' ? 'Họ và tên Bác sĩ *' : 'Họ và tên Chủ gian hàng *'}
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
               <TextInput
@@ -593,7 +593,7 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
                 keyboardType="email-address"
                 autoCapitalize="none"
                 placeholder="Email đăng nhập tài khoản *"
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
               <TextInput
@@ -601,7 +601,7 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
                 onChangeText={setApplyPhone}
                 keyboardType="phone-pad"
                 placeholder="Số điện thoại liên hệ"
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
 
@@ -611,21 +611,21 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
                     value={licenseId}
                     onChangeText={setLicenseId}
                     placeholder="Số Chứng chỉ hành nghề (CCHN) *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className={MODERN_INPUT}
                   />
                   <TextInput
                     value={hospital}
                     onChangeText={setHospital}
                     placeholder="Bệnh viện / Phòng khám công tác"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className={MODERN_INPUT}
                   />
                   <TextInput
                     value={specialty}
                     onChangeText={setSpecialty}
                     placeholder="Chuyên khoa"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className={MODERN_INPUT}
                   />
                 </>
@@ -635,21 +635,21 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
                     value={shopName}
                     onChangeText={setShopName}
                     placeholder="Tên Gian hàng Chính hãng *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className={MODERN_INPUT}
                   />
                   <TextInput
                     value={shopAddress}
                     onChangeText={setShopAddress}
                     placeholder="Địa chỉ kho / chi nhánh"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className={MODERN_INPUT}
                   />
                   <TextInput
                     value={licenseId}
                     onChangeText={setLicenseId}
                     placeholder="Số GPKD / Công bố mỹ phẩm"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className={MODERN_INPUT}
                   />
                 </>

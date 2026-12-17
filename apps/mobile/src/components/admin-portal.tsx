@@ -532,7 +532,7 @@ export function AdminPortal() {
                     value={searchQuery}
                     onChangeText={setSearchQuery}
                     placeholder="Tìm tên, email, SĐT, CCHN, Shop..."
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="flex-1 text-[13.5px] text-foreground"
                   />
                 </View>
@@ -634,7 +634,7 @@ export function AdminPortal() {
                                     `Đã phê duyệt Cửa hàng "${u.name}"`,
                                   )
                                 }
-                                className="rounded-[12px] bg-emerald-600 px-3.5 py-2 active:scale-[0.98]"
+                                className="rounded-[12px] bg-primary px-3.5 py-2 active:scale-[0.98]"
                               >
                                 <Text className="text-[11.5px] font-semibold text-white">Duyệt Shop</Text>
                               </Pressable>
@@ -763,7 +763,7 @@ export function AdminPortal() {
                           <Pressable
                             disabled={busyKey === `doc:${s.id}`}
                             onPress={() => void handleDecideDoctor(s, 'approve')}
-                            className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[12px] bg-emerald-600 py-2.5 active:scale-[0.98]"
+                            className="flex-1 flex-row items-center justify-center gap-1.5 rounded-[12px] bg-primary py-2.5 active:scale-[0.98]"
                           >
                             <Icon as={CheckCircle2} size={14} className="text-white" />
                             <Text className="text-[12.5px] font-semibold text-white">Phê duyệt CCHN</Text>
@@ -818,14 +818,14 @@ export function AdminPortal() {
                       value={assignRoutineEmail}
                       onChangeText={setAssignRoutineEmail}
                       placeholder="Email người nhận phác đồ..."
-                      placeholderTextColor="#888"
+                      placeholderTextColor="#596B65"
                       autoCapitalize="none"
                       className="flex-1 h-11 rounded-[13px] border border-border/90 bg-surface-2 px-3.5 text-[12.5px] text-foreground"
                     />
                     <Pressable
                       disabled={busyKey === 'alloc-routine'}
                       onPress={() => void handleAllocateRoutine()}
-                      className="flex-row items-center gap-1.5 rounded-[13px] bg-emerald-600 px-3.5 py-2 active:scale-[0.98]"
+                      className="flex-row items-center gap-1.5 rounded-[13px] bg-primary px-3.5 py-2 active:scale-[0.98]"
                     >
                       <Icon as={Send} size={13} className="text-white" />
                       <Text className="text-[12px] font-semibold text-white">Phân bổ</Text>
@@ -913,7 +913,7 @@ export function AdminPortal() {
                         <Pressable
                           disabled={busyKey === `prod:${p.id}`}
                           onPress={() => void handleModerateProduct(p, 'approved')}
-                          className="flex-1 items-center rounded-[12px] bg-emerald-600 py-2.5 active:scale-[0.98]"
+                          className="flex-1 items-center rounded-[12px] bg-primary py-2.5 active:scale-[0.98]"
                         >
                           <Text className="text-[12px] font-semibold text-white">Phê duyệt</Text>
                         </Pressable>
@@ -1102,14 +1102,14 @@ export function AdminPortal() {
               value={newUserName}
               onChangeText={setNewUserName}
               placeholder="Họ và tên *"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className={MODERN_INPUT}
             />
             <TextInput
               value={newUserEmail}
               onChangeText={setNewUserEmail}
               placeholder="Email *"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               autoCapitalize="none"
               className={MODERN_INPUT}
             />
@@ -1117,7 +1117,7 @@ export function AdminPortal() {
               value={newUserPhone}
               onChangeText={setNewUserPhone}
               placeholder="Số điện thoại"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className={MODERN_INPUT}
             />
             <View className="flex-row gap-2">
@@ -1146,7 +1146,7 @@ export function AdminPortal() {
 
       {/* Change Role Modal */}
       <Modal visible={editingRoleUser !== null} animationType="fade" transparent>
-        <View className="flex-1 items-center justify-center bg-black/75 px-5">
+        <View className="flex-1 items-center justify-center bg-[#26332F]/75 px-5">
           <View className="w-full max-w-sm rounded-[24px] border border-border/90 bg-card p-5 gap-3.5">
             <Text className="font-display text-[19px] font-normal text-foreground">
               Phân quyền: {editingRoleUser?.name}

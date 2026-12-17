@@ -20,6 +20,7 @@
   {"name":"class-variance-authority","package":"class-variance-authority","license":"Apache-2.0"},
   {"name":"clsx","package":"clsx","license":"MIT"},
   {"name":"expo-asset","package":"expo-asset","license":"MIT"},
+  {"name":"expo-camera","package":"expo-camera","license":"MIT"},
   {"name":"expo-constants","package":"expo-constants","license":"MIT"},
   {"name":"expo-crypto","package":"expo-crypto","license":"MIT"},
   {"name":"expo-dev-client","package":"expo-dev-client","license":"MIT"},

@@ -32,7 +32,7 @@ beforeEach(async () => {
 });
 
 async function renderApp() {
-  const router = renderRouter({ _layout: AppLayout, index: () => <Text>Today screen</Text> }, { initialUrl: '/' });
+  const router = await renderRouter({ _layout: AppLayout, index: () => <Text>Today screen</Text> }, { initialUrl: '/' });
   await router; // RNTL 14 renders asynchronously
 }
 

@@ -201,9 +201,9 @@ export function BuyerOrdersModal({
       case 'cancelled':
         return {
           label: 'Đã hủy đơn',
-          bg: 'bg-rose-500/10 dark:bg-rose-500/20',
-          text: 'text-rose-600 dark:text-rose-400',
-          border: 'border-rose-500/30',
+          bg: 'bg-amber-500/10 dark:bg-amber-500/20',
+          text: 'text-amber-600 dark:text-amber-400',
+          border: 'border-amber-500/30',
         };
       default:
         return {
@@ -459,9 +459,9 @@ export function BuyerOrdersModal({
                         role="button"
                         accessibilityLabel="Hủy đơn hàng"
                         onPress={() => handleCancel(order)}
-                        className="rounded-[12px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 active:scale-[0.97]"
+                        className="rounded-[12px] border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 active:scale-[0.97]"
                       >
-                        <Text className="text-[12.5px] font-medium text-rose-600 dark:text-rose-400">
+                        <Text className="text-[12.5px] font-medium text-amber-600 dark:text-amber-400">
                           Hủy đơn hàng
                         </Text>
                       </Pressable>
@@ -544,7 +544,7 @@ export function BuyerOrdersModal({
         {/* Giao nhanh Live Tracking Timeline Overlay                    */}
         {/* ------------------------------------------------------------- */}
         {trackingOrder && (
-          <View className="absolute inset-0 z-50 justify-end bg-black/65">
+          <View className="absolute inset-0 z-50 justify-end bg-[#26332F]/65">
             <View
               className="rounded-t-[28px] border-t border-border/90 bg-card px-5 pt-3 gap-4 max-h-[85%]"
               style={{ paddingBottom: Math.max(bottom + 16, 28) }}
@@ -580,7 +580,7 @@ export function BuyerOrdersModal({
               {/* Shipping Destination */}
               <View className={`${MODERN_SUBCARD} p-3.5 gap-1`}>
                 <View className="flex-row items-center gap-1.5">
-                  <Icon as={MapPin} size={14} className="text-rose-500" />
+                  <Icon as={MapPin} size={14} className="text-amber-500" />
                   <Text className="text-[12px] font-semibold text-foreground">
                     Địa chỉ nhận hàng:
                   </Text>
@@ -667,7 +667,7 @@ export function BuyerOrdersModal({
         {/* Rating & Review Overlay (Khách bấm Đã Nhận Hàng)              */}
         {/* ------------------------------------------------------------- */}
         {ratingOrder && (
-          <View className="absolute inset-0 z-50 justify-end bg-black/65">
+          <View className="absolute inset-0 z-50 justify-end bg-[#26332F]/65">
             <View
               className="rounded-t-[28px] border-t border-border/90 bg-card px-5 pt-3 gap-4"
               style={{ paddingBottom: Math.max(bottom + 16, 28) }}
@@ -766,7 +766,7 @@ export function BuyerOrdersModal({
                 className="h-12 rounded-[14px] bg-primary items-center justify-center active:scale-[0.98]"
               >
                 {submittingRating ? (
-                  <ActivityIndicator size="small" color="#000" />
+                  <ActivityIndicator size="small" color="#26332F" />
                 ) : (
                   <Text className="text-[14px] font-semibold text-primary-foreground">
                     Xác Nhận Đã Nhận & Gửi Đánh Giá
