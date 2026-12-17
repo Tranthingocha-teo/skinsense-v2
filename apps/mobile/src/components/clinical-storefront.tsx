@@ -354,7 +354,7 @@ export function ClinicalStorefront() {
             role="button"
             accessibilityLabel="Quay lại"
             onPress={() => router.back()}
-            className="size-10 items-center justify-center rounded-[12px] border border-border/70 bg-surface-2 active:scale-[0.96]"
+            className="size-11 items-center justify-center rounded-[12px] border border-border/70 bg-card active:scale-[0.96]"
           >
             <Icon as={ChevronLeft} size={20} strokeWidth={1.6} className="text-foreground" />
           </Pressable>
@@ -370,10 +370,10 @@ export function ClinicalStorefront() {
           role="button"
           accessibilityLabel="Mở Routine Builder"
           onPress={() => setIsRoutineOpen(true)}
-          className={`flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 active:scale-[0.97] ${
+          className={`min-h-11 flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 active:scale-[0.97] ${
             routineProducts.length > 0
               ? 'border-primary bg-primary'
-              : 'border-border/80 bg-surface-2'
+              : 'border-border/80 bg-card'
           }`}
         >
           <Icon
@@ -397,9 +397,9 @@ export function ClinicalStorefront() {
         {/* Editorial Clinical Apothecary Hero */}
         <View className="relative overflow-hidden rounded-[22px] border border-border/80 bg-card p-4.5 gap-3">
           <AmbientBackdrop height={190} tone="botanical" />
-          <View className="self-start flex-row items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1">
-            <Icon as={Sparkles} size={12} className="text-emerald-500" />
-            <Text className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-emerald-500">
+          <View className="self-start flex-row items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1">
+            <Icon as={Sparkles} size={12} className="text-primary" />
+            <Text className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-primary">
               Clinical Apothecary
             </Text>
           </View>
@@ -410,14 +410,14 @@ export function ClinicalStorefront() {
             Minh bạch nồng độ hoạt chất, gắn nhãn Sáng/Tối (AM/PM) và tự động kiểm tra xung đột khi ghép chu trình.
           </Text>
           <View className="flex-row gap-2.5 pt-1">
-            <View className="flex-1 rounded-[15px] border border-border/80 bg-surface-2/90 px-3.5 py-2.5">
-              <Text className="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Công bố BYT</Text>
+            <View className="flex-1 rounded-[15px] border border-border/80 bg-card/90 px-3.5 py-2.5">
+              <Text className="text-[10px] font-semibold uppercase tracking-wider text-primary">Công bố BYT</Text>
               <Text className="text-[12.5px] font-semibold text-foreground mt-0.5">Chính hãng VAT</Text>
             </View>
             <Pressable
               role="button"
               onPress={() => setIsRoutineOpen(true)}
-              className="flex-1 rounded-[15px] border border-primary/35 bg-primary/12 px-3.5 py-2.5 active:scale-[0.98]"
+              className="flex-1 rounded-[15px] border border-primary/35 bg-primary/10 px-3.5 py-2.5 active:scale-[0.98] active:bg-primary/15"
             >
               <Text className="text-[10px] font-bold uppercase tracking-wider text-primary">Routine Builder</Text>
               <Text className="text-[12.5px] font-bold text-foreground mt-0.5">
@@ -429,13 +429,13 @@ export function ClinicalStorefront() {
 
         {/* Search & Filters */}
         <View className="gap-2.5">
-          <View className="flex-row items-center rounded-[14px] border border-border/90 bg-card px-3.5 h-12">
+          <View className="flex-row items-center rounded-[14px] border border-border bg-background px-3.5 h-12">
             <Icon as={Search} size={16} className="text-muted-foreground mr-2.5" />
             <TextInput
               value={searchTerm}
               onChangeText={setSearchTerm}
               placeholder="Tìm sản phẩm, hãng, hoạt chất (B5, BHA...)"
-              placeholderTextColor="#8C8F8A"
+              placeholderTextColor="#596B65"
               className="flex-1 text-[13.5px] text-foreground"
             />
             {searchTerm.length > 0 && (
@@ -475,12 +475,12 @@ export function ClinicalStorefront() {
                   key={need.id}
                   role="button"
                   onPress={() => setSelectedSkinNeed(need.id)}
-                  className={`flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 active:scale-[0.98] ${
-                    active ? 'border-foreground bg-foreground' : 'border-border/80 bg-card'
+                  className={`min-h-11 flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 active:scale-[0.98] ${
+                    active ? 'border-primary bg-primary' : 'border-border/80 bg-card'
                   }`}
                 >
                   {renderNeedIcon(need.id, active)}
-                  <Text className={`text-[12px] font-medium ${active ? 'text-background' : 'text-foreground'}`}>
+                  <Text className={`text-[12px] font-medium ${active ? 'text-primary-foreground' : 'text-foreground'}`}>
                     {need.label}
                   </Text>
                 </Pressable>
@@ -499,7 +499,7 @@ export function ClinicalStorefront() {
                   prev === 'default' ? 'price-asc' : prev === 'price-asc' ? 'price-desc' : 'default',
                 )
               }
-              className="rounded-full border border-border/80 bg-card px-3.5 py-1.5 active:scale-[0.98]"
+              className="min-h-11 justify-center rounded-full border border-border bg-card px-3.5 py-1.5 active:scale-[0.98] active:bg-primary/10"
             >
               <Text className="text-[11.5px] font-semibold text-foreground">
                 {sortBy === 'default'
@@ -523,14 +523,14 @@ export function ClinicalStorefront() {
             return (
               <View
                 key={prod.id}
-                className="w-[48%] flex-grow rounded-[18px] border border-border/80 bg-card p-3 justify-between gap-2.5"
+                className="w-[48%] flex-grow justify-between gap-2.5 rounded-[18px] border border-border/80 bg-card p-3 shadow-xs"
               >
                 <View>
                   <Pressable
                     onPress={() =>
                       setDetailProduct(prod)
                     }
-                    className="relative aspect-square w-full overflow-hidden rounded-[13px] bg-surface-2 mb-2.5"
+                    className="relative mb-2.5 aspect-square w-full overflow-hidden rounded-[13px] border border-border/50 bg-surface-2 active:scale-[0.98]"
                   >
                     <ProductImage
                       uri={prod.imageUrl}
@@ -540,6 +540,12 @@ export function ClinicalStorefront() {
                       seed={prod.id}
                       style={{ width: '100%', height: '100%' }}
                     />
+                    <View className="absolute left-1.5 top-1.5 flex-row items-center gap-1 rounded-md border border-white/60 bg-primary px-2 py-1 shadow-xs">
+                      <Icon as={BadgeCheck} size={10} className="text-primary-foreground" />
+                      <Text className="text-[9px] font-bold uppercase tracking-wider text-primary-foreground">
+                        Đã kiểm duyệt
+                      </Text>
+                    </View>
                     <View className="absolute right-1.5 top-1.5 flex-row items-center gap-0.5 rounded-full bg-card/95 border border-border/80 px-2 py-0.5">
                       <Icon as={slot === 'PM' ? Moon : Sun} size={10} className="text-primary" />
                       <Text className="text-[9.5px] font-bold text-foreground">{slot}</Text>
@@ -548,8 +554,8 @@ export function ClinicalStorefront() {
 
                   <View className="flex-row items-center justify-between gap-1">
                     <View className="flex-1 flex-row items-center gap-1">
-                      <Icon as={BadgeCheck} size={11} className="text-emerald-500" />
-                      <Text numberOfLines={1} className="text-[10px] font-bold uppercase text-emerald-500 flex-1">
+                      <Icon as={BadgeCheck} size={11} className="text-primary" />
+                      <Text numberOfLines={1} className="text-[10px] font-semibold uppercase text-primary flex-1">
                         {prod.brand}
                       </Text>
                     </View>
@@ -563,8 +569,8 @@ export function ClinicalStorefront() {
                   {actives.length > 0 && (
                     <View className="mt-1.5 flex-row flex-wrap gap-1">
                       {actives.map((act) => (
-                        <View key={act} className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5">
-                          <Text numberOfLines={1} className="text-[9.5px] font-medium text-emerald-500">
+                        <View key={act} className="rounded-full border border-primary/20 bg-primary/5 px-2 py-0.5">
+                          <Text numberOfLines={1} className="text-[9.5px] font-medium text-primary">
                             {act}
                           </Text>
                         </View>
@@ -575,16 +581,20 @@ export function ClinicalStorefront() {
 
                 <View className="gap-2 pt-2 border-t border-border/60">
                   <View className="flex-row items-center justify-between gap-1">
-                    <Text className="text-[13.5px] font-bold text-foreground">{prod.priceFormatted}</Text>
+                    <Text className="font-display text-[14px] font-semibold text-primary">{prod.priceFormatted}</Text>
                     <Pressable
                       role="button"
                       accessibilityLabel={`${inRoutine ? '✓ Routine' : '+ Routine'} ${prod.name}`}
                       onPress={() => toggleRoutine(prod)}
-                      className={`rounded-full border px-2.5 py-0.5 active:scale-[0.96] ${
-                        inRoutine ? 'border-emerald-600 bg-emerald-600' : 'border-border/80 bg-surface-2'
+                      className={`min-h-11 justify-center rounded-full border px-2.5 py-1 active:scale-[0.96] ${
+                        inRoutine ? 'border-primary bg-primary' : 'border-border/80 bg-background'
                       }`}
                     >
-                      <Text className={`text-[10px] font-bold ${inRoutine ? 'text-white' : 'text-foreground'}`}>
+                      <Text
+                        className={`text-[10px] font-bold ${
+                          inRoutine ? 'text-primary-foreground' : 'text-foreground'
+                        }`}
+                      >
                         {inRoutine ? '✓ Routine' : '+ Routine'}
                       </Text>
                     </Pressable>
@@ -596,7 +606,7 @@ export function ClinicalStorefront() {
                       onPress={() =>
                         setDetailProduct(prod)
                       }
-                      className="flex-1 h-8.5 flex-row items-center justify-center gap-1 rounded-[11px] border border-border/80 bg-surface-2 active:scale-[0.97]"
+                      className="min-h-11 flex-1 flex-row items-center justify-center gap-1 rounded-[12px] border border-border bg-card active:scale-[0.97] active:bg-primary/10"
                     >
                       <Icon as={Eye} size={12} className="text-foreground" />
                       <Text className="text-[11px] font-semibold text-foreground">Chi tiết</Text>
@@ -604,7 +614,7 @@ export function ClinicalStorefront() {
                     <Pressable
                       role="button"
                       onPress={() => openCheckoutForProducts([prod])}
-                      className="flex-1 h-8.5 flex-row items-center justify-center gap-1 rounded-[11px] bg-primary active:scale-[0.97]"
+                      className="min-h-11 flex-1 flex-row items-center justify-center gap-1 rounded-[12px] bg-primary active:scale-[0.97] active:opacity-90"
                     >
                       <Icon as={ShoppingBag} size={12} className="text-primary-foreground" />
                       <Text className="text-[11px] font-bold text-primary-foreground">Mua ngay</Text>
@@ -632,7 +642,7 @@ export function ClinicalStorefront() {
               </View>
               <Pressable
                 onPress={() => setIsRoutineOpen(false)}
-                className="size-8 items-center justify-center rounded-full bg-surface-2"
+                className="size-11 items-center justify-center rounded-full border border-border bg-card active:bg-primary/10"
               >
                 <Icon as={X} size={18} className="text-muted-foreground" />
               </Pressable>
@@ -661,9 +671,9 @@ export function ClinicalStorefront() {
                       </View>
                     ))
                   ) : (
-                    <View className="flex-row items-center gap-2 rounded-[16px] border border-emerald-500/30 bg-emerald-500/10 p-3.5">
-                      <Icon as={CheckCircle2} size={16} className="text-emerald-500" />
-                      <Text className="flex-1 text-[12px] font-semibold text-emerald-500">
+                    <View className="flex-row items-center gap-2 rounded-[16px] border border-primary/25 bg-primary/10 p-3.5">
+                      <Icon as={CheckCircle2} size={16} className="text-primary" />
+                      <Text className="flex-1 text-[12px] font-semibold text-primary">
                         Các hoạt chất trong chu trình tương thích an toàn, chưa phát hiện xung đột.
                       </Text>
                     </View>
@@ -689,7 +699,7 @@ export function ClinicalStorefront() {
                         </View>
                         <View className="flex-1 gap-0.5">
                           <View className="flex-row items-center gap-1.5">
-                            <Text className="text-[10px] font-bold uppercase text-emerald-500">{stepLabel}</Text>
+                            <Text className="text-[10px] font-semibold uppercase text-primary">{stepLabel}</Text>
                             <View className="rounded-full bg-card px-2 py-0.5 border border-border/80">
                               <Text className="text-[9.5px] font-bold">{slot}</Text>
                             </View>
@@ -709,7 +719,7 @@ export function ClinicalStorefront() {
             </ScrollView>
 
             {saveFeedback && (
-              <Text className="text-[12px] font-semibold text-emerald-500 text-center">{saveFeedback}</Text>
+              <Text className="text-[12px] font-semibold text-primary text-center">{saveFeedback}</Text>
             )}
 
             {routineProducts.length > 0 && (
@@ -719,14 +729,14 @@ export function ClinicalStorefront() {
                   accessibilityLabel="Lưu vào Routine của tôi"
                   disabled={savingRoutine}
                   onPress={handleSaveRoutine}
-                  className="h-12 flex-row items-center justify-center gap-2 rounded-[14px] bg-emerald-600 px-4 active:scale-[0.98]"
+                  className="h-12 flex-row items-center justify-center gap-2 rounded-[12px] bg-primary px-4 active:scale-[0.98] active:opacity-90"
                 >
                   {savingRoutine ? (
-                    <ActivityIndicator size="small" color="#ffffff" />
+                    <ActivityIndicator size="small" color="#FEFFFC" />
                   ) : (
-                    <Icon as={CheckCircle2} size={16} className="text-white" />
+                    <Icon as={CheckCircle2} size={16} className="text-primary-foreground" />
                   )}
-                  <Text className="text-[13.5px] font-bold text-white">
+                  <Text className="text-[13.5px] font-bold text-primary-foreground">
                     {savingRoutine ? 'Đang lưu...' : 'Lưu vào Routine của tôi'}
                   </Text>
                 </Pressable>
@@ -749,27 +759,37 @@ export function ClinicalStorefront() {
 
       {/* DETAIL MODAL FOR DYNAMIC PARTNER SHOP PRODUCTS */}
       <Modal visible={detailProduct !== null} animationType="fade" transparent>
-        <View className="flex-1 justify-center bg-black/65 p-5">
+        <View className="flex-1 justify-center bg-[#26332F]/55 p-5">
           {detailProduct && (
             <View className="rounded-[24px] border border-border/90 bg-card p-5 gap-3.5 max-h-[82%]">
               <View className="flex-row items-center justify-between">
                 <View className="flex-row items-center gap-1.5">
-                  <Icon as={BadgeCheck} size={16} className="text-emerald-500" />
-                  <Text className="text-[11px] font-bold uppercase tracking-wider text-emerald-500">
+                  <Icon as={BadgeCheck} size={16} className="text-primary" />
+                  <Text className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                     {detailProduct.brand}
                   </Text>
                 </View>
                 <Pressable
                   onPress={() => setDetailProduct(null)}
-                  className="size-8 items-center justify-center rounded-full bg-surface-2"
+                  className="size-11 items-center justify-center rounded-full border border-border bg-card active:bg-primary/10"
                 >
                   <Icon as={X} size={17} className="text-muted-foreground" />
                 </Pressable>
               </View>
 
               <ScrollView contentContainerClassName="gap-2.5">
+                <View className="h-[180px] w-full overflow-hidden rounded-[16px] border border-border/60 bg-surface-2">
+                  <ProductImage
+                    uri={detailProduct.imageUrl}
+                    name={detailProduct.name}
+                    brand={detailProduct.brand}
+                    category={detailProduct.category}
+                    seed={detailProduct.id}
+                    style={{ width: '100%', height: '100%' }}
+                  />
+                </View>
                 <Text className="font-display text-[22px] font-normal text-foreground">{detailProduct.name}</Text>
-                <Text className="font-display text-[22px] font-bold text-primary">
+                <Text className="font-display text-[24px] font-semibold text-primary">
                   {detailProduct.priceFormatted}
                 </Text>
                 <Text className="text-[13px] text-muted-foreground leading-[19px]">
@@ -778,8 +798,8 @@ export function ClinicalStorefront() {
                 {detailProduct.keyActives.length > 0 && (
                   <View className="flex-row flex-wrap gap-1.5 pt-1">
                     {detailProduct.keyActives.map((act) => (
-                      <View key={act} className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5">
-                        <Text className="text-[11px] font-semibold text-emerald-500">{act}</Text>
+                      <View key={act} className="rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5">
+                        <Text className="text-[11px] font-semibold text-primary">{act}</Text>
                       </View>
                     ))}
                   </View>
@@ -792,7 +812,7 @@ export function ClinicalStorefront() {
                     toggleRoutine(detailProduct);
                     setDetailProduct(null);
                   }}
-                  className="flex-1 h-12 items-center justify-center rounded-[13px] border border-border/80 bg-surface-2 active:scale-[0.98]"
+                  className="min-h-11 flex-1 items-center justify-center rounded-[12px] border border-border bg-card active:scale-[0.98] active:bg-primary/10"
                 >
                   <Text className="text-[13px] font-semibold text-foreground">+ Routine</Text>
                 </Pressable>
@@ -802,7 +822,7 @@ export function ClinicalStorefront() {
                     setDetailProduct(null);
                     openCheckoutForProducts([target]);
                   }}
-                  className="flex-1 h-12 items-center justify-center rounded-[13px] bg-primary active:scale-[0.98]"
+                  className="min-h-11 flex-1 items-center justify-center rounded-[12px] bg-primary active:scale-[0.98] active:opacity-90"
                 >
                   <Text className="text-[13px] font-bold text-primary-foreground">Mua ngay</Text>
                 </Pressable>
@@ -822,7 +842,7 @@ export function ClinicalStorefront() {
               </Text>
               <Pressable
                 onPress={() => setShowBundleCheckout(false)}
-                className="size-8 items-center justify-center rounded-full bg-surface-2"
+                className="size-11 items-center justify-center rounded-full border border-border bg-card active:bg-primary/10"
               >
                 <Icon as={X} size={18} className="text-muted-foreground" />
               </Pressable>
@@ -849,7 +869,7 @@ export function ClinicalStorefront() {
                 value={customerName}
                 onChangeText={setCustomerName}
                 placeholder="Họ và tên người nhận"
-                placeholderTextColor="#8C8F8A"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
               <TextInput
@@ -857,14 +877,14 @@ export function ClinicalStorefront() {
                 onChangeText={setCustomerPhone}
                 placeholder="Số điện thoại nhận hàng"
                 keyboardType="phone-pad"
-                placeholderTextColor="#8C8F8A"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
               <TextInput
                 value={customerAddress}
                 onChangeText={setCustomerAddress}
                 placeholder="Địa chỉ giao hàng chi tiết"
-                placeholderTextColor="#8C8F8A"
+                placeholderTextColor="#596B65"
                 className={MODERN_INPUT}
               />
 
@@ -873,8 +893,8 @@ export function ClinicalStorefront() {
                   <Pressable
                     key={method}
                     onPress={() => setPaymentMethod(method)}
-                    className={`flex-1 h-11 items-center justify-center rounded-[13px] border active:scale-[0.98] ${
-                      paymentMethod === method ? 'border-primary bg-primary/15' : 'border-border/80 bg-surface-2'
+                    className={`flex-1 min-h-11 items-center justify-center rounded-[12px] border active:scale-[0.98] ${
+                      paymentMethod === method ? 'border-primary bg-primary/15' : 'border-border bg-card'
                     }`}
                   >
                     <Text className="text-[12px] font-bold uppercase text-foreground">{method}</Text>
@@ -905,13 +925,13 @@ export function ClinicalStorefront() {
         transparent
         onRequestClose={() => setVietQrBundleOrder(null)}
       >
-        <View className="flex-1 items-center justify-center bg-black/75 p-5">
+        <View className="flex-1 items-center justify-center bg-[#26332F]/75 p-5">
           <View className="w-full max-w-sm gap-3 rounded-[24px] border border-border/90 bg-card p-5">
             <View className="flex-row items-center justify-between border-b border-border/70 pb-3">
               <Text className="text-[16px] font-semibold text-foreground">Thanh Toán VietQR</Text>
               <Pressable
                 onPress={() => setVietQrBundleOrder(null)}
-                className="size-8 items-center justify-center rounded-full bg-surface-2"
+                className="size-11 items-center justify-center rounded-full border border-border bg-card active:bg-primary/10"
               >
                 <Icon as={X} size={17} className="text-muted-foreground" />
               </Pressable>
@@ -954,16 +974,16 @@ export function ClinicalStorefront() {
                         setPayingQr(false);
                       }
                     }}
-                    className="h-11 flex-1 items-center justify-center rounded-[13px] bg-emerald-600 active:scale-[0.98] disabled:opacity-50"
+                    className="min-h-11 flex-1 items-center justify-center rounded-[12px] bg-primary active:scale-[0.98] active:opacity-90 disabled:opacity-50"
                   >
-                    <Text className="text-[13.5px] font-semibold text-white">
+                    <Text className="text-[13.5px] font-semibold text-primary-foreground">
                       {payingQr ? 'Đang xác nhận...' : 'Thanh toán ngay'}
                     </Text>
                   </Pressable>
                   <Pressable
                     role="button"
                     onPress={() => setVietQrBundleOrder(null)}
-                    className="h-11 flex-1 items-center justify-center rounded-[13px] border border-border/80 bg-surface-2 active:scale-[0.98]"
+                    className="min-h-11 flex-1 items-center justify-center rounded-[12px] border border-border bg-card active:scale-[0.98] active:bg-primary/10"
                   >
                     <Text className="text-[13.5px] font-medium text-foreground">Đóng</Text>
                   </Pressable>

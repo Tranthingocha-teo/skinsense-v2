@@ -45,7 +45,7 @@ describe("face scenes", () => {
       expect(presenceAt(i, 0.5)).toBe(1);
     }
     for (const i of inZone) expect(presenceAt(i, 1)).toBe(1);
-    for (const i of outside) expect(presenceAt(i, 1)).toBeCloseTo(0.3);
+    for (const i of outside) expect(presenceAt(i, 1)).toBeCloseTo(0.55);
   });
 
   it("maps the box's place in the viewport to progress: 0 entering at the bottom, 1 centred", () => {

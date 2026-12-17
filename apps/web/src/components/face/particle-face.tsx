@@ -2,7 +2,6 @@
 
 import { ZONE_INDICES, ZONES } from "@skinsense/domain";
 import { Canvas, invalidate, useFrame, useThree } from "@react-three/fiber";
-import { useTheme } from "next-themes";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { FACE_MESH } from "./face-mesh";
@@ -51,7 +50,7 @@ function Particles({ progress, color, captions }: { progress: RefObject<number>;
 
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, COUNT]} frustumCulled={false}>
-      <sphereGeometry args={[0.014, 6, 6]} />
+      <sphereGeometry args={[0.019, 8, 8]} />
       <meshBasicMaterial color={color} />
     </instancedMesh>
   );
@@ -64,13 +63,7 @@ export function ParticleFace({ labels, onReady }: { labels: string[]; onReady: (
   const captionRefs = useRef<HTMLElement[]>([]);
   // Loaded with ssr:false, so window exists at first render. Reduced motion: the split face, still.
   const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  // three.js Color takes hex: the token roles are hex in packages/tokens/dist/web.css.
-  const { resolvedTheme } = useTheme();
-  const [color, setColor] = useState(() => getComputedStyle(document.documentElement).getPropertyValue("--foreground").trim());
-  // three.js cannot read CSS variables: re-read the particle colour when the theme flips.
-  useEffect(() => {
-    setColor(getComputedStyle(document.documentElement).getPropertyValue("--foreground").trim());
-  }, [resolvedTheme]);
+  const color = "#2F7160";
 
   useEffect(() => {
     if (reduced) {
@@ -102,7 +95,7 @@ export function ParticleFace({ labels, onReady }: { labels: string[]; onReady: (
           ref={(el) => {
             if (el) captionRefs.current[k] = el;
           }}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-4xl border border-foreground/14 bg-card/72 px-2.5 py-1 text-[11px] font-medium tracking-[0.12em] uppercase opacity-0 backdrop-blur-[18px]"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-4xl border border-[#2F7160]/35 bg-[#FEFFFC]/95 px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#26332F] uppercase opacity-0 shadow-[0_8px_24px_rgba(86,124,112,0.12)] backdrop-blur-[18px]"
         >
           {label}
         </span>

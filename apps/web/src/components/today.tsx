@@ -16,16 +16,28 @@ import { Stethoscope } from "lucide-react";
 export type TodayApi = { loadTrends: typeof loadTrends; routine: RoutineApi };
 
 // Canvas WebToday (1440) / PhoneToday (390): the night photo band, a labelled gradient until real photos exist.
+
 const PHOTO =
-  "bg-[radial-gradient(60%_50%_at_70%_18%,color-mix(in_oklab,var(--photo-c)_55%,transparent),transparent_70%),radial-gradient(90%_70%_at_20%_70%,var(--photo-a),transparent_75%),linear-gradient(180deg,var(--photo-b),var(--background))] md:bg-[radial-gradient(40%_55%_at_78%_18%,color-mix(in_oklab,var(--photo-c)_55%,transparent),transparent_70%),radial-gradient(60%_80%_at_18%_75%,var(--photo-a),transparent_75%),linear-gradient(180deg,var(--photo-b),var(--background))]";
-const SCRIM = "bg-[linear-gradient(180deg,color-mix(in_oklab,var(--background)_25%,transparent),var(--background))]";
-const CARD = "rounded-3xl border border-foreground/10 bg-card shadow-xs";
-const GLASS = "rounded-3xl border border-foreground/14 bg-card/72 backdrop-blur-[18px]";
-const LABEL = "text-[11px] font-medium tracking-[0.12em] uppercase text-muted-foreground";
-const LINK = "flex min-h-11 items-center text-[13px] underline underline-offset-4";
+  "bg-[radial-gradient(60%_50%_at_70%_18%,rgba(232,213,157,0.24),transparent_70%),radial-gradient(90%_70%_at_20%_70%,#DCEBE3,transparent_75%),linear-gradient(180deg,#EAF3ED,#F7F8F2)] md:bg-[radial-gradient(40%_55%_at_78%_18%,rgba(232,213,157,0.24),transparent_70%),radial-gradient(60%_80%_at_18%_75%,#DCEBE3,transparent_75%),linear-gradient(180deg,#EAF3ED,#F7F8F2)]";
+
+const SCRIM =
+  "bg-[linear-gradient(180deg,rgba(247,248,242,0.05),#F7F8F2)]";
+
+const CARD =
+  "rounded-3xl border border-[#D3DFD9] bg-white shadow-[0_8px_28px_rgba(36,92,80,0.07)]";
+
+const GLASS =
+  "rounded-3xl border border-white/80 bg-white/80 shadow-[0_12px_36px_rgba(36,92,80,0.10)] backdrop-blur-[18px]";
+
+const LABEL =
+  "text-[11px] font-semibold tracking-[0.12em] uppercase text-[#367565]";
+
+const LINK =
+  "flex min-h-11 items-center text-[13px] underline underline-offset-4";
 
 function Band({ photo }: { photo: boolean }) {
-  if (!photo) return <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[320px] bg-night md:h-[380px]" />;
+  const t = useTranslations("Today");
+if (!photo) return <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_at_15%_10%,#DCEBE3_0%,transparent_55%),radial-gradient(ellipse_at_90%_10%,#F2E9C9_0%,transparent_50%),linear-gradient(135deg,#EAF3ED_0%,#F7F8F2_58%,#FEFFFC_100%)] md:h-[420px]" />;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[420px] md:h-[480px]">
       <div className={`absolute inset-0 ${PHOTO}`} />
@@ -46,10 +58,10 @@ function Frame({ photo, date, loading = false, children }: { photo: boolean; dat
   return (
     <div className="relative flex flex-1 flex-col motion-safe:animate-in fade-in">
       <Band photo={photo} />
-      <div className="relative flex flex-1 flex-col gap-3 px-[18px] pt-16 pb-24 md:gap-4 md:px-16 md:pb-14" role={loading ? "status" : undefined}>
+      <div className="relative mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-4 px-[18px] pt-10 pb-24 md:gap-5 md:px-8 md:pt-12 md:pb-14 xl:px-10" role={loading ? "status" : undefined}>
         <header className="flex flex-col gap-0.5 px-1 pb-[18px] md:px-0 md:pb-6">
           <span className="min-h-[17px] text-[11.5px] font-medium tracking-[0.14em] uppercase">{date}</span>
-          <h1 className="font-display text-[54px] leading-[60px] font-light">{t("title")}</h1>
+          <h1 className="font-display text-[54px] leading-[60px] font-light text-[#20352F]">{t("title")}</h1>
           {loading && <span className="pt-1.5 text-[13px] font-light text-muted-foreground">{tc("loading")}</span>}
         </header>
         {children}
@@ -61,15 +73,28 @@ function Frame({ photo, date, loading = false, children }: { photo: boolean; dat
 function StreakCard({ title, days, today, success = false }: { title: string; days: Set<string>; today: string; success?: boolean }) {
   const t = useTranslations("Today");
   const count = streak(days, today);
-  return (
-    <div className={`flex flex-col px-[18px] py-3.5 md:min-h-[176px] md:justify-between md:px-[22px] md:py-[18px] ${CARD} md:border-foreground/14 md:bg-card/72 md:backdrop-blur-[18px]`}>
-      <h2 className={LABEL}>{title}</h2>
-      <p className={`font-display text-[52px] leading-[1.15] font-light ${success ? "text-success" : ""}`}>
-        {count}
-        <span className="font-sans text-[13px] font-light whitespace-nowrap text-muted-foreground"> {t("nights", { count })}</span>
-      </p>
-    </div>
-  );
+  
+return (
+  <div
+    className={`flex flex-col px-[18px] py-3.5 md:min-h-[176px] md:justify-between md:px-[22px] md:py-[18px] rounded-3xl border shadow-[0_8px_28px_rgba(36,92,80,0.08)] transition-all duration-200 hover:-translate-y-1 ${
+      success
+        ? "border-[#BFDCCF] bg-gradient-to-br from-[#E3EFE9] to-[#D5EAE0]"
+        : "border-[#D8E2DA] bg-gradient-to-br from-[#FEFFFC] to-[#EAF2EC]"
+    }`}
+  >
+    <h2 className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#367565]">
+      {title}
+    </h2>
+
+    <p className="font-display text-[52px] leading-[1.15] font-light text-[#245C50]">
+      {count}
+      <span className="font-sans text-[13px] font-medium whitespace-nowrap text-[#61776C]">
+        {" "}{t("nights", { count })}
+      </span>
+    </p>
+  </div>
+);
+
 }
 
 // Canvas WebLoading / AndroidLoading: blocks the size of the real cards so nothing jumps when data lands.
@@ -78,7 +103,7 @@ function Loading() {
   return (
     <div className="flex flex-col gap-3 md:grid md:grid-cols-12 md:gap-4">
       <Skeleton className={`h-[196px] md:col-span-7 md:h-44 ${BLOCK}`} />
-      <div className="grid grid-cols-2 gap-3 md:col-span-5 md:gap-4">
+      <div className="grid grid-cols-2 gap-3 md:col-span-12 md:gap-4">
         <Skeleton className={`h-[100px] md:h-44 ${BLOCK}`} />
         <Skeleton className={`h-[100px] md:h-44 ${BLOCK}`} />
       </div>
@@ -168,7 +193,7 @@ export function Today({ api }: { api: TodayApi }) {
           </div>
           <Link
             href="/specialist"
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl bg-[#2D5A43] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#234835] transition"
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl bg-[#2F7160] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#234835] transition"
           >
             <Stethoscope className="size-3.5" />
             <span>Mở Cổng Bác sĩ Chuyên khoa</span>
@@ -193,11 +218,11 @@ export function Today({ api }: { api: TodayApi }) {
         </div>
       )}
 
-      <div className="flex flex-col gap-3 md:grid md:grid-cols-12 md:items-start md:gap-4">
-        <section className={`flex flex-col gap-4 p-5 md:col-span-7 md:gap-[18px] md:p-6 ${last ? GLASS : CARD}`}>
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-12 md:items-start md:gap-5">
+        <section className={`flex flex-col gap-4 rounded-3xl border p-5 shadow-[0_14px_36px_rgba(92,76,160,0.14)] md:col-span-12 md:gap-[18px] md:p-7 ${last ? GLASS : "border-[#C8D9D2] bg-white"}`}>
           <div className="flex flex-col gap-1.5">
-            <h2 className="font-display text-[28px] leading-[1.2] font-normal">{tonight ? t("tonightSaved") : t("noTonight")}</h2>
-            <p className={`font-light text-muted-foreground ${last ? "text-[13px]" : "text-[13.5px] leading-normal md:text-sm"}`}>
+            <h2 className={`font-display text-[28px] leading-[1.2] font-normal text-[#20352F]`}>{tonight ? t("tonightSaved") : t("noTonight")}</h2>
+            <p className={`font-light text-[#66716D] ${last ? "text-[13px]" : "text-[13.5px] leading-normal md:text-sm"}`}>
               {last
                 ? t("last", {
                     when: format.dateTime(new Date(last.taken_at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
@@ -209,7 +234,7 @@ export function Today({ api }: { api: TodayApi }) {
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4 flex-wrap">
             <Link
               href={appHref("/capture")}
-              className="flex h-[52px] items-center justify-center gap-2.5 rounded-lg bg-primary text-[15px] font-medium text-primary-foreground md:h-12 md:px-6"
+              className="flex h-[52px] items-center justify-center gap-2.5 rounded-xl bg-[#FF897A] text-[15px] font-semibold text-[#542B2B] shadow-[0_7px_20px_rgba(255,137,122,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF7668] hover:shadow-[0_12px_26px_rgba(255,137,122,0.34)] active:translate-y-0 active:scale-[0.99] md:h-12 md:px-6"
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <rect x="3" y="7" width="18" height="13" rx="2.5" />
@@ -222,7 +247,7 @@ export function Today({ api }: { api: TodayApi }) {
             <button
               type="button"
               onClick={() => setIsExportModalOpen(true)}
-              className="flex h-[52px] items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 text-[14px] font-semibold text-primary transition hover:bg-primary/20 md:h-12 cursor-pointer"
+              className="flex h-[52px] items-center justify-center gap-2 rounded-xl border border-[#B8CEC5] bg-white px-4 text-[14px] font-semibold text-[#245C50] shadow-[0_4px_14px_rgba(50,40,100,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/25 active:translate-y-0 md:h-12 cursor-pointer"
             >
               <Stethoscope className="size-4.5" />
               <span>{t("exportRecord")}</span>
@@ -236,17 +261,27 @@ export function Today({ api }: { api: TodayApi }) {
           </div>
         </section>
 
-        <div className="grid grid-cols-2 gap-3 md:col-span-5 md:gap-4">
+        <div className="grid grid-cols-2 gap-3 md:col-span-12 md:gap-4">
           <StreakCard title={t("captureStreak")} days={captureDays} today={today} />
           <StreakCard title={t("routineStreak")} days={routineDays} today={today} success />
         </div>
 
-        <section className={`md:col-span-5 ${CARD}`}>
+        <section className="today-routine-panel rounded-3xl border border-[#C9DAD3] bg-white p-3 md:p-5 shadow-[0_8px_28px_rgba(118,103,200,0.08)] md:col-span-12">
           <RoutineChecklist api={api.routine} embedded />
         </section>
 
+        <section className="rounded-3xl border border-[#C9DAD3] bg-white p-5 shadow-[0_8px_24px_rgba(36,92,80,0.06)] md:col-span-12 md:flex md:items-center md:justify-between md:px-7 md:py-6">
+          <div className="space-y-1">
+            <h2 className="font-display text-[26px] leading-tight text-[#20352F]">Chọn cho da bạn</h2>
+            <p className="text-sm text-[#6B7771]">Khám phá sản phẩm chăm sóc da tại cửa hàng SkinSense.</p>
+          </div>
+          <Link href="/shop" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-[#245C50] px-5 text-sm font-semibold text-[#245C50] transition hover:bg-[#E3EFE9] md:mt-0">
+            Xem cửa hàng <span aria-hidden className="ml-2">→</span>
+          </Link>
+        </section>
+
         {last && (
-          <section className={`flex flex-col px-5 pt-1.5 pb-3 md:col-span-7 md:px-6 md:pt-2 md:pb-3.5 ${CARD}`}>
+          <section className={`flex flex-col rounded-3xl border border-[#C9DAD3] bg-white px-5 pt-1.5 pb-3 shadow-[0_8px_28px_rgba(118,103,200,0.08)] md:col-span-12 md:px-6 md:pt-2 md:pb-3.5`}>
             <div className="flex items-center justify-between">
               <h2 className={LABEL}>{t("redness7")}</h2>
               <Link href={appHref("/trends")} className={LINK}>

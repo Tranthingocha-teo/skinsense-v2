@@ -374,7 +374,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder="Tìm kiếm shop, khu vực kho (Hà Nội, HCM)..."
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className="flex-1 py-1 text-[13.5px] text-foreground"
             />
             {searchQuery.length > 0 && (
@@ -657,7 +657,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
               value={customerName}
               onChangeText={setCustomerName}
               placeholder="Ví dụ: Trần Thị Ngọc Hà"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className="h-11 rounded-control border border-border bg-surface-1 px-3 text-[14px] text-foreground"
             />
           </View>
@@ -670,7 +670,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
               value={customerPhone}
               onChangeText={setCustomerPhone}
               placeholder="Ví dụ: 0912345678"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               keyboardType="phone-pad"
               className="h-11 rounded-control border border-border bg-surface-1 px-3 text-[14px] text-foreground"
             />
@@ -684,7 +684,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
               value={customerAddress}
               onChangeText={setCustomerAddress}
               placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               multiline
               numberOfLines={2}
               className="min-h-[72px] rounded-control border border-border bg-surface-1 px-3 py-2 text-[14px] text-foreground"
@@ -699,7 +699,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
               value={note}
               onChangeText={setNote}
               placeholder="Thời gian nhận hàng hoặc lưu ý về tình trạng da..."
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className="h-11 rounded-control border border-border bg-surface-1 px-3 text-[14px] text-foreground"
             />
           </View>
@@ -866,7 +866,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
         transparent
         onRequestClose={() => setViewingShopModal(null)}
       >
-        <View className="flex-1 justify-end bg-black/60">
+        <View className="flex-1 justify-end bg-[#26332F]/60">
           <View className="rounded-t-[28px] border-t border-border bg-card p-6 gap-4">
             <View className="flex-row items-center justify-between pb-2 border-b border-border">
               <View className="flex-row items-center gap-2">
@@ -1008,7 +1008,7 @@ export function MarketProductShops({ productId }: { productId: string }) {
           MODAL: ORDER SUCCESS WITH VIETQR
           ========================================================================= */}
       <Modal visible={placedOrder !== null} animationType="slide" transparent>
-        <View className="flex-1 justify-center bg-black/70 p-5">
+        <View className="flex-1 justify-center bg-[#26332F]/70 p-5">
           <View className="rounded-card border border-border bg-card p-6 gap-4">
             <View className="items-center gap-2">
               <View className="size-14 items-center justify-center rounded-pill bg-success/20">

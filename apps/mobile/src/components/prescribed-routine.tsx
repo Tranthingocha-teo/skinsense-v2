@@ -299,7 +299,7 @@ export function PrescribedRoutineView() {
             <Pressable
               role="button"
               onPress={() => router.back()}
-              className="mt-1 h-11 rounded-[13px] bg-emerald-600 px-5 items-center justify-center active:scale-[0.98]"
+              className="mt-1 h-11 rounded-[13px] bg-primary px-5 items-center justify-center active:scale-[0.98]"
             >
               <Text className="text-[13px] font-bold text-white">Quay lại trang Hôm nay</Text>
             </Pressable>

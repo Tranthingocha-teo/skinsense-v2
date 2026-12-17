@@ -18,7 +18,7 @@ export function ScrollStage() {
   return (
     <section className="stage-track border-t border-border" aria-hidden inert>
       <div className="stage relative flex min-h-[780px] flex-col overflow-hidden md:min-h-[960px]">
-        <div className="absolute inset-0 bg-night opacity-70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FEFFFC] via-[#DDEFE5] to-[#C9E2D4]" />
         <ol className="stage-steps relative flex flex-col gap-2.5 px-6 pt-9 text-[13px] font-light md:grid md:w-[720px] md:grid-cols-3 md:gap-8 md:px-14 md:pt-12">
           {scenes.map((scene, i) => (
             <li

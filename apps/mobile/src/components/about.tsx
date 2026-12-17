@@ -93,7 +93,7 @@ export function About() {
       </View>
 
       <Modal visible={modalContent !== null} animationType="slide" transparent onRequestClose={() => setModalContent(null)}>
-        <View className="flex-1 justify-end bg-black/75">
+        <View className="flex-1 justify-end bg-[#26332F]/75">
           <View className="rounded-t-3xl border-t border-border bg-card p-5 pb-14 gap-3">
             <Text className="font-display text-[18px] font-semibold text-foreground">{modalContent?.title}</Text>
             <Text className="text-[13px] leading-5 text-muted-foreground">{modalContent?.body}</Text>
