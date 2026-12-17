@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useCart } from "@/lib/cart";
 import {
   Store,
   ShoppingBag,
@@ -561,6 +562,8 @@ interface AdminProductApiRecord {
 
 export default function ShopProductPage() {
   const router = useRouter();
+  const { addItem, count } = useCart();
+  const openedProductFromUrl = useRef<string | null>(null);
   // Page mode: "seller" (Kênh người bán SkinSense) vs "buyer" (Shopee Marketplace Storefront)
   const [viewMode, setViewModeState] = useState<"seller" | "buyer">("seller");
   // Set once the user picks a mode themselves, so the post-auth default never overrides it.
@@ -694,6 +697,47 @@ export default function ShopProductPage() {
       })
       .catch(() => {});
   }, []);
+
+// Nhận productId từ trang Product và mở đúng sản phẩm trong Shop
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("productId");
+
+  // Không có productId thì không cần xử lý
+  if (!productId) return;
+
+  // Tránh mở lại cùng một sản phẩm nhiều lần
+  if (openedProductFromUrl.current === productId) return;
+
+  // Tìm sản phẩm theo ID trong danh sách Shop
+  const foundProduct = products.find(
+    (p) => p.id === productId
+  );
+
+  // Nếu dữ liệu chưa tải xong thì chờ lần cập nhật tiếp theo
+  if (!foundProduct) return;
+
+  // Đánh dấu đã xử lý sản phẩm này
+  openedProductFromUrl.current = productId;
+
+  // Chuyển Shop sang giao diện người mua
+  viewModeChosen.current = true;
+  setViewModeState("buyer");
+
+  // Chọn đúng sản phẩm
+  setSelectedProduct(foundProduct);
+
+  // Đặt lại thông tin hiển thị
+  setSelectedVariantIndex(0);
+  setActiveImageIndex(0);
+  setBuyerQuantity(1);
+
+  // Cuộn lên đầu trang
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}, [products]);
 
   // Per-card sub-tab state for Seller Center ("sales" | "specs" | "variants")
   const [cardActiveTab, setCardActiveTab] = useState<Record<string, "sales" | "specs" | "variants">>({});
@@ -1010,12 +1054,18 @@ export default function ShopProductPage() {
               triggerLabel="Đăng ký mở gian hàng"
               triggerClassName="shop-cta-gold flex min-h-11 flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs transition cursor-pointer whitespace-nowrap"           />
             <Link
-              href="/shop/checkout"
-              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary transition"            >
-              <ShoppingBag className="size-3.5" />
-              <span>Thanh Toán</span>
-            </Link>
+  href="/shop/cart"
+  className="relative flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary transition"
+>
+  <ShoppingBag className="size-3.5" />
+  <span>Giỏ Hàng</span>
 
+  {count > 0 && (
+    <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+      {count > 99 ? "99+" : count}
+    </span>
+  )}
+</Link>
             <Link
               href={viewMode === "seller" ? "/shop/profile" : "/user/profile"}
               className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary transition"              title={viewMode === "seller" ? "Xem hồ sơ Cửa hàng (Shop)" : "Xem hồ sơ Người mua (Khách hàng)"}
@@ -1635,14 +1685,16 @@ export default function ShopProductPage() {
           <div className="space-y-6">
             {/* Back button & Breadcrumbs */}
             <div className="flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setViewMode("seller")}
-                className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition hover:bg-surface-2 cursor-pointer"
-              >
-                <ArrowRight className="size-3.5 rotate-180" />
-                <span>Quay lại Kênh Quản Lý Người Bán</span>
-              </button>
+              
+<button
+  type="button"
+  onClick={() => router.push("/products")}
+  className="flex min-h-11 items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition hover:bg-surface-2 cursor-pointer"
+>
+  <ArrowRight className="size-3.5 rotate-180" />
+  <span>Quay lại trang Sản Phẩm</span>
+</button>
+
 
               <div className="hidden text-xs text-muted-foreground sm:block">
                 SkinSense Mall {">"} {selectedProduct.category} {">"} <strong className="text-foreground">{selectedProduct.brand}</strong>
@@ -1892,8 +1944,29 @@ export default function ShopProductPage() {
                     <button
                       type="button"
                       disabled={selectedProduct.status === "pending" || selectedProduct.status === "rejected"}
-                      onClick={() => toast.success(`Đã thêm ${buyerQuantity} sản phẩm vào giỏ hàng!`)}
-                      className="min-h-12 w-full flex-1 flex items-center justify-center gap-2 rounded-xl border border-primary bg-primary/5 px-5 text-sm font-semibold text-primary transition hover:bg-primary/10 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+onClick={() => {
+  const variant = selectedProduct.variants[selectedVariantIndex];
+
+  addItem(
+    {
+      productId: selectedProduct.id,
+      variantIndex: selectedVariantIndex,
+      variantName: variant?.name || "",
+      name: selectedProduct.name,
+      shopName: selectedProduct.shopName,
+      brand: selectedProduct.brand,
+      category: selectedProduct.category,
+      coverImage: selectedProduct.coverImage,
+      priceVnd: variant?.priceVnd ?? selectedProduct.priceVnd,
+      originalPriceVnd:
+        variant?.originalPriceVnd ?? selectedProduct.originalPriceVnd,
+      maxStock: variant?.stock ?? selectedProduct.stock,
+    },
+    buyerQuantity
+  );
+
+  toast.success(`Đã thêm ${buyerQuantity} sản phẩm vào giỏ hàng!`);
+}}                      className="min-h-12 w-full flex-1 flex items-center justify-center gap-2 rounded-xl border border-primary bg-primary/5 px-5 text-sm font-semibold text-primary transition hover:bg-primary/10 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <ShoppingBag className="size-4.5" />
                       <span>{selectedProduct.status === "pending" ? "Đang Chờ Duyệt (Chưa Bán)" : "Thêm Vào Giỏ Hàng"}</span>

@@ -402,3 +402,24 @@ select:-webkit-autofill {
   caret-color: #1F2D28;
   transition: background-color 9999s ease-out 0s;
 }
+
+/* SkinSense dashboard refresh — visual-only overrides */
+:root {
+  --background: #F5F6F0;
+  --foreground: #24332D;
+  --card: #FFFFFF;
+  --border: #D3DFD9;
+  --primary: #245C50;
+  --primary-foreground: #FFFFFF;
+  --sidebar: #FBFCF8;
+  --sidebar-foreground: #34443D;
+  --sidebar-border: #D2DED8;
+  --sidebar-accent: #E3EFE9;
+  --sidebar-accent-foreground: #245C50;
+}
+body { background: #F5F6F0; color: #24332D; }
+.skinsense-sidebar { background: #FBFCF8 !important; border-color: #D2DED8 !important; }
+.skinsense-sidebar [data-sidebar="menu-button"] { transition: background-color .18s ease, color .18s ease; }
+.skinsense-sidebar [data-sidebar="menu-button"][data-active="true"] { background: #E3EFE9; color: #245C50; }
+.today-routine-panel { border-color: #C9DAD3; background: #FFFFFF; box-shadow: 0 8px 26px rgba(36,92,80,.06); }
+@media (min-width: 768px) { .today-routine-panel { padding: 20px; } }

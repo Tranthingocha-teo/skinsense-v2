@@ -2,7 +2,11 @@
   "name": "skinsense-v2",
   "private": true,
   "packageManager": "bun@1.4.0",
-  "workspaces": ["apps/*", "packages/*", "mpbench"],
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "mpbench"
+  ],
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
@@ -22,5 +26,11 @@
   },
   "patchedDependencies": {
     "react-native-vision-camera-face-detector@2.1.0": "patches/react-native-vision-camera-face-detector@2.1.0.patch"
+  },
+  "version": "1.0.0",
+  "dependencies": {
+    "expo": "~58.1.3",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
   }
 }

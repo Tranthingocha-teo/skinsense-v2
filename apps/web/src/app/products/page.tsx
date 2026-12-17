@@ -256,13 +256,11 @@ function UserProductsMarketplaceContent() {
   }, [productsList, searchTerm, selectedBrand, selectedSkinType, sortBy]);
 
   // 1. Khi bấm vào "Chi Tiết": Hiển thị trang chi tiết của sản phẩm đó
-  const handleOpenDetail = (product: ShopeeProduct) => {
-    setSelectedProduct(product);
-    setSelectedVariantIndex(0);
-    setActiveImageIndex(0);
-    setQuantity(1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+
+const handleOpenDetail = (product: ShopeeProduct) => {
+  router.push(`/shop?productId=${encodeURIComponent(product.id)}`);
+};
+
 
   // Quay lại danh sách sản phẩm
   const handleBackToList = () => {
@@ -466,8 +464,17 @@ function UserProductsMarketplaceContent() {
       </header>
 
       {/* 2. ĐIỀU KIỆN HIỂN THỊ: NẾU BẤM VÀO "CHI TIẾT" MỚI HIỆN TRANG CHI TIẾT SẢN PHẨM */}
-      {selectedProduct && currentVariant ? (
-        <main className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 space-y-6">
+      {/* 2. ĐIỀU KIỆN HIỂN THỊ: NẾU BẤM VÀO "CHI TIẾT" MỚI HIỆN TRANG CHI TIẾT SẢN PHẨM */}
+{selectedProduct && currentVariant ? (
+  <div
+    className="fixed inset-0 z-[70] overflow-y-auto bg-black/40 p-3 backdrop-blur-[3px] sm:p-6"
+    onMouseDown={(event) => {
+      if (event.target === event.currentTarget) {
+        handleBackToList();
+      }
+    }}
+  >
+    <main className="mx-auto max-w-[1100px] rounded-3xl bg-[#FAF8F5] px-4 py-5 shadow-2xl sm:px-6 sm:py-6 space-y-6">
           {/* Nút quay lại danh sách sản phẩm & Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
@@ -792,6 +799,7 @@ function UserProductsMarketplaceContent() {
             </div>
           </div>
         </main>
+        </div>
       ) : (
         /* 3. MÀN HÌNH ĐẦU TIÊN CỦA USER: DANH SÁCH CÁC SẢN PHẨM ĐỂ CHỌN MUA */
         <>
