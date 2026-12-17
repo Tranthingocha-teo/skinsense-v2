@@ -100,11 +100,9 @@ graph TD
 | Issue | Nhiệm vụ | Người phụ trách | SP | Trạng thái |
 |---|---|---|---|---|
 | `#75` | **First Sprint 2 Baseline**: 4-Role Auth, Early Marketplace & Editorial Routine | `@Tranthingocha-teo` | 8 | `Done` (`2026-11-03`) |
-| `#30` | **Team Onboarding**: Welcome `@dinhthianhsang` & `@thuyydung` | `@Tranthingocha-teo`, `@thuyydung`, `@dinhthianhsang` | 1 | `Done` |
-| `#31` | **Admin 4-Role User Management & Shop Moderation** | `@Tranthingocha-teo`, `@thuyydung` | 5 | `Done` (`PR #32, #43`) |
-| `#33` | **Specialist Dermatology Portal & Doctor Profile** | `@Tranthingocha-teo`, `@thuyydung` | 5 | `Done` (`PR #34, #44`) |
-| `#35` | **Shopee Mall Product Selling & Storefront** | `@Tranthingocha-teo`, `@thuyydung` | 5 | `Done` (`PR #36, #64–#66`) |
-| `#47`, `#60` | **Shopee Mall Checkout, MoMo QR & 4-Role Profiles** | `@thuyydung` | 10 | `Done` (`PR #48`) |
+| `#31` | **Admin 4-Role User Management & Shop Moderation** | `@Tranthingocha-teo` | 5 | `Done` (`PR #32, #43`) |
+| `#33` | **Specialist Dermatology Portal & Doctor Profile** | `@Tranthingocha-teo` | 5 | `Done` (`PR #34, #44`) |
+| `#35` | **Shopee Mall Product Selling & Storefront** | `@Tranthingocha-teo` | 5 | `Done` (`PR #36, #64–#66`) |
 | `#76` | **Supabase Seed Architecture, Google OAuth & Super Admin Guard** | `@Tranthingocha-teo` | 8 | `Done` (`PR #37–#39`) |
 | `#77` | **Admin Supabase Backend APIs (Users, Specialists, Products, Orders)** | `@Tranthingocha-teo` | 8 | `Done` (`PR #40–#43`) |
 | `#78` | **Specialist Clinical Cases API, Allergy Alerts & Validation** | `@Tranthingocha-teo` | 5 | `Done` (`PR #44, #54, #56, #58`) |
@@ -112,10 +110,9 @@ graph TD
 | `#80` | **Admin Shop Approval Gate & Shop Name Data Isolation** | `@Tranthingocha-teo` | 8 | `Done` (`PR #64–#66`) |
 | `#81` | **Signed Server Upload, Device/Camera Uploader & Checkout Gallery** | `@Tranthingocha-teo` | 8 | `Done` (`PR #67–#74`) |
 | `#82` | **Multi-Tenant API Test Suites, `SafeProductImage` & Accessibility** | `@Tranthingocha-teo` | 5 | `Done` (`PR #50–#53, #55, #57, #59`) |
-| `#83` | **Seller Payment UI & `PR #49` Revision Review** | `@dinhthianhsang` | 5 | `Done` (`PR #61`; `PR #49` `In Progress`) |
 | `#84` | **Fix 69 Web ESLint Errors, Enforce `lint` & `build` in CI, Add Templates** | `@Tranthingocha-teo` | 5 | `Done` (`PR #86`) |
 | `#85` | **Sprint 1 & 2 Plans, Burndowns, Reviews, Retros & Risk Governance Docs** | `@Tranthingocha-teo` | 3 | `Done` (`PR #87`) |
-| `#29` | **Automated EAS Preview Build Pipeline on GitHub Actions** | `@Tranthingocha-teo`, `@dinhthianhsang` | 3 | `In Review` *(Preflight green; awaits `EXPO_TOKEN`)* |
+| `#29` | **Automated EAS Preview Build Pipeline on GitHub Actions** | `@Tranthingocha-teo` | 3 | `In Review` *(Preflight green; awaits `EXPO_TOKEN`)* |
 
 ---
 
@@ -144,10 +141,10 @@ File này được cập nhật qua PR #216.
 
 | Issue | Nhiệm vụ | Vai trò | Track | Độ ưu tiên |
 |---|---|---|---|---|
-| `#24` | **iOS Camera & MediaPipe Face Landmarker Support** | Mobile Lead (`@dinhthianhsang`) | Mobile (Expo) | `P1 - High` |
+| `#24` | **iOS Camera & MediaPipe Face Landmarker Support** | Mobile Lead (unassigned) | Mobile (Expo) | `P1 - High` |
 | `#25` | **Offline-First Photo & Routine Sync Queue with Local SQLite** | Tech Lead (`@Tranthingocha-teo`) | Backend & Cloud | `P1 - High` |
 | `#26` | **Dermatologist Consultation PDF Report Generator** | Tech Lead (`@Tranthingocha-teo`) | Web (Next.js) | `P2 - Medium` |
-| `#27` | **Android & iOS Home Screen Widget for Routine Streak** | Mobile Lead (`@dinhthianhsang`) | Mobile (Expo) | `P2 - Medium` |
+| `#27` | **Android & iOS Home Screen Widget for Routine Streak** | Mobile Lead (unassigned) | Mobile (Expo) | `P2 - Medium` |
 | `#28` | **Auto Skin Tone Adaptive Calibration for Multi-Ethnic Redness** | Tech Lead (`@Tranthingocha-teo`) | Core Domain / Vision | `P2 - Medium` |
 
 ---
