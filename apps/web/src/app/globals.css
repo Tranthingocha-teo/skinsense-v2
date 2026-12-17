@@ -45,7 +45,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
-  /* DESIGN.md: control 4 (buttons, inputs, chips), card 18, pill 999 (badges). */
+  /* DESIGN.md: control 12 (buttons, inputs, chips), card 18, pill 999 (badges). */
   --radius-sm: var(--radius-control);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-control);
@@ -64,6 +64,12 @@
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+  button, [role="button"] {
+    @apply rounded-lg transition-all duration-200;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    @apply outline-none ring-2 ring-primary/40 ring-offset-2 ring-offset-background;
   }
   html {
     @apply font-sans;
@@ -89,6 +95,27 @@
 @media (prefers-reduced-motion: reduce) {
   .mark-draw, .mark-draw-dot { animation: none; }
 }
+@keyframes pearl-sweep {
+  0%, 15% { background-position: 150% 0; opacity: 0; }
+  35% { opacity: 0.72; }
+  65% { background-position: -50% 0; opacity: 0.34; }
+  100% { background-position: -50% 0; opacity: 0; }
+}
+@keyframes pearl-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-12px, -10px, 0) scale(1.025); }
+}
+.pearl-shimmer {
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0.78) 49%, rgba(208, 244, 227, 0.52) 53%, rgba(255, 244, 205, 0.34) 57%, transparent 66%);
+  background-size: 220% 100%;
+  animation: pearl-sweep 12s ease-in-out infinite;
+}
+.pearl-orb {
+  animation: pearl-float 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl-shimmer, .pearl-orb { animation: none; }
+}
 /* Landing scroll stage (DESIGN.md Performance rules): the motion layout applies from the
    first paint, only with scripts and no reduced-motion preference, never by a class flip
    after hydration. Sticky, not a GSAP pin. stage-motion.tsx scrubs it. */
@@ -110,6 +137,289 @@
 }
 @utility bg-night {
   background:
-    radial-gradient(60% 60% at 75% 10%, color-mix(in oklab, var(--photo-c) 32%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--photo-b), var(--background));
+    radial-gradient(60% 60% at 75% 10%, rgba(238, 234, 207, 0.58), transparent 70%),
+    radial-gradient(50% 48% at 18% 78%, rgba(182, 205, 193, 0.42), transparent 72%),
+    linear-gradient(180deg, #FEFFFC, #F4F7F3);
 }
+
+:is(button, a, [role="button"]):is(
+  [class~="bg-primary"],
+  [class~="bg-emerald-600"],
+  [class~="bg-emerald-700"],
+  [class~="bg-amber-600"],
+  [class~="bg-blue-600"],
+  [class~="bg-sky-600"],
+  [class~="bg-purple-800"],
+  [class~="bg-[#2F7160]"],
+  [class~="bg-[#4D947D]"]
+) {
+  background-color: #245C50;
+  background-image: linear-gradient(135deg, #3D7565 0%, #245C50 100%);
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(47, 113, 96, 0.18);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+:is(button, a, [role="button"]):is(
+  [class~="bg-primary"],
+  [class~="bg-emerald-600"],
+  [class~="bg-emerald-700"],
+  [class~="bg-amber-600"],
+  [class~="bg-blue-600"],
+  [class~="bg-sky-600"],
+  [class~="bg-purple-800"],
+  [class~="bg-[#2F7160]"],
+  [class~="bg-[#4D947D]"]
+):not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px rgba(47, 113, 96, 0.26);
+}
+:is(button, a, [role="button"]):is(
+  [class~="bg-primary"],
+  [class~="bg-emerald-600"],
+  [class~="bg-emerald-700"],
+  [class~="bg-amber-600"],
+  [class~="bg-blue-600"],
+  [class~="bg-sky-600"],
+  [class~="bg-purple-800"],
+  [class~="bg-[#2F7160]"],
+  [class~="bg-[#4D947D]"]
+):not(:disabled):active {
+  transform: translateY(0) scale(0.99);
+}
+:is(button, a, [role="button"]):is(
+  [class~="bg-primary/10"],
+  [class~="bg-primary-soft"],
+  [class~="bg-surface-2"],
+  [class~="bg-secondary"],
+  [class~="bg-card"],
+  [class~="bg-background"],
+  [class~="bg-white"],
+  [class~="bg-white/90"],
+  [class~="bg-white/95"],
+  [class~="bg-[#DCEBE3]"],
+  [class~="bg-[#E5EFE7]"],
+  [class~="bg-[#FEFFFC]"]
+) {
+  background-color: #FEFFFC;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(220, 235, 227, 0.84));
+  border-color: rgba(77, 148, 125, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 18px rgba(47, 113, 96, 0.1);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+:is(button, a, [role="button"]):is(
+  [class~="bg-primary/10"],
+  [class~="bg-primary-soft"],
+  [class~="bg-surface-2"],
+  [class~="bg-secondary"],
+  [class~="bg-card"],
+  [class~="bg-background"],
+  [class~="bg-white"],
+  [class~="bg-white/90"],
+  [class~="bg-white/95"],
+  [class~="bg-[#DCEBE3]"],
+  [class~="bg-[#E5EFE7]"],
+  [class~="bg-[#FEFFFC]"]
+):not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: rgba(77, 148, 125, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 24px rgba(47, 113, 96, 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a, [role="button"]) {
+    transition: none;
+  }
+  :is(button, a, [role="button"]):hover,
+  :is(button, a, [role="button"]):active {
+    transform: none;
+  }
+}
+
+.shop-page-surface {
+  background:
+    radial-gradient(ellipse 42rem 32rem at 7% 0%, color-mix(in oklab, var(--success) 16%, transparent), transparent 72%),
+    radial-gradient(ellipse 36rem 28rem at 94% 8%, color-mix(in oklab, #E8D59D 16%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--background), color-mix(in oklab, var(--background) 95%, var(--success)) 52%, var(--background));
+}
+
+.shop-header-glass {
+  background-color: color-mix(in oklab, var(--background) 88%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 18%, var(--border));
+  box-shadow: 0 10px 32px color-mix(in oklab, var(--primary) 7%, transparent);
+  backdrop-filter: blur(20px);
+}
+
+.shop-product-shell {
+  border-color: color-mix(in oklab, var(--primary) 18%, var(--border));
+  box-shadow:
+    0 24px 70px color-mix(in oklab, var(--primary) 10%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 75%, transparent);
+}
+
+.shop-product-card {
+  border-color: color-mix(in oklab, var(--primary) 16%, var(--border));
+  box-shadow: 0 8px 26px color-mix(in oklab, var(--primary) 7%, transparent);
+}
+
+.shop-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+.shop-gallery-stage {
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in oklab, white 70%, transparent), transparent 52%),
+    linear-gradient(145deg, color-mix(in oklab, var(--success) 12%, var(--card)), color-mix(in oklab, #E8D59D 13%, var(--card)));
+  border-color: color-mix(in oklab, var(--primary) 18%, var(--border));
+}
+
+.shop-gallery-glow {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.58), transparent 38%),
+    linear-gradient(180deg, transparent 62%, rgba(255, 255, 255, 0.1));
+  mix-blend-mode: soft-light;
+}
+
+.shop-price-panel {
+  background: linear-gradient(
+    125deg,
+    color-mix(in oklab, var(--primary-soft) 76%, var(--card)),
+    color-mix(in oklab, var(--card) 91%, #E8D59D)
+  );
+  border-color: color-mix(in oklab, var(--primary) 26%, #E8D59D);
+}
+
+.shop-trust-panel {
+  background: color-mix(in oklab, var(--success) 8%, var(--card));
+  border-color: color-mix(in oklab, var(--success) 22%, var(--border));
+}
+
+.shop-mall-badge {
+  background: linear-gradient(135deg, #3D7565, #245C50);
+  color: white;
+  box-shadow: 0 4px 12px rgba(36, 92, 80, 0.2);
+}
+
+.shop-discount-badge {
+  background: linear-gradient(135deg, #F2E9C9, #DDCC91);
+  color: #5D553B;
+  box-shadow: 0 4px 12px rgba(109, 96, 58, 0.14);
+}
+/* ===== SHOP BUTTONS ===== */
+
+/* Nút chính */
+.shop-page-surface :is(button, a, [role="button"])[class~="bg-primary"]:not(:disabled) {
+  background-color: #245C50;
+  background-image: linear-gradient(180deg, #3D7565 0%, #245C50 100%);
+  border: 1px solid #1B4A40;
+  color: #fff;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 14px rgba(36, 92, 80, 0.35);
+}
+.shop-page-surface :is(button, a, [role="button"])[class~="bg-primary"]:not(:disabled):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 12px 24px rgba(36, 92, 80, 0.42);
+}
+.shop-page-surface :is(button, a, [role="button"])[class~="bg-primary"]:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Nút phụ: viền đậm, hover xanh tươi (không áp cho thẻ sản phẩm) */
+.shop-page-surface :is(button, a, [role="button"]):is(
+  [class~="bg-card"],
+  [class~="bg-background"],
+  [class~="bg-primary/10"],
+  [class~="bg-primary/5"]
+):not(:disabled):not(.shop-buyer-card) {
+  background-color: #FEFFFC;
+  background-image: none;
+  border: 1.5px solid #3D7565;
+  color: #245C50;
+  box-shadow: 0 2px 6px rgba(36, 92, 80, 0.12);
+}
+.shop-page-surface :is(button, a, [role="button"]):is(
+  [class~="bg-card"],
+  [class~="bg-background"],
+  [class~="bg-primary/10"],
+  [class~="bg-primary/5"]
+):not(:disabled):not(.shop-buyer-card):hover {
+  background-color: #2F9E7A;
+  background-image: linear-gradient(180deg, #3DB48D 0%, #278F6C 100%);
+  border-color: #278F6C;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(47, 158, 122, 0.38);
+}
+.shop-page-surface :is(button, a, [role="button"]):is(
+  [class~="bg-card"],
+  [class~="bg-background"],
+  [class~="bg-primary/10"],
+  [class~="bg-primary/5"]
+):not(:disabled):not(.shop-buyer-card):hover svg {
+  color: #fff;
+}
+
+/* Thẻ sản phẩm (lưới sản phẩm khác) */
+.shop-page-surface .shop-buyer-card:not(:disabled) {
+  background-color: #fff;
+  background-image: none;
+  border: 1.5px solid rgba(61, 117, 101, 0.22);
+  box-shadow: 0 4px 14px rgba(36, 92, 80, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+}
+.shop-page-surface .shop-buyer-card:not(:disabled):hover {
+  background-color: #fff;
+  background-image: none;
+  transform: translateY(-6px);
+  border-color: #2FB58A;
+  box-shadow:
+    0 0 0 3px rgba(47, 181, 138, 0.22),
+    0 22px 40px rgba(47, 181, 138, 0.28);
+}
+.shop-buyer-card :is(h3, h4) {
+  transition: color 0.2s ease;
+}
+.shop-buyer-card:hover :is(h3, h4) {
+  color: #1F9E76;
+}
+/* Làm mờ nhẹ các thẻ còn lại khi đang rê chuột vào 1 thẻ */
+.shop-buyer-grid:has(.shop-buyer-card:hover) .shop-buyer-card:not(:hover) {
+  opacity: 0.68;
+}
+
+/* Autofill: giữ nền và màu chữ giống input thường */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #F4F8F5 inset;
+  -webkit-text-fill-color: #1F2D28;
+  caret-color: #1F2D28;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* SkinSense dashboard refresh — visual-only overrides */
+:root {
+  --background: #F5F6F0;
+  --foreground: #24332D;
+  --card: #FFFFFF;
+  --border: #D3DFD9;
+  --primary: #245C50;
+  --primary-foreground: #FFFFFF;
+  --sidebar: #FBFCF8;
+  --sidebar-foreground: #34443D;
+  --sidebar-border: #D2DED8;
+  --sidebar-accent: #E3EFE9;
+  --sidebar-accent-foreground: #245C50;
+}
+body { background: #F5F6F0; color: #24332D; }
+.skinsense-sidebar { background: #FBFCF8 !important; border-color: #D2DED8 !important; }
+.skinsense-sidebar [data-sidebar="menu-button"] { transition: background-color .18s ease, color .18s ease; }
+.skinsense-sidebar [data-sidebar="menu-button"][data-active="true"] { background: #E3EFE9; color: #245C50; }
+.today-routine-panel { border-color: #C9DAD3; background: #FFFFFF; box-shadow: 0 8px 26px rgba(36,92,80,.06); }
+@media (min-width: 768px) { .today-routine-panel { padding: 20px; } }

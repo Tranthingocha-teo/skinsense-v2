@@ -373,7 +373,7 @@ export function CustomerOrders() {
                       onPress={() => handleCancelOrder(order.id)}
                       className="rounded-control border border-border bg-card px-3 py-1.5"
                     >
-                      <Text className="text-[12px] font-medium text-rose-500">Huỷ đơn</Text>
+                      <Text className="text-[12px] font-medium text-amber-500">Huỷ đơn</Text>
                     </Pressable>
                   )}
                 </View>
@@ -391,7 +391,7 @@ export function CustomerOrders() {
           animationType="fade"
           onRequestClose={() => setQrModalOrder(null)}
         >
-          <View className="flex-1 items-center justify-center bg-black/60 p-5">
+          <View className="flex-1 items-center justify-center bg-[#26332F]/60 p-5">
             <View className="w-full max-w-sm rounded-sheet border border-border bg-card p-5">
               <View className="flex-row items-center justify-between pb-3 border-b border-border">
                 <Text className="text-[16px] font-semibold">Mã QR Thanh Toán</Text>
@@ -531,7 +531,7 @@ function OrderPayButton({
       role="button"
       disabled={paying}
       onPress={() => void onPay()}
-      className="h-11 flex-row items-center justify-center gap-1 rounded-control bg-emerald-600 px-3 active:opacity-90 disabled:opacity-60"
+      className="h-11 flex-row items-center justify-center gap-1 rounded-control bg-primary px-3 active:opacity-90 disabled:opacity-60"
     >
       {paying ? (
         <ActivityIndicator size="small" color="#fff" />

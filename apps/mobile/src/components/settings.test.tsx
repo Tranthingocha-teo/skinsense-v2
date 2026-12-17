@@ -83,7 +83,7 @@ describe('Settings', () => {
   });
 
   it('opens the photo history from the Data group', async () => {
-    const router = renderRouter(
+    const router = await renderRouter(
       {
         index: () => (
           <>
@@ -104,7 +104,7 @@ describe('Settings', () => {
 
   it('shows the saved reminder in its group and opens the reminder screen', async () => {
     await AsyncStorage.setItem('reminder', JSON.stringify({ on: true, hour: 21, minute: 30, days: [1, 3] }));
-    const router = renderRouter(
+    const router = await renderRouter(
       {
         index: () => <Settings />,
         reminder: () => <Text>Reminder screen</Text>,

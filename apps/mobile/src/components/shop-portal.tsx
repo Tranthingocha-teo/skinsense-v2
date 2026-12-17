@@ -455,7 +455,7 @@ export function ShopPortal() {
                         <Pressable
                           disabled={busyKey === o.orderCode}
                           onPress={() => void handleOrderAction(o.orderCode, 'ship')}
-                          className="items-center rounded-[12px] bg-emerald-600 py-2.5 active:scale-[0.98]"
+                          className="items-center rounded-[12px] bg-primary py-2.5 active:scale-[0.98]"
                         >
                           <Text className="text-[12px] font-semibold text-white">Bàn giao ĐVVC</Text>
                         </Pressable>
@@ -464,7 +464,7 @@ export function ShopPortal() {
                         <Pressable
                           disabled={busyKey === o.orderCode}
                           onPress={() => void handleOrderAction(o.orderCode, 'deliver')}
-                          className="items-center rounded-[12px] bg-emerald-600 py-2.5 active:scale-[0.98]"
+                          className="items-center rounded-[12px] bg-primary py-2.5 active:scale-[0.98]"
                         >
                           <Text className="text-[12px] font-semibold text-white">Xác nhận đã giao</Text>
                         </Pressable>
@@ -618,7 +618,7 @@ export function ShopPortal() {
                               value={replyText}
                               onChangeText={setReplyText}
                               placeholder="Trả lời khách hàng..."
-                              placeholderTextColor="#888"
+                              placeholderTextColor="#596B65"
                               className="flex-1 h-11 rounded-[13px] border border-border/90 bg-surface-2 px-3.5 text-[13px] text-foreground"
                             />
                             <Pressable
@@ -722,7 +722,7 @@ export function ShopPortal() {
               value={formName}
               onChangeText={setFormName}
               placeholder="Tên sản phẩm *"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className={MODERN_INPUT}
             />
             <View className="flex-row gap-2">
@@ -731,7 +731,7 @@ export function ShopPortal() {
                 onChangeText={setFormPrice}
                 placeholder="Giá bán VNĐ *"
                 keyboardType="numeric"
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={`flex-1 ${MODERN_INPUT}`}
               />
               <TextInput
@@ -739,7 +739,7 @@ export function ShopPortal() {
                 onChangeText={setFormStock}
                 placeholder="Tồn kho"
                 keyboardType="numeric"
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={`flex-1 ${MODERN_INPUT}`}
               />
             </View>
@@ -747,14 +747,14 @@ export function ShopPortal() {
               value={formBrand}
               onChangeText={setFormBrand}
               placeholder="Thương hiệu (vd: La Roche-Posay)"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className={MODERN_INPUT}
             />
             <TextInput
               value={formCategory}
               onChangeText={setFormCategory}
               placeholder="Danh mục"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className={MODERN_INPUT}
             />
             <View className="flex-row gap-2">
@@ -762,14 +762,14 @@ export function ShopPortal() {
                 value={formSku}
                 onChangeText={setFormSku}
                 placeholder="SKU"
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={`flex-1 ${MODERN_INPUT}`}
               />
               <TextInput
                 value={formOrigin}
                 onChangeText={setFormOrigin}
                 placeholder="Xuất xứ"
-                placeholderTextColor="#888"
+                placeholderTextColor="#596B65"
                 className={`flex-1 ${MODERN_INPUT}`}
               />
             </View>
@@ -779,7 +779,7 @@ export function ShopPortal() {
               multiline
               numberOfLines={3}
               placeholder="Mô tả thành phần, hoạt chất & công dụng"
-              placeholderTextColor="#888"
+              placeholderTextColor="#596B65"
               className="min-h-[80px] rounded-[14px] border border-border/90 bg-background p-3.5 text-[13.5px] text-foreground"
             />
           </ScrollView>

@@ -4,7 +4,7 @@ import { Share } from 'react-native';
 import '@/i18n';
 import { MobileShareCompare } from './share-compare';
 
-jest.spyOn(Share, 'share').mockImplementation(() => Promise.resolve({ action: Share.sharedAction }));
+jest.spyOn(Share, 'share').mockImplementation(() => Promise.resolve({ action: Share.sharedAction, activityType: undefined }));
 
 describe('MobileShareCompare', () => {
   it('opens modal on press and triggers share', async () => {

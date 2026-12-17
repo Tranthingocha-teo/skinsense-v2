@@ -38,8 +38,8 @@ function ProfileRoutingInner() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#E8E5DE]">
-        <RefreshCw className="size-7 animate-spin text-[#2D5A43]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#F4F7F3]">
+        <RefreshCw className="size-7 animate-spin text-[#2F7160]" />
       </div>
     );
   }
@@ -51,8 +51,8 @@ export default function ProfilePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#E8E5DE]">
-          <RefreshCw className="size-7 animate-spin text-[#2D5A43]" />
+        <div className="flex min-h-screen items-center justify-center bg-[#F4F7F3]">
+          <RefreshCw className="size-7 animate-spin text-[#2F7160]" />
         </div>
       }
     >

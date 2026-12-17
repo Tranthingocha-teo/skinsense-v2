@@ -39,7 +39,7 @@ describe('PhotoHistory', () => {
   });
 
   it('opens Photo detail from a tile', async () => {
-    const router = renderRouter(
+    const router = await renderRouter(
       { history: PhotoHistory, 'photos/[photoId]': () => <Text>Photo screen</Text> },
       { initialUrl: '/history' },
     );

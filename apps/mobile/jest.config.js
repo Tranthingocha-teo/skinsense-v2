@@ -2,6 +2,8 @@
 module.exports = {
   // Android-only app (AGENTS.md); also keeps dropdown-menu off iOS's FullWindowOverlay, which jest lacks.
   preset: 'jest-expo/android',
+  // Reanimated 4.7: resolve its web build under jest (the native one needs a CSS event handler).
+  resolver: 'react-native-reanimated/jest/resolver',
   setupFiles: ['<rootDir>/jest.setup.js'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup-after-env.js'],
   testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],

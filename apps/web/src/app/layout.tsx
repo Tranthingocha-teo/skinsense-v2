@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
           {/* Root, not AppShell: a toast fired before router.push survives the page change. Phone width clears the 72px tab bar. */}
           <Toaster offset={32} mobileOffset={{ bottom: 88 }} />

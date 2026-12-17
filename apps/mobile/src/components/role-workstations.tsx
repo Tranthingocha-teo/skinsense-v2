@@ -480,7 +480,7 @@ export function ShopTodayWorkstation({ user, date }: { user: AuthUser; date: str
           void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
           router.push('/shop' as Href);
         }}
-        className="h-[52px] flex-row items-center justify-center gap-2.5 rounded-[14px] bg-amber-600 active:scale-[0.99]"
+        className="h-[52px] flex-row items-center justify-center gap-2.5 rounded-[14px] bg-primary active:scale-[0.99]"
       >
         <Icon as={Store} size={18} className="text-white" />
         <Text className="text-[15px] font-semibold text-white">

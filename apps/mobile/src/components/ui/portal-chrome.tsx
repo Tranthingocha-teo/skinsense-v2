@@ -31,7 +31,7 @@ export function AmbientBackdrop({
 
   const secondaryGlow =
     tone === 'gold'
-      ? '#C9B98A'
+      ? '#F0E7C4'
       : tone === 'terracotta'
         ? '#C77E52'
         : tone === 'neutral'
@@ -294,7 +294,7 @@ export function BottomSheetFrame({
   children: ReactNode;
 }) {
   return (
-    <View className="flex-1 justify-end bg-black/75">
+    <View className="flex-1 justify-end bg-[#26332F]/75">
       <View
         style={{ paddingBottom: Math.max(bottomInset + 18, 32) }}
         className={`${maxHeightClass} rounded-t-[28px] border-t border-border/90 bg-card px-5 pt-3`}

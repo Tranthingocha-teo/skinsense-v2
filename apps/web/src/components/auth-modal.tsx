@@ -482,9 +482,11 @@ export function AuthModal({
           make a fixed child position against the header instead of the screen, pushing the dialog (and
           its close button) off the top of the viewport. */}
       {isOpen && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in-0 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#26332F]/55 p-4 backdrop-blur-sm animate-in fade-in-0 duration-200">
           <div
-            className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+            className={`relative flex max-h-[92vh] w-full ${
+              tab === "shop-approval" ? "max-w-2xl" : "max-w-lg"
+            } flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl`}
             role="dialog"
             aria-modal="true"
           >
@@ -507,7 +509,7 @@ export function AuthModal({
             </div>
 
             {/* 4 Tabs Switcher */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-border bg-muted/40 p-1 gap-1">
+            <div className="grid grid-cols-2 gap-2 border-b border-border bg-primary/5 p-2 sm:grid-cols-4 sm:gap-2.5 sm:px-4">
               <button
                 type="button"
                 onClick={() => {
@@ -515,10 +517,10 @@ export function AuthModal({
                   setError(null);
                   setSuccess(null);
                 }}
-                className={`flex h-10 items-center justify-center rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex min-h-11 min-w-0 items-center justify-center rounded-lg px-2 text-center text-xs font-medium transition cursor-pointer sm:text-sm ${
                   tab === "sign-in"
-                    ? "bg-card text-foreground shadow-xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-primary text-primary-foreground shadow-sm font-semibold"
+                    : "text-muted-foreground hover:bg-card/70 hover:text-foreground"
                 }`}
               >
                 Đăng nhập
@@ -530,10 +532,10 @@ export function AuthModal({
                   setError(null);
                   setSuccess(null);
                 }}
-                className={`flex h-10 items-center justify-center rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex min-h-11 min-w-0 items-center justify-center rounded-lg px-2 text-center text-xs font-medium transition cursor-pointer sm:text-sm ${
                   tab === "register"
-                    ? "bg-card text-foreground shadow-xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-primary text-primary-foreground shadow-sm font-semibold"
+                    : "text-muted-foreground hover:bg-card/70 hover:text-foreground"
                 }`}
               >
                 Đăng ký
@@ -545,10 +547,10 @@ export function AuthModal({
                   setError(null);
                   setSuccess(null);
                 }}
-                className={`flex h-10 items-center justify-center gap-1 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-lg px-2 text-center text-xs font-medium transition cursor-pointer sm:text-sm ${
                   tab === "doctor-approval"
                     ? "bg-primary text-primary-foreground shadow-xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:bg-card/70 hover:text-foreground"
                 }`}
               >
                 <Stethoscope className="size-3.5 hidden sm:inline" />
@@ -561,10 +563,10 @@ export function AuthModal({
                   setError(null);
                   setSuccess(null);
                 }}
-                className={`flex h-10 items-center justify-center gap-1 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-lg px-2 text-center text-xs font-medium transition cursor-pointer sm:text-sm ${
                   tab === "shop-approval"
                     ? "bg-primary text-primary-foreground shadow-xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-muted-foreground hover:bg-card/70 hover:text-foreground"
                 }`}
               >
                 <Store className="size-3.5 hidden sm:inline" />
@@ -1001,9 +1003,9 @@ export function AuthModal({
 
               {/* TAB 4: SHOP APPROVAL REQUEST (ĐĂNG KÝ MỞ GIAN HÀNG) */}
               {tab === "shop-approval" && (
-                <form onSubmit={handleShopApprovalSubmit} className="flex flex-col gap-3.5">
-                  <div className="rounded-xl border border-amber-600/30 bg-amber-500/10 p-3 text-xs text-foreground">
-                    <div className="flex items-center gap-1.5 font-semibold text-amber-800 dark:text-amber-300">
+                <form onSubmit={handleShopApprovalSubmit} className="flex flex-col gap-4">
+                  <div className="rounded-xl border border-[#D6C99E]/70 bg-[#F7F2E2]/60 p-3.5 text-xs text-foreground">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#6D603A]">
                       <Store className="size-4" />
                       <span>Quy trình xét duyệt Mở Gian Hàng Đối Tác (SkinSense Mall / đối tác)</span>
                     </div>
@@ -1017,32 +1019,32 @@ export function AuthModal({
                       Tên Gian hàng / Thương hiệu kinh doanh *
                     </label>
                     <div className="relative">
-                      <Store className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                      <Store className="absolute top-4 left-3 size-4 text-muted-foreground" />
                       <input
                         type="text"
                         required
                         value={shopNameInput}
                         onChange={(e) => setShopNameInput(e.target.value)}
                         placeholder="La Roche-Posay Official Store / Innisfree Beauty Hub"
-                        className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-medium text-foreground">
                         Họ tên Chủ sở hữu / Người đại diện *
                       </label>
                       <div className="relative">
-                        <User className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                        <User className="absolute top-4 left-3 size-4 text-muted-foreground" />
                         <input
                           type="text"
                           required
                           value={shopOwnerName}
                           onChange={(e) => setShopOwnerName(e.target.value)}
                           placeholder="Nguyễn Thị Mai"
-                          className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
                     </div>
@@ -1052,14 +1054,14 @@ export function AuthModal({
                         Mã số thuế / Số ĐKKD mỹ phẩm *
                       </label>
                       <div className="relative">
-                        <FileCheck2 className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                        <FileCheck2 className="absolute top-4 left-3 size-4 text-muted-foreground" />
                         <input
                           type="text"
                           required
                           value={shopLicense}
                           onChange={(e) => setShopLicense(e.target.value)}
                           placeholder="GPKD-882910-HCM hoặc MST"
-                          className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
                     </div>
@@ -1075,7 +1077,7 @@ export function AuthModal({
                       value={shopCategory}
                       onChange={(e) => setShopCategory(e.target.value)}
                       placeholder="Dược mỹ phẩm trị mụn, Serum phục hồi, Chăm sóc da chuyên sâu"
-                      className="h-9.5 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
 
@@ -1084,32 +1086,32 @@ export function AuthModal({
                       Địa chỉ gian hàng / Kho xuất hàng *
                     </label>
                     <div className="relative">
-                      <Building2 className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                      <Building2 className="absolute top-4 left-3 size-4 text-muted-foreground" />
                       <input
                         type="text"
                         required
                         value={shopAddress}
                         onChange={(e) => setShopAddress(e.target.value)}
                         placeholder="Số 123 Đường Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh"
-                        className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-medium text-foreground">
                         Email liên hệ (Gmail) *
                       </label>
                       <div className="relative">
-                        <Mail className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                        <Mail className="absolute top-4 left-3 size-4 text-muted-foreground" />
                         <input
                           type="email"
                           required
                           value={shopEmail}
                           onChange={(e) => setShopEmail(e.target.value)}
                           placeholder="shop.laroche@skinsense.vn"
-                          className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
                     </div>
@@ -1119,21 +1121,21 @@ export function AuthModal({
                         Số điện thoại Hotline / Zalo *
                       </label>
                       <div className="relative">
-                        <Phone className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                        <Phone className="absolute top-4 left-3 size-4 text-muted-foreground" />
                         <input
                           type="tel"
                           required
                           value={shopPhone}
                           onChange={(e) => setShopPhone(e.target.value)}
                           placeholder="028 3822 5588"
-                          className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
                     </div>
                   </div>
 
                   {isShopSubmittingAsSignedIn ? (
-                    <div className="rounded-lg border border-amber-600/25 bg-amber-500/5 px-3 py-2 text-[11.5px] text-amber-900 dark:text-amber-200">
+                    <div className="rounded-xl border border-[#D6C99E]/70 bg-[#F7F2E2]/50 px-3.5 py-2.5 text-[11.5px] text-[#6D603A]">
                       Đang nộp hồ sơ bằng tài khoản đã đăng nhập (<strong>{signedInUser?.email}</strong>) — không cần tạo mật khẩu mới.
                     </div>
                   ) : (
@@ -1142,14 +1144,14 @@ export function AuthModal({
                         Mật khẩu khởi tạo (≥ 6 ký tự) *
                       </label>
                       <div className="relative">
-                        <Lock className="absolute top-3 left-3 size-4 text-muted-foreground" />
+                        <Lock className="absolute top-4 left-3 size-4 text-muted-foreground" />
                         <input
                           type="password"
                           required
                           value={shopPassword}
                           onChange={(e) => setShopPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="h-9.5 w-full rounded-lg border border-border bg-background pr-3 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="h-12 w-full rounded-xl border border-[#CBD7D1] bg-[#F4F7F3] pr-3 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
                     </div>
@@ -1158,7 +1160,7 @@ export function AuthModal({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-sm font-semibold text-white transition disabled:opacity-50 cursor-pointer shadow-md"
+                    className="mt-1 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
                   >
                     <Store className="size-4" />
                     <span>{loading ? "Đang gửi hồ sơ..." : "Gửi yêu cầu mở gian hàng"}</span>

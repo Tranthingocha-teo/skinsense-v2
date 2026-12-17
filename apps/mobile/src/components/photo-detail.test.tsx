@@ -65,8 +65,7 @@ describe('PhotoDetail', () => {
   });
 
   it('opens spot marking for this photo', async () => {
-    const router = renderInRouter();
-    await router; // RNTL 14 renders asynchronously
+    const router = await renderInRouter();
     await fireEvent.press(await screen.findByText('Mark spots'));
     expect(await screen.findByText('Spots screen')).toBeTruthy();
     expect(router.getPathname()).toBe('/spots/p1');
@@ -84,8 +83,7 @@ describe('PhotoDetail', () => {
   it('shows progress with cancel disabled while deleting, then returns to the history', async () => {
     let finish!: () => void;
     mocked.deletePhoto.mockReturnValue(new Promise((resolve) => (finish = () => resolve())));
-    const router = renderInRouter();
-    await router; // RNTL 14 renders asynchronously
+    const router = await renderInRouter();
     await openDialog();
     await fireEvent.press(screen.getAllByText('Delete photo')[1]);
     expect(await screen.findByText('Deleting…')).toBeTruthy();

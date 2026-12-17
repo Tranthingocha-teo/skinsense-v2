@@ -443,7 +443,7 @@ export default function SignInScreen() {
                       value={email}
                       onChangeText={setEmail}
                       placeholder="nhap-email-cua-ban@gmail.com"
-                      placeholderTextColor="#888"
+                      placeholderTextColor="#596B65"
                       keyboardType="email-address"
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -460,7 +460,7 @@ export default function SignInScreen() {
                       value={password}
                       onChangeText={setPassword}
                       placeholder="••••••••"
-                      placeholderTextColor="#888"
+                      placeholderTextColor="#596B65"
                       secureTextEntry={!showPassword}
                       autoCapitalize="none"
                       className="flex-1 text-[13.5px] text-foreground"
@@ -530,7 +530,7 @@ export default function SignInScreen() {
                   value={regFullName}
                   onChangeText={setRegFullName}
                   placeholder="Họ và tên *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
 
@@ -539,7 +539,7 @@ export default function SignInScreen() {
                     value={regShopName}
                     onChangeText={setRegShopName}
                     placeholder="Tên Cửa Hàng / Shop Name *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                   />
                 )}
@@ -548,7 +548,7 @@ export default function SignInScreen() {
                   value={regEmail}
                   onChangeText={setRegEmail}
                   placeholder="Địa chỉ Email *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
@@ -557,7 +557,7 @@ export default function SignInScreen() {
                   value={regPhone}
                   onChangeText={setRegPhone}
                   placeholder="Số điện thoại"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   keyboardType="phone-pad"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
@@ -566,7 +566,7 @@ export default function SignInScreen() {
                     value={regPassword}
                     onChangeText={setRegPassword}
                     placeholder="Mật khẩu (≥ 6 ký tự) *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     secureTextEntry={!showRegPassword}
                     autoCapitalize="none"
                     className="flex-1 text-[13.5px] text-foreground"
@@ -579,7 +579,7 @@ export default function SignInScreen() {
                   value={regConfirmPassword}
                   onChangeText={setRegConfirmPassword}
                   placeholder="Xác nhận mật khẩu *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   secureTextEntry={!showRegPassword}
                   autoCapitalize="none"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
@@ -623,7 +623,7 @@ export default function SignInScreen() {
                     value={docName}
                     onChangeText={setDocName}
                     placeholder="Họ và tên Bác sĩ / Học vị *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="flex-1 text-[13.5px] text-foreground"
                   />
                 </View>
@@ -633,7 +633,7 @@ export default function SignInScreen() {
                     value={docLicenseId}
                     onChangeText={setDocLicenseId}
                     placeholder="Số Chứng chỉ hành nghề (CCHN) *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="flex-1 text-[13.5px] text-foreground"
                   />
                 </View>
@@ -643,7 +643,7 @@ export default function SignInScreen() {
                     value={docHospital}
                     onChangeText={setDocHospital}
                     placeholder="Đơn vị / Bệnh viện công tác *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     className="flex-1 text-[13.5px] text-foreground"
                   />
                 </View>
@@ -651,7 +651,7 @@ export default function SignInScreen() {
                   value={docSpecialty}
                   onChangeText={setDocSpecialty}
                   placeholder="Chuyên khoa điều trị"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
                 <View className="h-12 flex-row items-center rounded-[13px] border border-border/90 bg-background px-3.5 gap-2.5">
@@ -660,7 +660,7 @@ export default function SignInScreen() {
                     value={docEmail}
                     onChangeText={setDocEmail}
                     placeholder="Email liên hệ (Gmail) *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     keyboardType="email-address"
                     autoCapitalize="none"
                     className="flex-1 text-[13.5px] text-foreground"
@@ -672,7 +672,7 @@ export default function SignInScreen() {
                     value={docPhone}
                     onChangeText={setDocPhone}
                     placeholder="Số điện thoại liên hệ *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     keyboardType="phone-pad"
                     className="flex-1 text-[13.5px] text-foreground"
                   />
@@ -683,7 +683,7 @@ export default function SignInScreen() {
                     value={docPassword}
                     onChangeText={setDocPassword}
                     placeholder="Mật khẩu khởi tạo (≥ 6 ký tự) *"
-                    placeholderTextColor="#888"
+                    placeholderTextColor="#596B65"
                     secureTextEntry
                     autoCapitalize="none"
                     className="flex-1 text-[13.5px] text-foreground"
@@ -694,7 +694,7 @@ export default function SignInScreen() {
                   role="button"
                   disabled={loading}
                   onPress={() => void handleDoctorApprovalSubmit()}
-                  className="mt-1 h-12 flex-row items-center justify-center gap-2 rounded-[13px] bg-emerald-600 active:scale-[0.99] disabled:opacity-50"
+                  className="mt-1 h-12 flex-row items-center justify-center gap-2 rounded-[13px] bg-primary active:scale-[0.99] disabled:opacity-50"
                 >
                   {loading ? (
                     <ActivityIndicator size="small" color="#fff" />
@@ -729,42 +729,42 @@ export default function SignInScreen() {
                   value={shopNameInput}
                   onChangeText={setShopNameInput}
                   placeholder="Tên Gian hàng / Thương hiệu kinh doanh *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
                 <TextInput
                   value={shopOwnerName}
                   onChangeText={setShopOwnerName}
                   placeholder="Họ tên Chủ sở hữu / Người đại diện *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
                 <TextInput
                   value={shopLicense}
                   onChangeText={setShopLicense}
                   placeholder="Mã số thuế / Số ĐKKD mỹ phẩm *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
                 <TextInput
                   value={shopCategory}
                   onChangeText={setShopCategory}
                   placeholder="Danh mục sản phẩm kinh doanh *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
                 <TextInput
                   value={shopAddress}
                   onChangeText={setShopAddress}
                   placeholder="Địa chỉ gian hàng / Kho xuất hàng *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
                 <TextInput
                   value={shopEmail}
                   onChangeText={setShopEmail}
                   placeholder="Email liên hệ (Gmail) *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
@@ -773,7 +773,7 @@ export default function SignInScreen() {
                   value={shopPhone}
                   onChangeText={setShopPhone}
                   placeholder="Số điện thoại Hotline / Zalo *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   keyboardType="phone-pad"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
                 />
@@ -781,7 +781,7 @@ export default function SignInScreen() {
                   value={shopPassword}
                   onChangeText={setShopPassword}
                   placeholder="Mật khẩu khởi tạo (≥ 6 ký tự) *"
-                  placeholderTextColor="#888"
+                  placeholderTextColor="#596B65"
                   secureTextEntry
                   autoCapitalize="none"
                   className="h-12 rounded-[13px] border border-border/90 bg-background px-3.5 text-[13.5px] text-foreground"
@@ -791,7 +791,7 @@ export default function SignInScreen() {
                   role="button"
                   disabled={loading}
                   onPress={() => void handleShopApprovalSubmit()}
-                  className="mt-1 h-12 flex-row items-center justify-center gap-2 rounded-[13px] bg-amber-600 active:scale-[0.99] disabled:opacity-50"
+                  className="mt-1 h-12 flex-row items-center justify-center gap-2 rounded-[13px] bg-primary active:scale-[0.99] disabled:opacity-50"
                 >
                   {loading ? (
                     <ActivityIndicator size="small" color="#fff" />
