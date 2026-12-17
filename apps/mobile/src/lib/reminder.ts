@@ -35,6 +35,7 @@ export async function notificationPermission() {
 
 // Expo docs: on Android 13 the POST_NOTIFICATIONS prompt appears only once a channel exists.
 export async function requestNotificationPermission(channelName: string) {
+  // eslint-disable-next-line import/namespace -- the enum is re-exported at runtime; the lint rule cannot follow it
   await Notifications.setNotificationChannelAsync(CHANNEL, { name: channelName, importance: Notifications.AndroidImportance.DEFAULT });
   return (await Notifications.requestPermissionsAsync()).status;
 }
