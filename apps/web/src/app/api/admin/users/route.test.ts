@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { noJsonStoreTable } from "@/lib/supabase/json-store-test-support";
 
 interface MockUser {
   id: string;
@@ -24,6 +25,8 @@ vi.mock("@/lib/supabase/server", () => ({
 
 vi.mock("@supabase/supabase-js", () => ({
   createClient: vi.fn(() => ({
+    // No app_json_stores table in this fake: the stores use their Storage files.
+    from: () => noJsonStoreTable(),
     storage: {
       from: () => ({
         createSignedUrl: vi.fn(async (path: string) => ({
