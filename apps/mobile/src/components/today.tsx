@@ -1043,9 +1043,10 @@ export function Today() {
         <View className="flex-row items-center gap-1.5 rounded-full border border-border/80 bg-surface-2 p-1">
           <Pressable
             role="button"
+            hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }}
             accessibilityLabel="Trang Soi Da AI"
             onPress={() => setViewMode('skin')}
-            className={`flex-row items-center gap-1.5 rounded-full px-3 py-1.5 ${
+            className={`flex-row items-center gap-1.5 rounded-full px-3 py-2 ${
               viewMode === 'skin' ? 'bg-primary' : ''
             }`}
           >
@@ -1072,9 +1073,10 @@ export function Today() {
 
           <Pressable
             role="button"
+            hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }}
             accessibilityLabel={roleMeta.workstationTab}
             onPress={() => setViewMode('workstation')}
-            className={`flex-row items-center gap-1.5 rounded-full px-3 py-1.5 ${
+            className={`flex-row items-center gap-1.5 rounded-full px-3 py-2 ${
               viewMode === 'workstation' ? 'bg-primary' : ''
             }`}
           >
@@ -1103,6 +1105,7 @@ export function Today() {
         <View className="flex-row items-center gap-1.5">
           <Pressable
             role="button"
+            hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }}
             accessibilityLabel={`Mở ${roleMeta.portalLabel}`}
             onPress={() => router.push(roleMeta.portalHref)}
             className="h-8 items-center justify-center rounded-full border border-border/80 bg-surface-2 px-2.5 active:scale-[0.97]"
@@ -1114,6 +1117,7 @@ export function Today() {
 
           <Pressable
             role="button"
+            hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }}
             accessibilityLabel="Đăng xuất nhanh"
             onPress={async () => {
               if (typeof auth.signOut === 'function') {
