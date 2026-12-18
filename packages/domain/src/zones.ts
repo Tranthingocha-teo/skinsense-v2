@@ -61,11 +61,28 @@ function inBoundingBox(point: Point2D, box: ReturnType<typeof boundingBox>): boo
   return point.x >= box.minX && point.x <= box.maxX && point.y >= box.minY && point.y <= box.maxY;
 }
 
+type BoxT = ReturnType<typeof boundingBox>;
+type Prepared = { rings: Point2D[][]; brows: BoxT[] };
+// assignSpotToZone runs once per pixel; these only depend on the face, so build them once per landmark array.
+const preparedByLandmarks = new WeakMap<Landmark[], Prepared>();
+const zonePolygonsByLandmarks = new WeakMap<Landmark[], [Zone, Point2D[]][]>();
+
+function prepared(landmarks: Landmark[]): Prepared {
+  let p = preparedByLandmarks.get(landmarks);
+  if (!p) {
+    p = {
+      rings: [...EYE_AND_LIP_EXCLUSIONS, ...NOSTRIL_EXCLUSIONS].map((indices) => toPoints(indices, landmarks)),
+      brows: EYEBROW_EXCLUSIONS.map((indices) => boundingBox(toPoints(indices, landmarks), EYEBROW_PAD_Y)),
+    };
+    preparedByLandmarks.set(landmarks, p);
+  }
+  return p;
+}
+
 function isExcluded(point: Point2D, landmarks: Landmark[]): boolean {
-  const ringExclusions = [...EYE_AND_LIP_EXCLUSIONS, ...NOSTRIL_EXCLUSIONS];
-  if (ringExclusions.some((indices) => pointInPolygon(point, toPoints(indices, landmarks)))) return true;
-  if (EYEBROW_EXCLUSIONS.some((indices) => inBoundingBox(point, boundingBox(toPoints(indices, landmarks), EYEBROW_PAD_Y)))) return true;
-  return false;
+  const { rings, brows } = prepared(landmarks);
+  if (rings.some((ring) => pointInPolygon(point, ring))) return true;
+  return brows.some((box) => inBoundingBox(point, box));
 }
 
 // Only the forehead list is a boundary loop. The cheek and nose lists cross
@@ -84,8 +101,13 @@ export function zonePolygon(zone: Zone, landmarks: Landmark[]): Point2D[] {
 // an excluded region or outside every zone.
 export function assignSpotToZone(spot: Point2D, landmarks: Landmark[]): Zone | null {
   if (isExcluded(spot, landmarks)) return null;
-  for (const zone of ZONES) {
-    if (pointInPolygon(spot, zonePolygon(zone, landmarks))) return zone;
+  let polygons = zonePolygonsByLandmarks.get(landmarks);
+  if (!polygons) {
+    polygons = ZONES.map((zone) => [zone, zonePolygon(zone, landmarks)] as [Zone, Point2D[]]);
+    zonePolygonsByLandmarks.set(landmarks, polygons);
+  }
+  for (const [zone, polygon] of polygons) {
+    if (pointInPolygon(spot, polygon)) return zone;
   }
   return null;
 }
