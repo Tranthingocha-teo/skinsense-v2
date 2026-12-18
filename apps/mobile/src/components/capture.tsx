@@ -226,7 +226,8 @@ export function Capture() {
       setPhase('saved');
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       latestPhotoUrl().then(setGhostUrl).catch(() => {});
-    } catch {
+    } catch (error) {
+      console.warn('[capture] save failed', error);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       setSaveFailed(true);
       setPhase('review');

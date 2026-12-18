@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { formatVnd, generateTrackingTimeline, type Order, type OrderStatus } from '@skinsense/domain';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { File } from 'expo-file-system';
+import { fetch as expoFetch } from 'expo/fetch';
 
 export const DEFAULT_API_BASE_URL = 'https://skinsense-v2-topaz.vercel.app';
 const LOCAL_CLINICAL_RECORDS_KEY = 'skinsense_mobile_local_clinical_records';
@@ -159,15 +161,13 @@ export async function uploadImageRemote(file: {
   try {
     const token = await getAccessToken();
     const formData = new FormData();
-    formData.append('file', {
-      uri: file.uri,
-      type: file.mimeType || 'image/jpeg',
-      name: file.fileName || `upload-${Date.now()}.jpg`,
-    } as unknown as Blob);
+    // Expo's fetch rejects the old { uri, type, name } part ("Unsupported FormDataPart implementation");
+    // a expo-file-system File is a Blob it accepts.
+    formData.append('file', new File(file.uri));
     if (file.folder) formData.append('folder', file.folder);
     if (file.shopName) formData.append('shopName', file.shopName);
 
-    const res = await fetch(`${getApiBaseUrl()}/api/upload/cloudinary`, {
+    const res = await expoFetch(`${getApiBaseUrl()}/api/upload/cloudinary`, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -645,9 +645,18 @@ export async function mutateUserOrderRemote(payload: {
   orderCode: string;
   action: 'confirm' | 'ship' | 'deliver' | 'complete' | 'cancel' | 'pay';
 }) {
+  // The server only knows action "update_status"; the old verbs were ignored, so orders never moved.
+  // A customer may only set cancelled or delivered, so "complete" (received) is delivered.
+  const status = {
+    confirm: 'processing',
+    ship: 'delivering',
+    deliver: 'delivered',
+    complete: 'delivered',
+    cancel: 'cancelled',
+  }[payload.action as 'confirm' | 'ship' | 'deliver' | 'complete' | 'cancel'];
   return apiJson<{ ok: boolean; order?: RemoteUserOrderItem; message?: string }>('/api/user/orders', {
     method: 'POST',
-    body: JSON.stringify(payload),
+    body: JSON.stringify(status ? { orderCode: payload.orderCode, action: 'update_status', status } : payload),
   });
 }
 

@@ -39,6 +39,7 @@ import {
   type RemoteUserOrderItem,
 } from '@/lib/api';
 import * as auth from '@/lib/auth';
+import { shopNameOf } from '@/lib/shop-name';
 import type { AuthUser } from '@/lib/auth';
 import { useDemoActive } from '@/lib/demo';
 
@@ -313,11 +314,7 @@ export function ShopTodayWorkstation({ user, date }: { user: AuthUser; date: str
   const [orders, setOrders] = useState<RemoteUserOrderItem[]>([]);
   const [products, setProducts] = useState<MarketplaceApiProduct[]>([]);
 
-  const shopName =
-    user.shopDetails?.shopName?.trim() ||
-    user.shopName?.trim() ||
-    user.fullName?.trim() ||
-    '';
+  const shopName = shopNameOf(user);
 
   const accountStatus = user.status ?? user.shopStatus ?? 'pending';
   const shopAccess = canShopSignIn({

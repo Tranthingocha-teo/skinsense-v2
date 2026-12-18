@@ -363,7 +363,7 @@ export function CustomerOrders() {
                     </>
                   )}
 
-                  {(order.status === 'shipping' || order.status === 'delivered') && (
+                  {order.status === 'shipping' && (
                     <OrderCompleteButton orderId={order.id} onDone={fetchOrders} />
                   )}
 

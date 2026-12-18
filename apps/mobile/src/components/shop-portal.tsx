@@ -59,6 +59,7 @@ import {
   type RemoteUserOrderItem,
 } from '@/lib/api';
 import { setStaffTodayViewMode, signOut, useCurrentUser } from '@/lib/auth';
+import { shopNameOf } from '@/lib/shop-name';
 
 type ShopTab = 'orders' | 'products' | 'messages' | 'wallet' | 'profile';
 type OrderFilter = 'all' | 'pending' | 'processing' | 'delivering' | 'delivered' | 'cancelled';
@@ -106,11 +107,7 @@ export function ShopPortal() {
   const [savingProduct, setSavingProduct] = useState(false);
 
   const isAdmin = currentUser?.role === 'admin' || currentUser?.isSuperAdmin === true;
-  const shopName =
-    currentUser?.shopDetails?.shopName?.trim() ||
-    currentUser?.shopName?.trim() ||
-    currentUser?.fullName?.trim() ||
-    '';
+  const shopName = shopNameOf(currentUser);
 
   const shopAccess = canShopSignIn(
     currentUser
@@ -713,7 +710,7 @@ export function ShopPortal() {
               className="h-28 items-center justify-center overflow-hidden rounded-[14px] border border-dashed border-border/90 bg-background"
             >
               {formImageUri ? (
-                <Image source={{ uri: formImageUri }} className="size-full" contentFit="cover" />
+                <Image source={{ uri: formImageUri }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
               ) : (
                 <Text className="text-[13px] text-muted-foreground">Chọn ảnh sản phẩm (tải lên Cloudinary)</Text>
               )}

@@ -117,7 +117,10 @@ export function BuyerOrdersModal({
   const filteredOrders = useMemo(() => {
     if (activeTab === 'all') return orders;
     if (activeTab === 'shipping') {
-      return orders.filter((o) => o.status === 'shipping' || o.status === 'delivered');
+      return orders.filter((o) => o.status === 'shipping');
+    }
+    if (activeTab === 'completed') {
+      return orders.filter((o) => o.status === 'delivered' || o.status === 'completed');
     }
     return orders.filter((o) => o.status === activeTab);
   }, [orders, activeTab]);
@@ -257,8 +260,10 @@ export function BuyerOrdersModal({
                 tab.id === 'all'
                   ? orders.length
                   : tab.id === 'shipping'
-                    ? orders.filter((o) => o.status === 'shipping' || o.status === 'delivered').length
-                    : orders.filter((o) => o.status === tab.id).length;
+                    ? orders.filter((o) => o.status === 'shipping').length
+                    : tab.id === 'completed'
+                      ? orders.filter((o) => o.status === 'delivered' || o.status === 'completed').length
+                      : orders.filter((o) => o.status === tab.id).length;
 
               return (
                 <Pressable
@@ -329,8 +334,8 @@ export function BuyerOrdersModal({
               const badge = getStatusBadge(order.status);
               const isPending = order.status === 'pending';
               const isProcessing = order.status === 'processing' || order.status === 'confirmed';
-              const isShipping = order.status === 'shipping' || order.status === 'delivered';
-              const isCompleted = order.status === 'completed';
+              const isShipping = order.status === 'shipping';
+              const isCompleted = order.status === 'delivered' || order.status === 'completed';
 
               return (
                 <View
