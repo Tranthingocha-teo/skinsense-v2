@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { assistantReply } from "@/lib/chat-assistant";
 import { chatStore } from "@/lib/chat-store";
 import { getAuthenticatedActor } from "@/lib/session-auth";
 import { normalizeShopId } from "@/lib/shop-utils";
@@ -151,6 +152,12 @@ export async function POST(req: Request) {
 
     // Khách hàng chỉ được gửi tin nhắn bằng chính userId đã xác thực
     const targetShopId = normalizeShopId(rawShopId || rawShopName || "skinsense_mall");
+    const aiReply = await assistantReply({
+      userId: actor.userId,
+      shopId: targetShopId,
+      shopName: rawShopName || undefined,
+      text,
+    });
     const result = await chatStore.sendMessageAsync({
       shopId: targetShopId,
       shopName: rawShopName || undefined,
@@ -160,6 +167,7 @@ export async function POST(req: Request) {
       sender: "user",
       senderName: actor.fullName,
       text,
+      assistantReply: aiReply ?? undefined,
     });
 
     return NextResponse.json({

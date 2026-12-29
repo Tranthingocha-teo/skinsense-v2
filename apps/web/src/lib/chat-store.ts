@@ -188,6 +188,9 @@ function resolveOrInitThread(
   return { nextList: [...list, createdThread], thread: createdThread, created: true };
 }
 
+/** Sender name of AI replies; the daily limit counts messages carrying it. */
+export const ASSISTANT_NAME = "Trợ lý AI";
+
 function applySendMessage(
   list: ChatThread[],
   params: {
@@ -199,6 +202,8 @@ function applySendMessage(
     sender: "shop" | "user";
     senderName?: string;
     text: string;
+    /** AI reply that replaces the canned auto-reply. */
+    assistantReply?: string;
   },
 ): { nextList: ChatThread[]; thread: ChatThread; autoReply?: ChatMessage } {
   const cleanShopId = normalizeShopId(params.shopId);
@@ -270,8 +275,8 @@ function applySendMessage(
     autoReply = {
       id: `reply_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       sender: "shop",
-      senderName: targetThread.shopName,
-      text: replyText,
+      senderName: params.assistantReply ? ASSISTANT_NAME : targetThread.shopName,
+      text: params.assistantReply ?? replyText,
       time: timeStr,
       createdAt: new Date(Date.now() + 500).toISOString(),
     };
@@ -357,6 +362,7 @@ export const chatStore = {
     sender: "shop" | "user";
     senderName?: string;
     text: string;
+    assistantReply?: string;
   }): Promise<{ thread: ChatThread; autoReply?: ChatMessage }> {
     return persistence.withLock(async () => {
       const list = await persistence.readAsync();

@@ -23,6 +23,9 @@ vi.mock("@/lib/supabase/server", () => ({
   })),
 }));
 
+const assistantReply = vi.fn<(input: unknown) => Promise<string | null>>(async () => null);
+vi.mock("@/lib/chat-assistant", () => ({ assistantReply }));
+
 describe("/api/chat security, isolation, and messaging", () => {
   let tmpDir: string;
   let dbPath: string;
@@ -309,5 +312,25 @@ describe("/api/chat security, isolation, and messaging", () => {
       }),
     );
     expect(longRes.status).toBe(400);
+  });
+
+  it("answers a customer message with the AI assistant reply, scoped to the verified user", async () => {
+    currentUser = { id: "cust_minh", email: "minh@example.com", user_metadata: { role: "customer", full_name: "Minh Nguyen" } };
+    assistantReply.mockResolvedValueOnce("Dạ serum này hợp da dầu ạ.");
+
+    const { POST } = await import("./route");
+    const res = await POST(
+      new Request("http://localhost:3000/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ shopName: "Hana Clinic Store", userId: "spoofed_other_user", sender: "user", text: "Da dầu dùng được không?" }),
+      }),
+    );
+    const json = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(assistantReply).toHaveBeenCalledWith(expect.objectContaining({ userId: "cust_minh", shopId: "hana_clinic_store" }));
+    expect(json.autoReply.senderName).toBe("Trợ lý AI");
+    expect(json.autoReply.text).toBe("Dạ serum này hợp da dầu ạ.");
   });
 });

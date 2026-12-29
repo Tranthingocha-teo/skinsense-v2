@@ -13,6 +13,7 @@
     "vercel:env-sync": "node scripts/sync-vercel-env.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@fontsource-variable/manrope": "5.3.0",
     "@fontsource-variable/noto-serif-display": "5.3.0",
     "@gsap/react": "2.1.2",
