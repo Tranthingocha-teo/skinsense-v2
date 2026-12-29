@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { assistantReply } from "@/lib/chat-assistant";
 import { chatStore } from "@/lib/chat-store";
 import { getAuthenticatedActor } from "@/lib/session-auth";
-import { normalizeShopId } from "@/lib/shop-utils";
+import { normalizeShopId, resolveChatShopId } from "@/lib/shop-utils";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -46,7 +46,7 @@ export async function GET(req: Request) {
     }
 
     // Role khách hàng chỉ đọc được cuộc hội thoại của chính mình với shop đã chọn
-    const resolvedShopId = normalizeShopId(requestedShopId || "skinsense_mall");
+    const resolvedShopId = resolveChatShopId(requestedShopId, searchParams.get("shopName"));
     const thread = await chatStore.getThreadAsync(resolvedShopId, actor.userId, {
       userName: actor.fullName,
     });
@@ -151,7 +151,7 @@ export async function POST(req: Request) {
     }
 
     // Khách hàng chỉ được gửi tin nhắn bằng chính userId đã xác thực
-    const targetShopId = normalizeShopId(rawShopId || rawShopName || "skinsense_mall");
+    const targetShopId = resolveChatShopId(rawShopId, rawShopName);
     const aiReply = await assistantReply({
       userId: actor.userId,
       shopId: targetShopId,

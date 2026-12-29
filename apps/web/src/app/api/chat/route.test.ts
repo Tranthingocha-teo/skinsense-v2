@@ -333,4 +333,33 @@ describe("/api/chat security, isolation, and messaging", () => {
     expect(json.autoReply.senderName).toBe("Trợ lý AI");
     expect(json.autoReply.text).toBe("Dạ serum này hợp da dầu ạ.");
   });
+
+  it("files a phone chat under the real shop even though the phone sends a local shop id", async () => {
+    currentUser = { id: "cust_minh", email: "minh@example.com", user_metadata: { role: "customer", full_name: "Minh Nguyen" } };
+    const { GET, POST } = await import("./route");
+
+    const sent = await POST(
+      new Request("http://localhost:3000/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ shopId: "shop_k3j9x2ab", shopName: "Hana Clinic Store", sender: "user", text: "Còn hàng không shop?" }),
+      }),
+    );
+    expect((await sent.json()).thread.shopId).toBe("hana_clinic_store");
+
+    currentUser = {
+      id: "shop_hana",
+      email: "hana@shop.vn",
+      app_metadata: { role: "shop", status: "active" },
+      user_metadata: { role: "shop", shop_name: "Hana Clinic Store" },
+    };
+    const inbox = await (await GET(new Request("http://localhost:3000/api/chat?forShop=true"))).json();
+    expect(inbox.threads.map((t: { userId: string }) => t.userId)).toEqual(["cust_minh"]);
+
+    currentUser = { id: "cust_minh", email: "minh@example.com", user_metadata: { role: "customer", full_name: "Minh Nguyen" } };
+    const history = await (
+      await GET(new Request("http://localhost:3000/api/chat?shopId=shop_k3j9x2ab&shopName=Hana%20Clinic%20Store"))
+    ).json();
+    expect(history.thread.messages.some((m: { text: string }) => m.text === "Còn hàng không shop?")).toBe(true);
+  });
 });

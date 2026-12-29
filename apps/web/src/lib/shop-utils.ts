@@ -49,3 +49,15 @@ export function normalizeShopId(shopNameOrId?: string | null): string {
   const slug = raw.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
   return slug || "skinsense_mall";
 }
+
+/**
+ * The shop a customer's chat message is for. The phone's marketplace gives its shops local ids
+ * ("shop-<random>", sent as "shop_<random>") that mean nothing to the server, so a chat filed under one never reached the
+ * real shop's inbox; for those the shop name decides. Any other id (a slug) is used as before.
+ */
+export function resolveChatShopId(shopId?: string | null, shopName?: string | null): string {
+  const id = shopId?.trim() ?? "";
+  const name = shopName?.trim() ?? "";
+  const phoneLocalId = /^shop[-_]/i.test(id); // the phone turns "-" into "_" before it sends
+  return normalizeShopId((phoneLocalId ? name : id) || name || id);
+}

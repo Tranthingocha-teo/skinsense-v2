@@ -94,7 +94,7 @@ describe('ShopChatModal (Native /api/chat)', () => {
 
     expect(await screen.findByText('Xin chào, shop có thể tư vấn giúp bạn không?')).toBeTruthy();
     expect(screen.getByText('Trao đổi về đơn SS-1001')).toBeTruthy();
-    expect(api.loadCustomerChatRemote).toHaveBeenCalledWith('la_roche_posay_official');
+    expect(api.loadCustomerChatRemote).toHaveBeenCalledWith('la_roche_posay_official', 'La Roche-Posay Official');
 
     await fireEvent.changeText(
       screen.getByPlaceholderText('Nhập tin nhắn gửi Gian hàng...'),
