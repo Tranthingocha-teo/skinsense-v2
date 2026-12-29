@@ -1339,7 +1339,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                                             alt={item.name}
                                             brand={order.brand}
                                             seed={item.id}
-                                            className="size-full object-cover"
+                                            className="size-full bg-white object-contain"
                                           />
                                         </div>
                                         <div>
