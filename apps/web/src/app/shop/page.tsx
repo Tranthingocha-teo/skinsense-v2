@@ -1019,7 +1019,7 @@ useEffect(() => {
           </div>
 
           {/* One wrapping row on phones: the toggle takes the first line, the actions share the next. */}
-          <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:justify-end lg:gap-2.5">
             {/* View Mode Toggle: Seller Center vs Buyer Storefront */}
             <div className="flex w-full items-center rounded-xl border border-border bg-card p-1 shadow-xs sm:w-auto">
               <button
@@ -1084,7 +1084,7 @@ useEffect(() => {
               aria-label="Về trang soi da"
             >
               <Home className="size-3.5" />
-              <span className="hidden sm:inline">Trang soi da (Trang chủ)</span>
+              <span className="hidden sm:inline">Trang chủ</span>
             </Link>
           </div>
         </div>
