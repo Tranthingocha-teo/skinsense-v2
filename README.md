@@ -54,11 +54,9 @@ The Android app uses native modules (camera, Google sign-in), so Expo Go cannot 
 
 ### Download the APK (QR code)
 
-Scan this code with the phone camera, or open the link. The APK file downloads directly (about 95 MB).
+Scan this code with the phone camera. The APK file downloads directly (about 95 MB).
 
 ![QR code to download the SkinSense APK](docs/qr-download-apk.png)
-
-https://github.com/Tranthingocha-teo/skinsense-v2/releases/download/apk-v1.0.1/skinsense.apk
 
 On the phone, allow "install unknown apps" for the browser, then open the downloaded APK.
 
