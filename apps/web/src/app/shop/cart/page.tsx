@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Minus, Plus, ShoppingBag, Store, Trash2, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { SafeProductImage } from "@/components/safe-product-image";
-import { useCart } from "@/lib/cart";
+import { useCart, useLiveCoverImages } from "@/lib/cart";
 
 function formatMoney(amount: number) {
   return new Intl.NumberFormat("vi-VN").format(amount) + "\u00A0₫";
@@ -12,6 +12,7 @@ function formatMoney(amount: number) {
 
 export default function CartPage() {
   const { items, ready, count, total, setQuantity, removeItem, clear } = useCart();
+  const coverOf = useLiveCoverImages();
   const savings = items.reduce(
     (acc, i) => acc + Math.max(0, i.originalPriceVnd - i.priceVnd) * i.quantity,
     0,
@@ -63,7 +64,7 @@ export default function CartPage() {
                 >
                   <div className="size-24 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-2 sm:size-28">
                     <SafeProductImage
-                      src={item.coverImage}
+                      src={coverOf(item.productId, item.coverImage)}
                       alt={item.name}
                       brand={item.brand}
                       category={item.category}

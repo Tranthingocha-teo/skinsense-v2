@@ -96,3 +96,22 @@ export function useCart() {
 
   return { items, ready, count, total, addItem, setQuantity, removeItem, clear };
 }
+/** Current photo per product id, so a cart saved before the shop uploaded its photo still shows the real one. */
+export function useLiveCoverImages() {
+  const [covers, setCovers] = useState<Record<string, string>>({});
+  useEffect(() => {
+    fetch("/api/admin/products", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d?.ok || !Array.isArray(d.products)) return;
+        const next: Record<string, string> = {};
+        for (const p of d.products as { id: string; coverImage?: string; images?: string[] }[]) {
+          const url = p.coverImage || p.images?.[0];
+          if (url) next[p.id] = url;
+        }
+        setCovers(next);
+      })
+      .catch(() => {});
+  }, []);
+  return (id: string, saved: string) => covers[id] ?? saved;
+}
