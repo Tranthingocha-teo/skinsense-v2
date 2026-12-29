@@ -1,4 +1,5 @@
 import { ownImageUrl } from "@skinsense/domain";
+import { fillItemImages } from "@/lib/order-shop";
 import { NextResponse } from "next/server";
 import { isOrderOwnedByActor, isValidOrderStatus, ordersStore, type BackendOrder } from "@/lib/orders-store";
 import { getAuthenticatedActor } from "@/lib/session-auth";
@@ -48,7 +49,7 @@ export async function GET(req: Request) {
     // (fixed address, other shops) and save them as if the customer had placed them.
 
     // 5. Đảm bảo toàn bộ mặt hàng đều có link ảnh sắc nét và kiểm tra tự động hủy sau 3 ngày
-    const enrichedOrders = userOrders.map((order) => {
+    const enrichedOrders = await Promise.all(userOrders.map(async (order) => {
       // Kiểm tra đơn chưa thanh toán quá 3 ngày
       const createdMs = new Date(order.createdAt).getTime();
       let status = order.status;
@@ -58,17 +59,16 @@ export async function GET(req: Request) {
         }
       }
 
-      const items = (order.items || []).map((it) => ({
-        ...it,
-        image: resolveItemImage(it.image),
-      }));
+      const items = await fillItemImages(
+        (order.items || []).map((it) => ({ ...it, image: resolveItemImage(it.image) })),
+      );
 
       return {
         ...order,
         status,
         items,
       };
-    });
+    }));
 
     return NextResponse.json({
       ok: true,
