@@ -33,7 +33,6 @@ jest.mock('@/lib/api', () => {
     patchAdminUserRemote: jest.fn(),
     decideSpecialistApplicationRemote: jest.fn(),
     moderateProductRemote: jest.fn(),
-    updateAdminOrderStatusRemote: jest.fn(),
   };
 });
 
@@ -161,11 +160,6 @@ describe('AdminPortal Component (7-Tab Web Admin Parity)', () => {
       status: 200,
       data: { ok: true },
     });
-    (api.updateAdminOrderStatusRemote as jest.Mock).mockResolvedValue({
-      ok: true,
-      status: 200,
-      data: { ok: true },
-    });
   });
 
   it('renders Super Admin header, users tab, and approves pending shop partner', async () => {
@@ -226,10 +220,7 @@ describe('AdminPortal Component (7-Tab Web Admin Parity)', () => {
     const ordTab = await screen.findByText('Đơn hàng');
     await fireEvent.press(ordTab);
     expect(await screen.findByText('SS-123456')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Xác nhận đơn'));
-    await waitFor(() => {
-      expect(api.updateAdminOrderStatusRemote).toHaveBeenCalledWith('SS-123456', 'processing');
-    });
+    expect(screen.queryByText('Xác nhận đơn')).toBeNull(); // the shop confirms orders, not the admin
 
     await fireEvent.press(screen.getByText('Doanh thu & Hoa hồng'));
     expect(await screen.findByText('Tổng doanh thu thực')).toBeTruthy();

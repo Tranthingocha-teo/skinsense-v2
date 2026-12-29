@@ -132,6 +132,36 @@ describe("/api/user/orders POST security and workflow validation", () => {
     expect(res.status).toBe(401);
   });
 
+  it("lets the shop that sells an order confirm it, but not the platform admin", async () => {
+    const confirm = () =>
+      import("./route").then(({ POST }) =>
+        POST(
+          new Request("http://localhost:3000/api/user/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "update_status", orderCode: "ORD-UNPAID-01", status: "cancelled" }),
+          }),
+        ),
+      );
+
+    currentUser = {
+      id: "admin_1",
+      email: "admin@skinsense.vn",
+      app_metadata: { role: "admin", status: "active" },
+      user_metadata: { role: "admin", full_name: "Admin" },
+    };
+    expect((await confirm()).status).toBe(403);
+    expect((JSON.parse(fs.readFileSync(dbPath, "utf-8")) as BackendOrder[]).find((o) => o.orderCode === "ORD-UNPAID-01")?.status).toBe("pending");
+
+    currentUser = {
+      id: "shop_lrp",
+      email: "lrp@shop.vn",
+      app_metadata: { role: "shop", status: "active" },
+      user_metadata: { role: "shop", shop_name: "La Roche-Posay Flagship Store" },
+    };
+    expect((await confirm()).status).toBe(200);
+  });
+
   it("blocks pending unpaid MoMo order from bypassing payment to delivered", async () => {
     currentUser = {
       id: "cust_dung",

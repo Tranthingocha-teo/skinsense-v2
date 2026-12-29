@@ -99,21 +99,6 @@ export interface OrderItem {
   createdAt: string;
 }
 
-/** The next steps the orders store accepts from each status (lib/orders-store.ts). */
-const ORDER_ACTIONS: Record<OrderStatus, Array<{ status: OrderStatus; label: string }>> = {
-  pending: [
-    { status: "processing", label: "Xác nhận đơn" },
-    { status: "cancelled", label: "Hủy đơn" },
-  ],
-  processing: [
-    { status: "delivering", label: "Giao hàng" },
-    { status: "cancelled", label: "Hủy đơn" },
-  ],
-  delivering: [{ status: "delivered", label: "Đã giao" }],
-  delivered: [],
-  cancelled: [],
-};
-
 const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
   pending: "Chờ xác nhận",
   processing: "Shop đang đóng gói",
@@ -484,17 +469,6 @@ export default function AdminDashboardPage() {
 
   function handleRejectProduct(id: string, name: string) {
     return handleProductStatus(id, name, "rejected");
-  }
-
-  function handleOrderStatus(order: OrderItem, status: OrderStatus) {
-    return runAction(`order:${order.orderCode}`, async () => {
-      const json = await callApi<{ order: { status: OrderStatus } }>("/api/admin/orders", {
-        method: "PATCH",
-        body: JSON.stringify({ orderCode: order.orderCode, status }),
-      });
-      setOrders((prev) => prev.map((o) => (o.orderCode === order.orderCode ? { ...o, status: json.order.status } : o)));
-      toast.success(`Đơn ${order.orderCode}: ${ORDER_STATUS_LABEL[json.order.status]}`);
-    });
   }
 
   function patchUser(
@@ -1927,7 +1901,6 @@ export default function AdminDashboardPage() {
                       <th className="py-4 px-6 min-w-[150px] whitespace-nowrap">Giá Trị Đơn</th>
                       <th className="py-4 px-6 min-w-[150px] whitespace-nowrap">Hoa Hồng Sàn (8%)</th>
                       <th className="py-4 px-6 min-w-[180px] whitespace-nowrap">Trạng Thái</th>
-                      <th className="py-4 px-6 min-w-[180px] text-right whitespace-nowrap">Xử Lý Của Admin</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -1985,28 +1958,6 @@ export default function AdminDashboardPage() {
                           <span className="block text-[11px] text-muted-foreground mt-1">
                             {o.paymentStatus === "paid" ? "Đã thanh toán" : "Chưa thanh toán"}
                           </span>
-                        </td>
-                        <td className="py-4.5 px-6 text-right whitespace-nowrap">
-                          {ORDER_ACTIONS[o.status].length === 0 ? (
-                            <span className="text-muted-foreground text-xs italic">Đã kết thúc</span>
-                          ) : (
-                            <div className="flex items-center justify-end gap-2">
-                              {ORDER_ACTIONS[o.status].map((next) => (
-                                <button
-                                  key={next.status}
-                                  onClick={() => handleOrderStatus(o, next.status)}
-                                  disabled={saving.has(`order:${o.orderCode}`)}
-                                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                                    next.status === "cancelled"
-                                      ? "text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 border border-amber-600/30"
-                                      : "bg-primary text-primary-foreground hover:opacity-90"
-                                  }`}
-                                >
-                                  {next.label}
-                                </button>
-                              ))}
-                            </div>
-                          )}
                         </td>
                       </tr>
                     ))}

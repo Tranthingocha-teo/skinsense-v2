@@ -128,6 +128,13 @@ export async function POST(req: Request) {
         );
       }
 
+      if (actor.role === "admin") {
+        return NextResponse.json(
+          { ok: false, error: "Quản trị sàn không duyệt đơn: việc này thuộc về gian hàng bán sản phẩm." },
+          { status: 403 },
+        );
+      }
+
       if (actor.role === "customer" && status !== "cancelled" && status !== "delivered") {
         return NextResponse.json(
           { ok: false, error: "Khách hàng chỉ có thể hủy đơn hoặc xác nhận đã nhận hàng." },
