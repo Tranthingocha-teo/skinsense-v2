@@ -543,16 +543,6 @@ export async function loadAdminOrdersRemote() {
   return apiJson<{ ok: boolean; orders?: AdminOrderRecordRemote[] }>('/api/admin/orders');
 }
 
-export async function updateAdminOrderStatusRemote(
-  orderCode: string,
-  status: 'pending' | 'processing' | 'delivering' | 'delivered' | 'cancelled',
-) {
-  return apiJson<{ ok: boolean; order?: AdminOrderRecordRemote; message?: string }>('/api/admin/orders', {
-    method: 'PATCH',
-    body: JSON.stringify({ orderCode, status }),
-  });
-}
-
 export interface RoleRoutineStepRemote {
   id: string;
   stepNumber: number;

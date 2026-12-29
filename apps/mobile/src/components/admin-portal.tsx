@@ -62,7 +62,6 @@ import {
   moderateProductRemote,
   patchAdminUserRemote,
   tickAdminRoutineRemote,
-  updateAdminOrderStatusRemote,
   type AdminOrderRecordRemote,
   type AdminSpecialistRecordRemote,
   type AdminUserRecordRemote,
@@ -87,23 +86,6 @@ const ROLE_LABELS: Record<RoleType, string> = {
   shop: 'Chủ Cửa hàng',
   specialist: 'Bác sĩ Da liễu',
   admin: 'Quản trị viên',
-};
-
-const ORDER_ACTIONS: Record<
-  AdminOrderRecordRemote['status'],
-  { status: AdminOrderRecordRemote['status']; label: string }[]
-> = {
-  pending: [
-    { status: 'processing', label: 'Xác nhận đơn' },
-    { status: 'cancelled', label: 'Hủy đơn' },
-  ],
-  processing: [
-    { status: 'delivering', label: 'Giao hàng' },
-    { status: 'cancelled', label: 'Hủy đơn' },
-  ],
-  delivering: [{ status: 'delivered', label: 'Đã giao' }],
-  delivered: [],
-  cancelled: [],
 };
 
 const ORDER_STATUS_LABEL: Record<AdminOrderRecordRemote['status'], string> = {
@@ -376,15 +358,6 @@ export function AdminPortal() {
       if (!res.ok || !res.data?.product) throw new Error(res.error || 'Cập nhật sản phẩm thất bại.');
       setProducts((prev) => prev.map((row) => (row.id === p.id ? { ...row, status } : row)));
       setToastMsg(`Sản phẩm "${p.name}": đã chuyển sang ${status}.`);
-    });
-  }
-
-  async function handleOrderAction(o: AdminOrderRecordRemote, status: AdminOrderRecordRemote['status']) {
-    await runBusy(`ord:${o.orderCode}`, async () => {
-      const res = await updateAdminOrderStatusRemote(o.orderCode, status);
-      if (!res.ok || !res.data?.order) throw new Error(res.error || 'Cập nhật đơn hàng thất bại.');
-      setOrders((prev) => prev.map((row) => (row.orderCode === o.orderCode ? { ...row, status } : row)));
-      setToastMsg(`Đơn ${o.orderCode}: ${ORDER_STATUS_LABEL[status]}.`);
     });
   }
 
@@ -965,7 +938,6 @@ export function AdminPortal() {
                 </ScrollView>
 
                 {filteredOrders.map((o) => {
-                  const actions = ORDER_ACTIONS[o.status] ?? [];
                   return (
                     <View key={o.orderCode} className={`gap-2.5 ${MODERN_CARD} p-4`}>
                       <View className="flex-row items-start justify-between gap-2">
@@ -982,30 +954,6 @@ export function AdminPortal() {
                           </Text>
                         </View>
                       </View>
-                      {actions.length > 0 && (
-                        <View className="flex-row gap-2 pt-1">
-                          {actions.map((act) => (
-                            <Pressable
-                              key={act.status}
-                              disabled={busyKey === `ord:${o.orderCode}`}
-                              onPress={() => void handleOrderAction(o, act.status)}
-                              className={`flex-1 items-center rounded-[12px] py-2.5 active:scale-[0.98] ${
-                                act.status === 'cancelled'
-                                  ? 'border border-destructive/40 bg-destructive/10'
-                                  : 'bg-primary'
-                              }`}
-                            >
-                              <Text
-                                className={`text-[12px] font-semibold ${
-                                  act.status === 'cancelled' ? 'text-destructive' : 'text-primary-foreground'
-                                }`}
-                              >
-                                {act.label}
-                              </Text>
-                            </Pressable>
-                          ))}
-                        </View>
-                      )}
                     </View>
                   );
                 })}

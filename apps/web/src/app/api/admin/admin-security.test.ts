@@ -228,17 +228,7 @@ describe("Server-side API auth & role guardrails", () => {
 
     currentAuthUser = CERAVE_SHOP_ACTOR;
     expect((await ordersRoute.GET(new Request("http://localhost:3000/api/admin/orders"))).status).toBe(403);
-    expect(
-      (
-        await ordersRoute.PATCH(
-          new Request("http://localhost:3000/api/admin/orders", {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderId: "ORD-9821", action: "resolve" }),
-          }),
-        )
-      ).status,
-    ).toBe(403);
+    expect("PATCH" in ordersRoute).toBe(false); // the admin console reads orders; the shop confirms them
 
     currentAuthUser = ADMIN_ACTOR;
     expect((await specialistsRoute.GET(new Request("http://localhost:3000/api/admin/specialists"))).status).toBe(200);
