@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { isOrderOwnedByActor, ordersStore } from "@/lib/orders-store";
-import { shopNameFromItems } from "@/lib/order-shop";
+import { isOrderOwnedByActor, ordersStore, type BackendOrder } from "@/lib/orders-store";
+import { resolveOrderItems } from "@/lib/order-shop";
 import { requireRoleActor } from "@/lib/session-auth";
 
 export const dynamic = "force-dynamic";
@@ -60,7 +60,8 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const shopName = await shopNameFromItems(items, String(clientShopName));
+    const resolved = await resolveOrderItems(items, String(clientShopName));
+    const shopName = resolved.shopName;
     const total = Number(totalAmount);
     if (!Number.isFinite(total) || total <= 0) {
       return NextResponse.json({ ok: false, error: "totalAmount phải là số lớn hơn 0." }, { status: 400 });
@@ -83,7 +84,7 @@ export async function POST(request: Request) {
       shopName,
       brand,
       carrier: "Giao nhanh (miễn phí vận chuyển)",
-      items,
+      items: resolved.items as BackendOrder["items"],
     });
     if (!newOrder) {
       return NextResponse.json({ ok: false, error: "Mã đơn hàng đã tồn tại, vui lòng thử lại." }, { status: 409 });

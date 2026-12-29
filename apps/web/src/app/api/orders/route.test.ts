@@ -4,10 +4,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET, POST } from "./route";
 
 const requireRoleActor = vi.fn();
-const shopNameFromItems = vi.fn();
+const resolveOrderItems = vi.fn();
 const store = { findByCodeAsync: vi.fn(), getAllAsync: vi.fn(), createIfAbsentAsync: vi.fn() };
 
-vi.mock("@/lib/order-shop", () => ({ shopNameFromItems: (...args: unknown[]) => shopNameFromItems(...args) }));
+vi.mock("@/lib/order-shop", () => ({ resolveOrderItems: (...args: unknown[]) => resolveOrderItems(...args) }));
 vi.mock("@/lib/session-auth", () => ({ requireRoleActor: (...args: unknown[]) => requireRoleActor(...args) }));
 vi.mock("@/lib/orders-store", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/orders-store")>()),
@@ -28,7 +28,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   requireRoleActor.mockResolvedValue({ ok: true, actor });
   store.createIfAbsentAsync.mockImplementation(async (order: object) => order);
-  shopNameFromItems.mockImplementation(async (_items: unknown, fallback: string) => fallback);
+  resolveOrderItems.mockImplementation(async (items: unknown, fallback: string) => ({ shopName: fallback, items }));
 });
 
 describe("GET /api/orders", () => {
@@ -87,9 +87,11 @@ describe("POST /api/orders", () => {
 
 describe("POST /api/orders shop name", () => {
   it("files the order under the shop that sells the product, not the name the app sent", async () => {
-    shopNameFromItems.mockResolvedValue("Hana Clinic Store");
+    resolveOrderItems.mockResolvedValue({ shopName: "Hana Clinic Store", items: [{ id: "p1", image: "https://cdn.shop/p1.jpg" }] });
     await post({ orderCode: "SS-9", totalAmount: 100000, shopName: "SkinSense Official", items: [{ id: "p1" }] });
-    expect(shopNameFromItems).toHaveBeenCalledWith([{ id: "p1" }], "SkinSense Official");
-    expect(store.createIfAbsentAsync.mock.calls[0][0].shopName).toBe("Hana Clinic Store");
+    expect(resolveOrderItems).toHaveBeenCalledWith([{ id: "p1" }], "SkinSense Official");
+    const saved = store.createIfAbsentAsync.mock.calls[0][0];
+    expect(saved.shopName).toBe("Hana Clinic Store");
+    expect(saved.items[0].image).toBe("https://cdn.shop/p1.jpg");
   });
 });
