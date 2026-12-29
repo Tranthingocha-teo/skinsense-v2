@@ -1179,15 +1179,18 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                                   </span>
                                 </div>
 
-                                <button
-                                  type="button"
-                                  onClick={() => openChatWithShop(order)}
-                                  className="flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-[#cbd7d1] bg-[#fefffc] text-[11px] font-semibold text-[#2f7160] hover:border-[#2f7160] hover:bg-[#2f7160]/5 transition shadow-2xs cursor-pointer"
-                                  title="Chat trực tiếp với Shop"
-                                >
-                                  <MessageSquare className="size-3" />
-                                  <span>Chat Shop</span>
-                                </button>
+                                {/* The shop sees its own orders here: chatting with itself makes no sense. */}
+                                {role === "customer" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => openChatWithShop(order)}
+                                    className="flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-[#cbd7d1] bg-[#fefffc] text-[11px] font-semibold text-[#2f7160] hover:border-[#2f7160] hover:bg-[#2f7160]/5 transition shadow-2xs cursor-pointer"
+                                    title="Chat trực tiếp với Shop"
+                                  >
+                                    <MessageSquare className="size-3" />
+                                    <span>Chat Shop</span>
+                                  </button>
+                                )}
                               </div>
 
                               <div className="flex items-center gap-2">
