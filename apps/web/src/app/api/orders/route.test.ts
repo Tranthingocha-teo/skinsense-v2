@@ -4,8 +4,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET, POST } from "./route";
 
 const requireRoleActor = vi.fn();
+const shopNameFromItems = vi.fn();
 const store = { findByCodeAsync: vi.fn(), getAllAsync: vi.fn(), createIfAbsentAsync: vi.fn() };
 
+vi.mock("@/lib/order-shop", () => ({ shopNameFromItems: (...args: unknown[]) => shopNameFromItems(...args) }));
 vi.mock("@/lib/session-auth", () => ({ requireRoleActor: (...args: unknown[]) => requireRoleActor(...args) }));
 vi.mock("@/lib/orders-store", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/orders-store")>()),
@@ -26,6 +28,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   requireRoleActor.mockResolvedValue({ ok: true, actor });
   store.createIfAbsentAsync.mockImplementation(async (order: object) => order);
+  shopNameFromItems.mockImplementation(async (_items: unknown, fallback: string) => fallback);
 });
 
 describe("GET /api/orders", () => {
@@ -79,5 +82,14 @@ describe("POST /api/orders", () => {
   it("does not overwrite an existing order code", async () => {
     store.createIfAbsentAsync.mockResolvedValue(null);
     expect((await post(body)).status).toBe(409);
+  });
+});
+
+describe("POST /api/orders shop name", () => {
+  it("files the order under the shop that sells the product, not the name the app sent", async () => {
+    shopNameFromItems.mockResolvedValue("Hana Clinic Store");
+    await post({ orderCode: "SS-9", totalAmount: 100000, shopName: "SkinSense Official", items: [{ id: "p1" }] });
+    expect(shopNameFromItems).toHaveBeenCalledWith([{ id: "p1" }], "SkinSense Official");
+    expect(store.createIfAbsentAsync.mock.calls[0][0].shopName).toBe("Hana Clinic Store");
   });
 });
