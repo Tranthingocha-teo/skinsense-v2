@@ -191,37 +191,40 @@ export function MarketProductShops({ productId }: { productId: string }) {
           ? tempOrderMemo
           : `SS-${Math.floor(100000 + Math.random() * 900000)}`;
       const token = await getAccessToken().catch(() => null);
-      if (token) {
-        const res = await apiJson<{ ok?: boolean; error?: string }>('/api/orders', {
-          method: 'POST',
-          body: JSON.stringify({
-            orderCode: remoteCode,
-            customerName: customerName.trim(),
-            customerPhone: customerPhone.trim(),
-            shippingAddress: customerAddress.trim(),
-            totalAmount,
-            paymentMethod,
-            shopName: chosenShop?.shopName || 'SkinSense Official',
-            brand: product.brand,
-            items: [
-              {
-                id: product.id,
-                name: product.name,
-                price: activeUnitPrice,
-                quantity,
-                image: product.imageUrl ?? '',
-              },
-            ],
-          }),
-        });
-        if (!res.ok) {
-          Alert.alert(
-            res.status === 401 ? 'Cần đăng nhập' : 'Lỗi đặt hàng',
-            res.data?.error || 'Không thể lưu đơn hàng lên hệ thống. Vui lòng thử lại.',
-          );
-          return;
-        }
+      if (!token) {
+        Alert.alert('Cần đăng nhập', 'Vui lòng đăng nhập để đặt hàng. Đơn chưa được gửi tới shop.');
+        return;
       }
+      const res = await apiJson<{ ok?: boolean; error?: string }>('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          orderCode: remoteCode,
+          customerName: customerName.trim(),
+          customerPhone: customerPhone.trim(),
+          shippingAddress: customerAddress.trim(),
+          totalAmount,
+          paymentMethod,
+          shopName: chosenShop?.shopName || 'SkinSense Official',
+          brand: product.brand,
+          items: [
+            {
+              id: product.id,
+              name: product.name,
+              price: activeUnitPrice,
+              quantity,
+              image: product.imageUrl ?? '',
+            },
+          ],
+        }),
+      });
+      if (!res.ok) {
+        Alert.alert(
+          res.status === 401 ? 'Cần đăng nhập' : 'Lỗi đặt hàng',
+          res.data?.error || 'Không thể lưu đơn hàng lên hệ thống. Vui lòng thử lại.',
+        );
+        return;
+      }
+
 
       const newOrder = await createOrder({
         shopId: chosenShop?.id,

@@ -269,35 +269,37 @@ export function ClinicalStorefront() {
       const totalAmount = checkoutTargetProducts.reduce((sum, p) => sum + p.priceVnd, 0);
       const orderCode = `SS-${Math.floor(100000 + Math.random() * 900000)}`;
       const token = await getAccessToken().catch(() => null);
-      if (token) {
-        const res = await apiJson<{ ok?: boolean; error?: string }>('/api/orders', {
-          method: 'POST',
-          body: JSON.stringify({
-            orderCode,
-            customerName: customerName.trim(),
-            customerPhone: customerPhone.trim(),
-            shippingAddress: customerAddress.trim(),
-            totalAmount,
-            paymentMethod,
-            shopName: checkoutTargetProducts[0]?.shopName || 'SkinSense Official',
-            items: checkoutTargetProducts.map((p) => ({
-              id: p.id,
-              name: p.name,
-              price: p.priceVnd,
-              priceVnd: p.priceVnd,
-              quantity: 1,
-              image: p.imageUrl,
-            })),
-          }),
-        });
-        if (!res.ok) {
-          setOrderNotice(
-            res.status === 401
-              ? 'Vui lòng đăng nhập để đặt hàng trên hệ thống.'
-              : res.data?.error || 'Không thể lưu đơn hàng lên máy chủ. Vui lòng thử lại.',
-          );
-          return;
-        }
+      if (!token) {
+        setOrderNotice('Vui lòng đăng nhập để đặt hàng. Đơn chưa được gửi tới shop.');
+        return;
+      }
+      const res = await apiJson<{ ok?: boolean; error?: string }>('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          orderCode,
+          customerName: customerName.trim(),
+          customerPhone: customerPhone.trim(),
+          shippingAddress: customerAddress.trim(),
+          totalAmount,
+          paymentMethod,
+          shopName: checkoutTargetProducts[0]?.shopName || 'SkinSense Official',
+          items: checkoutTargetProducts.map((p) => ({
+            id: p.id,
+            name: p.name,
+            price: p.priceVnd,
+            priceVnd: p.priceVnd,
+            quantity: 1,
+            image: p.imageUrl,
+          })),
+        }),
+      });
+      if (!res.ok) {
+        setOrderNotice(
+          res.status === 401
+            ? 'Vui lòng đăng nhập để đặt hàng trên hệ thống.'
+            : res.data?.error || 'Không thể lưu đơn hàng lên máy chủ. Vui lòng thử lại.',
+        );
+        return;
       }
 
       for (const item of checkoutTargetProducts) {
