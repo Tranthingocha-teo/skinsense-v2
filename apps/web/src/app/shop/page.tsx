@@ -770,10 +770,14 @@ useEffect(() => {
 
   const isSuperAdmin = currentUser?.role === "super_admin" || currentUser?.role === "admin";
   const isShopUser = currentUser?.role === "shop";
+  // /api/auth/me fills this placeholder when a shop has no name of its own, while products are
+  // stored under the account's real name; matching on the placeholder hid every product.
+  const PLACEHOLDER_SHOP_NAME = "Cửa Hàng Dược Mỹ Phẩm SkinSense";
+  const detailsShopName = currentUser?.shopDetails?.shopName?.trim() || "";
   const currentShopName =
-    currentUser?.shopDetails?.shopName?.trim() ||
+    (detailsShopName !== PLACEHOLDER_SHOP_NAME ? detailsShopName : "") ||
     (isShopUser ? currentUser?.fullName?.trim() : "") ||
-    "";
+    detailsShopName;
 
   // Super Admin shop inspection filter
   const [adminShopFilter, setAdminShopFilter] = useState<string>("all");
