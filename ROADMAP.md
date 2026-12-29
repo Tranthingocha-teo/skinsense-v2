@@ -136,6 +136,24 @@ File này được cập nhật qua PR #216.
 
 ---
 
+### 🛍️ Milestone 8: Nâng SDK 58 và hoàn thiện luồng mua sắm `[Từ 2026-12-15]`
+*Công việc của `@Tranthingocha-teo` và `@B1t-Phun` sau Milestone 7: nâng Expo SDK 58, luồng đơn hàng đến đúng gian hàng, chat khách và shop, chỉnh giao diện. Bảng này không có issue riêng; mỗi dòng gom các pull request cùng chủ đề.*
+
+| Nhóm | Nhiệm vụ | Người phụ trách | Pull request | Trạng thái |
+|---|---|---|---|---|
+| Nền tảng | **Nâng Expo SDK 58, bảng màu mới, giỏ hàng** | `@Tranthingocha-teo`, `@B1t-Phun` | `#218` | `Done` |
+| Nền tảng | **Chạy thử ứng dụng sau khi nâng SDK 58** | `@B1t-Phun` | `#219` | `In Review` *(chờ kết quả kiểm thử)* |
+| Thanh toán | **QR MoMo demo, sửa lỗi khi thử trên điện thoại** | `@Tranthingocha-teo` | `#220, #221` | `Done` |
+| Đơn hàng | **Chỉ gian hàng bán sản phẩm mới duyệt đơn; đơn vào đúng gian hàng; ảnh sản phẩm thật; nhãn "Chờ xác nhận"** | `@Tranthingocha-teo` | `#224, #225, #227, #229, #230` | `Done` |
+| Chat | **Trợ lý AI trả lời trong chat khách và shop; tin nhắn của khách vào đúng hộp thư shop; bỏ nút chat với chính mình** | `@Tranthingocha-teo` | `#222, #228, #232` | `Done` |
+| Giao diện | **Danh mục `/shop` bỏ tên gian hàng mặc định, nhóm "Mua sắm" trong Cài đặt, căn lại thanh điều hướng** | `@Tranthingocha-teo` | `#223, #226, #231` | `Done` |
+
+Còn mở từ Milestone 7: `#164` (`#109`), `#165` (`#116`) và `#29` (chờ `EXPO_TOKEN`). Bản phát hành APK độc lập chưa được build.
+
+File này được cập nhật đến PR #232.
+
+---
+
 ### 🌟 Milestone 5: Team Expansion & Next Horizons (v1.1.0) `[Backlog tương lai]`
 *Các tính năng nâng cao phục vụ mở rộng người dùng và nghiên cứu phát triển (`31 SP`).*
 
