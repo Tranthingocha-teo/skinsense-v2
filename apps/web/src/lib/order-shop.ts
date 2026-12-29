@@ -25,10 +25,9 @@ async function registryById(): Promise<Map<string, RegistryProduct>> {
   }
 }
 
-/** Each item keeps its own photo; an empty or stock one is replaced by the product's real photo. */
+/** The product's own uploaded photo wins; an item keeps what the app sent only when the registry has none. */
 function withRealImages<T extends OrderItem>(items: T[], products: Map<string, RegistryProduct>): T[] {
   return items.map((it) => {
-    if (ownImageUrl(typeof it.image === "string" ? it.image : "")) return it;
     const p = typeof it.id === "string" ? products.get(it.id) : undefined;
     const real = ownImageUrl(p?.coverImage) ?? ownImageUrl(p?.images?.[0]);
     return real ? { ...it, image: real } : it;
@@ -51,8 +50,8 @@ export async function resolveOrderItems(
   return { shopName, items: withRealImages(list, products) };
 }
 
-/** Old orders hold whatever photo the app sent at the time; show the product's real one. */
+/** Old orders hold whatever photo the app sent at the time; show the product's current one. */
 export async function fillItemImages<T extends OrderItem>(items: T[]): Promise<T[]> {
-  if (!items.some((it) => !ownImageUrl(typeof it.image === "string" ? it.image : ""))) return items;
+  if (items.length === 0) return items;
   return withRealImages(items, await registryById());
 }
