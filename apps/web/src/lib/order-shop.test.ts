@@ -17,7 +17,7 @@ beforeEach(() => {
 });
 
 describe("resolveOrderItems", () => {
-  it("takes the shop and the real photo from the product", async () => {
+  it("takes the shop and the uploaded photo from the product", async () => {
     const out = await resolveOrderItems([{ id: "p1", image: "https://images.unsplash.com/x.jpg" }], "SkinSense Official");
     expect(out.shopName).toBe("Hana Clinic Store");
     expect(out.items).toEqual([{ id: "p1", image: "https://abc.supabase.co/p1.jpg" }]);
@@ -33,9 +33,13 @@ describe("resolveOrderItems", () => {
 });
 
 describe("fillItemImages", () => {
-  it("fills only the items that have no photo of their own", async () => {
-    const items = [{ id: "p1", image: "" }, { id: "p1", image: "https://own.cdn/a.jpg" }];
-    expect((await fillItemImages(items)).map((i) => i.image)).toEqual(["https://abc.supabase.co/p1.jpg", "https://own.cdn/a.jpg"]);
+  it("puts the product's uploaded photo on every item, and leaves unknown products alone", async () => {
+    const items = [{ id: "p1", image: "" }, { id: "p1", image: "https://abc.supabase.co/old-app-image.jpg" }, { id: "zz", image: "keep.jpg" }];
+    expect((await fillItemImages(items)).map((i) => i.image)).toEqual([
+      "https://abc.supabase.co/p1.jpg",
+      "https://abc.supabase.co/p1.jpg",
+      "keep.jpg",
+    ]);
     expect(read).toHaveBeenCalledTimes(1);
   });
 });
