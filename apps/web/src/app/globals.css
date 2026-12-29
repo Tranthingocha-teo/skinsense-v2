@@ -299,6 +299,19 @@
   box-shadow: 0 4px 12px rgba(36, 92, 80, 0.2);
 }
 
+/* Gold call-to-action pill used in the shop header (same palette as the discount badge). */
+.shop-cta-gold {
+  background: linear-gradient(135deg, #F2E9C9, #DDCC91);
+  border: 1.5px solid #C9B56B;
+  color: #5D553B;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(109, 96, 58, 0.14);
+}
+.shop-cta-gold:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
 .shop-discount-badge {
   background: linear-gradient(135deg, #F2E9C9, #DDCC91);
   color: #5D553B;
