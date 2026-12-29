@@ -1541,11 +1541,11 @@ export function RoleProfileView({ role }: { role: RoleType }) {
               {role === "shop" && activeTab === "messages" && (
                 <div className="rounded-2xl border border-[#cbd7d1] bg-white overflow-hidden shadow-xs">
                   {/* Header Chat Console */}
-                  <div className="border-b border-[#cbd7d1] bg-[#fefffc] px-5 py-3.5 flex items-center justify-between">
-                    <div>
+                  <div className="border-b border-[#cbd7d1] bg-[#fefffc] px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0 flex-1">
                       <h3 className="text-sm font-bold text-[#26332f] flex items-center gap-2">
-                        <MessageSquare className="size-4 text-[#2f7160]" />
-                        <span>Kênh Chat Trực Tiếp Khách Hàng (chat trực tiếp)</span>
+                        <MessageSquare className="size-4 shrink-0 text-[#2f7160]" />
+                        <span>Chat trực tiếp với khách hàng</span>
                       </h3>
                       <p className="text-[11px] text-[#596b65] mt-0.5">
                         Nhận tin nhắn, xem đơn hàng liên quan và phản hồi khách hàng theo thời gian thực
@@ -1554,10 +1554,10 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                     <button
                       type="button"
                       onClick={() => loadShopThreads()}
-                      className="flex items-center gap-1 h-7.5 px-3 rounded-lg border border-[#cbd7d1] bg-white text-xs font-semibold text-[#596b65] hover:text-[#26332f] transition cursor-pointer"
+                      className="flex shrink-0 items-center gap-1.5 h-8 px-3.5 whitespace-nowrap rounded-xl border border-[#2f7160]/30 bg-[#fefffc] text-xs font-semibold text-[#2f7160] hover:bg-[#2f7160] hover:text-[#fefffc] transition cursor-pointer"
                     >
-                      <RefreshCw className="size-3" />
-                      <span>Làm mới tin nhắn</span>
+                      <RefreshCw className="size-3.5" />
+                      <span>Làm mới</span>
                     </button>
                   </div>
 
