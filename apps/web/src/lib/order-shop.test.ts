@@ -9,7 +9,7 @@ vi.mock("@/lib/supabase/storage-json", () => ({
 
 import { fillItemImages, resolveOrderItems } from "./order-shop";
 
-const registry = [{ id: "p1", shopName: "Hana Clinic Store", coverImage: "https://abc.supabase.co/p1.jpg" }];
+const registry = [{ id: "p1", name: "Serum A", shopName: "Hana Clinic Store", coverImage: "https://abc.supabase.co/p1.jpg" }];
 
 beforeEach(() => {
   read.mockReset();
@@ -41,5 +41,10 @@ describe("fillItemImages", () => {
       "keep.jpg",
     ]);
     expect(read).toHaveBeenCalledTimes(1);
+  });
+
+  it("finds the product by name when the order's item id is not in the registry", async () => {
+    const out = await fillItemImages([{ id: "local-123", name: " serum a ", image: "" }]);
+    expect(out[0].image).toBe("https://abc.supabase.co/p1.jpg");
   });
 });

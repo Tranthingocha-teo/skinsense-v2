@@ -7,19 +7,25 @@ const PRODUCTS_PATH = "products/products_registry.json";
 
 interface RegistryProduct {
   id: string;
+  name?: string;
   shopName?: string;
   coverImage?: string;
   images?: string[];
 }
 
-type OrderItem = { id?: unknown; image?: unknown; [key: string]: unknown };
+type OrderItem = { id?: unknown; name?: unknown; image?: unknown; [key: string]: unknown };
+
+const nameKey = (v: unknown) => (typeof v === "string" ? v.trim().toLowerCase() : "");
 
 async function registryById(): Promise<Map<string, RegistryProduct>> {
   try {
     const admin = getSupabaseAdminClient();
     if (!admin) return new Map();
     const list = await readStorageJsonList<RegistryProduct>(PRODUCTS_PATH, admin);
-    return new Map(list.map((p) => [p.id, p]));
+    const map = new Map<string, RegistryProduct>(list.map((p) => [p.id, p]));
+    // An item whose id is not in the registry (an id the app made up) is found by its name instead.
+    for (const p of list) if (nameKey(p.name) && !map.has(`name:${nameKey(p.name)}`)) map.set(`name:${nameKey(p.name)}`, p);
+    return map;
   } catch {
     return new Map();
   }
@@ -28,7 +34,7 @@ async function registryById(): Promise<Map<string, RegistryProduct>> {
 /** The product's own uploaded photo wins; an item keeps what the app sent only when the registry has none. */
 function withRealImages<T extends OrderItem>(items: T[], products: Map<string, RegistryProduct>): T[] {
   return items.map((it) => {
-    const p = typeof it.id === "string" ? products.get(it.id) : undefined;
+    const p = (typeof it.id === "string" ? products.get(it.id) : undefined) ?? products.get(`name:${nameKey(it.name)}`);
     const real = ownImageUrl(p?.coverImage) ?? ownImageUrl(p?.images?.[0]);
     return real ? { ...it, image: real } : it;
   });
