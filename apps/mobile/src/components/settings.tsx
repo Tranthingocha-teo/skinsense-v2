@@ -334,7 +334,8 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
   }
 
   return (
-    <Group label="Cửa Hàng & Quản Trị SkinSense" className="px-[18px]">
+    <>
+    <Group label="Mua sắm" className="px-[18px]">
       {/* Customer Orders */}
       <Pressable
         role="button"
@@ -383,6 +384,9 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
         <Icon as={ChevronRight} size={18} strokeWidth={1.5} className="text-muted-foreground" />
       </Pressable>
 
+    </Group>
+
+    <Group label="Hồ sơ & Đối Tác SkinSense" className="px-[18px]">
       {/* Prescribed Routine & Clinical Records */}
       <Pressable
         role="button"
@@ -391,7 +395,7 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
           void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
           router.push('/prescribed' as any);
         }}
-        className={`${ROW} ${LINE}`}
+        className={ROW}
       >
         <View className="flex-row items-center gap-3">
           <View className="size-9 items-center justify-center rounded-[11px] border border-emerald-500/25 bg-emerald-500/10">
@@ -678,6 +682,7 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
         </BottomSheetFrame>
       </Modal>
     </Group>
+    </>
   );
 }
 
