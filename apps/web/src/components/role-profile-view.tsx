@@ -1231,7 +1231,7 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                                   ) : (
                                     <>
                                       <Clock className="size-3 animate-pulse text-amber-600" />
-                                      <span>Chờ thanh toán</span>
+                                      <span>Chờ xác nhận</span>
                                     </>
                                   )}
                                 </span>
