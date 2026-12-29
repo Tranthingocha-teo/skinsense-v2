@@ -55,7 +55,7 @@ export function ShopChatModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const loadThread = useCallback(async () => {
-    const res = await loadCustomerChatRemote(targetShopId).catch(() => null);
+    const res = await loadCustomerChatRemote(targetShopId, shopName).catch(() => null);
     if (res?.ok && res.data?.ok && res.data.thread) {
       setMessages(Array.isArray(res.data.thread.messages) ? res.data.thread.messages : []);
       setErrorMsg(null);

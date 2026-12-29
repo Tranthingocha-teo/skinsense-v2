@@ -757,9 +757,10 @@ export interface ChatThreadRemote {
   updatedAt?: string;
 }
 
-export async function loadCustomerChatRemote(shopId = 'skinsense_mall') {
+export async function loadCustomerChatRemote(shopId = 'skinsense_mall', shopName?: string) {
+  const name = shopName ? `&shopName=${encodeURIComponent(shopName)}` : '';
   return apiJson<{ ok: boolean; thread?: ChatThreadRemote; error?: string }>(
-    `/api/chat?shopId=${encodeURIComponent(shopId)}`,
+    `/api/chat?shopId=${encodeURIComponent(shopId)}${name}`,
   );
 }
 
