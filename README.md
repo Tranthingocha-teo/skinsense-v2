@@ -14,7 +14,7 @@ Project files (report, database, setup guide, demo video): https://drive.google.
 - Capture a face photo with a guide, tap-mark spots, tick the morning and evening routine, view per-zone trends.
 - Browse products, add them to the cart, check out with Cash on Delivery (COD) or VietQR.
 - Track orders and chat with the selling shop.
-- Sign in with Google (there is no email and password login), edit the profile and avatar.
+- Sign in with Google or with email and password, edit the profile and avatar.
 
 ### Shop (seller)
 - Register a shop and wait for admin approval.
@@ -54,11 +54,9 @@ The Android app uses native modules (camera, Google sign-in), so Expo Go cannot 
 
 ### Download the APK (QR code)
 
-Scan this code with the phone camera, or open the link, then press **Install** or **Download** on the build page.
+Scan this code with the phone camera. The APK file downloads directly (about 95 MB).
 
 ![QR code to download the SkinSense APK](docs/qr-download-apk.png)
-
-https://expo.dev/accounts/h05/projects/skinsense/builds/5cb94887-7a6d-40ec-b13b-42fdd7656cc2
 
 On the phone, allow "install unknown apps" for the browser, then open the downloaded APK.
 
