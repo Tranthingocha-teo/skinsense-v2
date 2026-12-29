@@ -160,12 +160,14 @@ describe('Settings', () => {
   it('renders SkinSense boutique and store admin management section', async () => {
     mockCurrentUser = null; // defaults to customer
     await renderSettings();
-    expect(screen.getByText('Cửa Hàng & Quản Trị SkinSense')).toBeTruthy();
+    expect(screen.getByText('Mua sắm')).toBeTruthy();
+    expect(screen.getByText('Hồ sơ & Đối Tác SkinSense')).toBeTruthy();
     expect(screen.getByText('Đơn mua của tôi')).toBeTruthy();
     expect(screen.getByText('Sàn Dược Mỹ Phẩm & Routine')).toBeTruthy();
     expect(screen.getByText('Phác đồ Bác sĩ & Bệnh án')).toBeTruthy();
     expect(screen.getByText('Đăng ký Bác sĩ / Đối tác Shop')).toBeTruthy();
     expect(screen.queryByText('Quản Trị Cửa Hàng (Admin)')).toBeNull();
+    expect(screen.queryByText('Quản Trị Gian Hàng Của Shop')).toBeNull(); // seller channel is for shops only
   });
 
   it('opens Doctor / Shop partner application modal from Settings', async () => {
