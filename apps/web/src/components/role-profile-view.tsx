@@ -907,31 +907,33 @@ export function RoleProfileView({ role }: { role: RoleType }) {
         {/* NẾU LÀ CUSTOMER HOẶC SHOP: HIỆN 2 TAB ĐIỀU HƯỚNG "HỒ SƠ" VÀ "ĐƠN HÀNG" */}
         {(role === "customer" || role === "shop") && (
           <div className="border-t border-[#cbd7d1]/70 bg-[#fefffc]/80 px-4 sm:px-6">
-            <div className="mx-auto max-w-6xl flex items-center gap-2 py-1.5">
+            <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setActiveTab("profile")}
-                className={`flex items-center gap-2 h-9 px-4 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 text-xs font-bold transition cursor-pointer sm:px-4 ${
                   activeTab === "profile"
                     ? "bg-[#2f7160] text-white shadow-xs"
                     : "text-[#596b65] hover:bg-white hover:text-[#26332f]"
                 }`}
               >
                 {role === "shop" ? <Store className="size-3.5" /> : <User className="size-3.5" />}
-                <span>{role === "shop" ? "Thông Tin Gian Hàng" : "Thông Tin Cá Nhân"}</span>
+                <span className="sm:hidden">{role === "shop" ? "Gian hàng" : "Cá nhân"}</span>
+                <span className="hidden sm:inline">{role === "shop" ? "Thông Tin Gian Hàng" : "Thông Tin Cá Nhân"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("orders")}
-                className={`flex items-center gap-2 h-9 px-4 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 text-xs font-bold transition cursor-pointer sm:px-4 ${
                   activeTab === "orders"
                     ? "bg-[#2f7160] text-white shadow-xs"
                     : "text-[#596b65] hover:bg-white hover:text-[#26332f]"
                 }`}
               >
                 <ShoppingBag className="size-3.5" />
-                <span>{role === "shop" ? "Quản Lý Đơn Hàng Shop Mall" : "Đơn Mua Của Tôi"}</span>
+                <span className="sm:hidden">{role === "shop" ? "Đơn hàng" : "Đơn mua"}</span>
+                <span className="hidden sm:inline">{role === "shop" ? "Quản Lý Đơn Hàng Shop Mall" : "Đơn Mua Của Tôi"}</span>
                 <span className={`rounded-full px-2 py-0.2 text-[10px] font-bold ${
                   activeTab === "orders" ? "bg-white text-[#2f7160]" : "bg-[#2f7160]/15 text-[#2f7160]"
                 }`}>
@@ -943,14 +945,15 @@ export function RoleProfileView({ role }: { role: RoleType }) {
                 <button
                   type="button"
                   onClick={() => setActiveTab("messages")}
-                  className={`flex items-center gap-2 h-9 px-4 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  className={`flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 text-xs font-bold transition cursor-pointer sm:px-4 ${
                     activeTab === "messages"
                       ? "bg-[#2f7160] text-white shadow-xs"
                       : "text-[#596b65] hover:bg-white hover:text-[#26332f]"
                   }`}
                 >
                   <MessageSquare className="size-3.5" />
-                  <span>Tin Nhắn Khách Hàng</span>
+                  <span className="sm:hidden">Tin nhắn</span>
+                  <span className="hidden sm:inline">Tin Nhắn Khách Hàng</span>
                   <span
                     className={`rounded-full px-2 py-0.2 text-[10px] font-bold ${
                       activeTab === "messages"
