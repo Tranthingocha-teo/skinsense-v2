@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isOrderOwnedByActor, ordersStore } from "@/lib/orders-store";
+import { shopNameFromItems } from "@/lib/order-shop";
 import { requireRoleActor } from "@/lib/session-auth";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
       shippingAddress,
       totalAmount,
       paymentMethod = "momo",
-      shopName = "SkinSense Official",
+      shopName: clientShopName = "SkinSense Official",
       brand = "La Roche-Posay",
       items = [],
     } = body;
@@ -59,6 +60,7 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    const shopName = await shopNameFromItems(items, String(clientShopName));
     const total = Number(totalAmount);
     if (!Number.isFinite(total) || total <= 0) {
       return NextResponse.json({ ok: false, error: "totalAmount phải là số lớn hơn 0." }, { status: 400 });
