@@ -635,14 +635,14 @@ function CustomerToday({ user }: { user: AuthUser | null }) {
                 numberOfLines={1}
                 className="text-[13.5px] font-semibold text-foreground"
               >
-                Đơn Mua Của Tôi (SkinSense Mall)
+                Đơn mua của tôi
               </Text>
 
               <Text
                 numberOfLines={1}
                 className="text-[11.5px] font-light text-muted-foreground"
               >
-                Theo dõi vận đơn, đánh giá 5 sao & quản lý đơn
+                Theo dõi đơn, đánh giá, quản lý
               </Text>
             </View>
           </View>

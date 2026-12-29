@@ -255,7 +255,7 @@ function ExportRow() {
 
   return (
     <Pressable role="button" onPress={handleExport} disabled={exporting} className={`${ROW} ${LINE}`}>
-      <View className="gap-0.5">
+      <View className="min-w-0 flex-1 gap-0.5">
         <Text className="text-[15px]">{t('settings.export')}</Text>
         <Text className="text-[12.5px] font-light text-muted-foreground">
           {exporting ? t('settings.exporting') : done ? t('settings.exportSuccess') : '.csv / archive'}
@@ -346,14 +346,14 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
         }}
         className={ROW}
       >
-        <View className="flex-row items-center gap-3">
+        <View className="min-w-0 flex-1 flex-row items-center gap-3">
           <View className="size-9 items-center justify-center rounded-[11px] border border-primary/20 bg-primary/10">
             <Icon as={ShoppingBag} size={16} className="text-primary" />
           </View>
-          <View className="gap-0.5">
+          <View className="min-w-0 flex-1 gap-0.5">
             <Text className="text-[14.5px] font-medium">Đơn mua của tôi</Text>
             <Text className="text-[12px] font-light text-muted-foreground">
-              Theo dõi vận đơn Giao nhanh & đánh giá nhận hàng
+              Theo dõi đơn và đánh giá
             </Text>
           </View>
         </View>
@@ -370,11 +370,11 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
         }}
         className={`${ROW} ${LINE}`}
       >
-        <View className="flex-row items-center gap-3">
+        <View className="min-w-0 flex-1 flex-row items-center gap-3">
           <View className="size-9 items-center justify-center rounded-[11px] border border-primary/20 bg-primary/10">
             <Icon as={FlaskConical} size={16} className="text-primary" />
           </View>
-          <View className="gap-0.5">
+          <View className="min-w-0 flex-1 gap-0.5">
             <Text className="text-[14.5px] font-medium">Sàn Dược Mỹ Phẩm & Routine</Text>
             <Text className="text-[12px] font-light text-muted-foreground">
               Tìm theo hoạt chất, xếp AM/PM & check xung đột
@@ -397,11 +397,11 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
         }}
         className={ROW}
       >
-        <View className="flex-row items-center gap-3">
+        <View className="min-w-0 flex-1 flex-row items-center gap-3">
           <View className="size-9 items-center justify-center rounded-[11px] border border-emerald-500/25 bg-emerald-500/10">
             <Icon as={FileText} size={16} className="text-emerald-500" />
           </View>
-          <View className="gap-0.5">
+          <View className="min-w-0 flex-1 gap-0.5">
             <Text className="text-[14.5px] font-medium">Phác đồ Bác sĩ & Bệnh án</Text>
             <Text className="text-[12px] font-light text-muted-foreground">
               Theo dõi đơn kê chuyên khoa & trạng thái BA
@@ -423,14 +423,14 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
           }}
           className={`${ROW} ${LINE}`}
         >
-          <View className="flex-row items-center gap-3">
+          <View className="min-w-0 flex-1 flex-row items-center gap-3">
             <View className="size-9 items-center justify-center rounded-[11px] border border-amber-500/25 bg-amber-500/10">
               <Icon as={Stethoscope} size={16} className="text-amber-500" />
             </View>
-            <View className="gap-0.5">
+            <View className="min-w-0 flex-1 gap-0.5">
               <Text className="text-[14.5px] font-medium">Đăng ký Bác sĩ / Đối tác Shop</Text>
               <Text className="text-[12px] font-light text-muted-foreground">
-                Nộp hồ sơ CCHN chuyên khoa hoặc mở gian hàng mall
+                Nộp hồ sơ CCHN hoặc mở gian hàng
               </Text>
             </View>
           </View>
@@ -449,11 +449,11 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
           }}
           className={`${ROW} ${LINE}`}
         >
-          <View className="flex-row items-center gap-3">
+          <View className="min-w-0 flex-1 flex-row items-center gap-3">
             <View className="size-9 items-center justify-center rounded-[11px] border border-emerald-500/25 bg-emerald-500/10">
               <Icon as={Stethoscope} size={16} className="text-emerald-500" />
             </View>
-            <View className="gap-0.5">
+            <View className="min-w-0 flex-1 gap-0.5">
               <Text className="text-[14.5px] font-medium">Hồ Sơ & Tư Vấn Chuyên Viên</Text>
               <Text className="text-[12px] font-light text-muted-foreground">
                 Quản lý danh sách bệnh nhân & phác đồ điều trị
@@ -475,11 +475,11 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
           }}
           className={`${ROW} ${LINE}`}
         >
-          <View className="flex-row items-center gap-3">
+          <View className="min-w-0 flex-1 flex-row items-center gap-3">
             <View className="size-9 items-center justify-center rounded-[11px] border border-amber-500/25 bg-amber-500/10">
               <Icon as={Store} size={16} className="text-amber-500" />
             </View>
-            <View className="gap-0.5">
+            <View className="min-w-0 flex-1 gap-0.5">
               <Text className="text-[14.5px] font-medium">Quản Trị Gian Hàng Của Shop</Text>
               <Text className="text-[12px] font-light text-muted-foreground">
                 Đăng bán sản phẩm, xử lý đơn shop & doanh thu
@@ -501,11 +501,11 @@ function MarketplaceSection({ role = 'customer' }: { role?: UserRole }) {
           }}
           className={`${ROW} ${LINE}`}
         >
-          <View className="flex-row items-center gap-3">
+          <View className="min-w-0 flex-1 flex-row items-center gap-3">
             <View className="size-9 items-center justify-center rounded-[11px] border border-amber-500/25 bg-amber-500/10">
               <Icon as={ShieldCheck} size={16} className="text-amber-500" />
             </View>
-            <View className="gap-0.5">
+            <View className="min-w-0 flex-1 gap-0.5">
               <Text className="text-[14.5px] font-medium">Quản Trị Cửa Hàng (Admin)</Text>
               <Text className="text-[12px] font-light text-muted-foreground">
                 Bán thêm sản phẩm mới, duyệt đơn & doanh thu
@@ -792,7 +792,7 @@ export function Settings() {
       <Group label={t('settings.reminders')} className="pl-[18px] pr-3">
         <Link href="/reminder" asChild>
           <Pressable role="button" className="min-h-[60px] flex-row items-center justify-between gap-3">
-            <View className="gap-0.5">
+            <View className="min-w-0 flex-1 gap-0.5">
               <Text className="text-[15px]">{t('settings.reminder')}</Text>
               <Text className="text-[12.5px] font-light text-muted-foreground">{reminderSummary}</Text>
             </View>

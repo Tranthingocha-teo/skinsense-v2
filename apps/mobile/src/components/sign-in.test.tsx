@@ -58,12 +58,11 @@ describe('SignInScreen Component (Web-Parity Auth & 4-Role Portal Flow)', () => 
   it('renders Web-matched 4 auth tabs and Google OAuth card without hardcoded 1-touch demo pills', async () => {
     await renderSignIn();
 
-    expect(screen.getByText('SKINSENSE AUTH & XÉT DUYỆT')).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Đăng nhập' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Đăng ký' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Bác sĩ duyệt' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Mở Gian hàng' })).toBeTruthy();
-    expect(screen.getByText('Tiếp tục bằng Gmail (Google OAuth)')).toBeTruthy();
+    expect(screen.getByText('Tiếp tục với Google')).toBeTruthy();
     expect(screen.queryByText('ĐĂNG NHẬP NHANH 1-CHẠM (4 ROLE)')).toBeNull();
   });
 

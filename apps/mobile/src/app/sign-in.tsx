@@ -323,14 +323,9 @@ export default function SignInScreen() {
               <Text className="font-display text-[21px] tracking-[0.22em] font-normal text-foreground">
                 SKINSENSE
               </Text>
-              <View className="rounded-full border border-border/80 bg-surface-2/85 px-3 py-1">
-                <Text className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  SKINSENSE AUTH & XÉT DUYỆT
-                </Text>
-              </View>
             </View>
             <Text className="max-w-[310px] text-center text-[13px] font-light leading-5 text-muted-foreground">
-              Đăng nhập đồng bộ 4 vai trò (Khách hàng, Bác sĩ, Gian hàng, Admin)
+              Khách hàng · Bác sĩ · Gian hàng · Admin
             </Text>
           </View>
 
@@ -394,16 +389,13 @@ export default function SignInScreen() {
                   <View className="flex-row items-center gap-1.5 flex-1">
                     <Icon as={Sparkles} size={14} className="text-foreground shrink-0" />
                     <Text className="flex-1 text-[12px] font-semibold leading-4 text-foreground">
-                      Đăng nhập bằng Gmail (Google / Supabase)
+                      Đăng nhập bằng Google
                     </Text>
                   </View>
                   <View className="shrink-0 rounded-full border border-border bg-card px-2.5 py-0.5">
                     <Text className="text-[10px] font-semibold text-success">Khuyên dùng</Text>
                   </View>
                 </View>
-                <Text className="text-[11.5px] leading-4 text-muted-foreground">
-                  Tiếp tục qua Supabase OAuth — Đăng nhập an toàn, đồng bộ cùng tài khoản Web.
-                </Text>
                 <Pressable
                   role="button"
                   disabled={googleLoading}
@@ -416,7 +408,7 @@ export default function SignInScreen() {
                     <>
                       <GoogleMark size={18} />
                       <Text className="text-[13.5px] font-semibold text-foreground">
-                        Tiếp tục bằng Gmail (Google OAuth)
+                        Tiếp tục với Google
                       </Text>
                     </>
                   )}
@@ -430,7 +422,7 @@ export default function SignInScreen() {
                 <View className="flex-row items-center gap-2.5">
                   <View className="h-px flex-1 bg-border/70" />
                   <Text className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                    hoặc đăng nhập với tài khoản & mật khẩu
+                    hoặc dùng email
                   </Text>
                   <View className="h-px flex-1 bg-border/70" />
                 </View>

@@ -159,7 +159,7 @@ export function Trends() {
             <Icon as={ChevronLeft} size={23} strokeWidth={1.5} className="text-foreground" />
           </Pressable>
         </Link>
-        <Text role="heading" aria-level="1" className="flex-1 font-display text-[38px] font-light leading-[44px]">
+        <Text role="heading" aria-level="1" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} className="min-w-0 flex-1 font-display text-[32px] font-light leading-[40px]">
           {t('trends.title')}
         </Text>
         <ToggleGroup type="single" value={String(days)} onValueChange={(v) => v && setDays(Number(v) as 7 | 30)} className="rounded-control border border-border">
@@ -177,13 +177,13 @@ export function Trends() {
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-[18px]" contentContainerClassName="px-[18px]">
-        <ToggleGroup type="single" value={zone} onValueChange={(v) => v && setZone(v as Zone)} className="gap-2">
+        <ToggleGroup type="single" value={zone} onValueChange={(v) => v && setZone(v as Zone)} className="gap-1.5">
           {ZONES.map((z) => (
             <ToggleGroupItem
               key={z}
               value={z}
               onPress={select}
-              className={`h-11 rounded-control px-4 active:bg-transparent ${zone === z ? 'bg-primary' : 'border border-border bg-transparent'}`}>
+              className={`h-11 rounded-control px-3 active:bg-transparent ${zone === z ? 'bg-primary' : 'border border-border bg-transparent'}`}>
               <Text className={`text-sm ${zone === z ? 'font-medium text-primary-foreground' : 'font-normal text-muted-foreground'}`}>{t(`capture.zones.${z}`)}</Text>
             </ToggleGroupItem>
           ))}

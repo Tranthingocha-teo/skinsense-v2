@@ -291,11 +291,11 @@ export function CustomerOrders() {
               >
                 {/* Order Top Bar: Shop info & status */}
                 <View className="flex-row items-center justify-between border-b border-border/40 pb-2.5">
-                  <View className="flex-row items-center gap-1.5">
+                  <View className="min-w-0 flex-1 flex-row items-center gap-1.5 pr-2">
                     <Icon as={ShieldCheck} size={15} className="text-primary" />
                     <Text className="flex-1 text-[14px] font-semibold" numberOfLines={1}>{order.shopName || 'SkinSense Boutique'}</Text>
                   </View>
-                  {renderStatusBadge(order.status)}
+                  <View className="shrink-0">{renderStatusBadge(order.status)}</View>
                 </View>
 
                 {/* Product info */}
@@ -327,19 +327,19 @@ export function CustomerOrders() {
                 <View className="rounded-control bg-surface-1 p-2.5 gap-1">
                   <View className="flex-row items-center justify-between">
                     <Text className="text-[11.5px] text-muted-foreground">Hình thức:</Text>
-                    <Text className="text-[11.5px] font-medium text-foreground">
+                    <Text className="ml-3 flex-1 text-right text-[11.5px] font-medium text-foreground">
                       {isVietQr ? 'Chuyển khoản VietQR 24/7' : 'Thanh toán tiền mặt khi nhận (COD)'}
                     </Text>
                   </View>
                   <View className="flex-row items-center justify-between">
                     <Text className="text-[11.5px] text-muted-foreground">Người nhận:</Text>
-                    <Text className="text-[11.5px] font-medium text-foreground">
+                    <Text numberOfLines={1} className="ml-3 flex-1 text-right text-[11.5px] font-medium text-foreground">
                       {order.customerName} ({order.customerPhone})
                     </Text>
                   </View>
                   <View className="flex-row items-start justify-between">
                     <Text className="text-[11.5px] text-muted-foreground">Địa chỉ:</Text>
-                    <Text numberOfLines={1} className="max-w-[70%] text-[11.5px] text-foreground">
+                    <Text numberOfLines={1} className="ml-3 flex-1 text-right text-[11.5px] text-foreground">
                       {order.customerAddress}
                     </Text>
                   </View>
